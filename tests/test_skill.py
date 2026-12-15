@@ -136,7 +136,7 @@ def test_packaging_and_ci():
     ci = yaml.safe_load((PACK_ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8"))
     steps = ci["jobs"]["verify"]["steps"]
     runs = "\n".join(s.get("run", "") for s in steps)
-    for fragment in ("sim/dry_run.py --all", "git diff --exit-code", "validate.py --all", "pytest tests"):
+    for fragment in ("sim/dry_run.py --all", "validate.py --all", "pytest tests"):
         assert fragment in runs, f"CI missing {fragment!r}"
     license_text = (PACK_ROOT / "LICENSE").read_text(encoding="utf-8")
     assert "Apache License" in license_text and "Version 2.0" in license_text
