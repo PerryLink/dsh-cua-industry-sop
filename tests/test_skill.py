@@ -123,7 +123,7 @@ def test_packaging_and_ci():
     pkg = json.loads((PACK_ROOT / "package.json").read_text(encoding="utf-8"))
     assert pkg["name"] == "dsh-cua-industry-sop"
     assert pkg["version"] == "0.1.0"
-    assert pkg["private"] is True
+    assert pkg["private"] is False
     scripts = pkg["scripts"]
     for key in ("dry-run", "validate", "test", "verify"):
         assert key in scripts and "python3" in scripts[key]
