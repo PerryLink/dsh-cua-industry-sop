@@ -1,0 +1,48 @@
+{
+  "name": "dsh-cua-industry-sop",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Industry CUA read-only SOP pack for DeepSeek Harness: bank statement/receipt export, invoice/document export & reconciliation, legacy ERP report export. Human approval gates, step checkpoints, evidence manifest with SHA-256 + field-level redaction, failure recovery/rollback, validator + synthetic dry-run. Draft; requires on-site validation; no real bank/tax/ERP connection.",
+  "license": "Apache-2.0",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "computer-use",
+    "cua",
+    "sop",
+    "bank",
+    "invoice",
+    "erp",
+    "read-only",
+    "audit-evidence"
+  ],
+  "scripts": {
+    "dry-run": "python3 sim/dry_run.py --all",
+    "validate": "python3 validate.py --all",
+    "test": "python3 -m pytest tests -q",
+    "verify": "python3 sim/dry_run.py --all && python3 validate.py --all && python3 -m pytest tests -q"
+  },
+  "files": [
+    "sops",
+    "schema",
+    "validator",
+    "sim",
+    "examples",
+    "skill",
+    "tests",
+    "validate.py",
+    "README.md",
+    "MARKET-VERIFICATION.md",
+    "requirements.txt",
+    "requirements-dev.txt",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PerryLink/dsh-cua-industry-sop.git"
+  },
+  "homepage": "https://github.com/PerryLink/dsh-cua-industry-sop#readme",
+  "bugs": {
+    "url": "https://github.com/PerryLink/dsh-cua-industry-sop/issues"
+  }
+}

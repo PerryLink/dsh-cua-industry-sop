@@ -1,0 +1,818 @@
+{
+  "approvals": [
+    {
+      "approver_id": "dry-run-approver-G0",
+      "approver_role": "财务负责人/ERP 业务负责人",
+      "decided_at": "2026-12-15T04:00:01Z",
+      "decision": "approve_once",
+      "evidence_ref": "dry-run://DRY-RUN-ERP-2026-11-30/approval/G0",
+      "gate_id": "G0",
+      "scope": "S1..S5",
+      "synthetic": true
+    },
+    {
+      "approver_id": "dry-run-approver-G1",
+      "approver_role": "财务负责人/ERP 业务负责人",
+      "decided_at": "2026-12-15T04:00:33Z",
+      "decision": "approve_once",
+      "evidence_ref": "dry-run://DRY-RUN-ERP-2026-11-30/approval/G1",
+      "gate_id": "G1",
+      "scope": "S6..S8",
+      "synthetic": true
+    },
+    {
+      "approver_id": "dry-run-approver-G2",
+      "approver_role": "财务负责人/ERP 业务负责人",
+      "decided_at": "2026-12-15T04:00:54Z",
+      "decision": "approve_once",
+      "evidence_ref": "dry-run://DRY-RUN-ERP-2026-11-30/approval/G2",
+      "gate_id": "G2",
+      "scope": "S9..S12",
+      "synthetic": true
+    },
+    {
+      "approver_id": "dry-run-approver-G3",
+      "approver_role": "财务负责人/审计复核人",
+      "decided_at": "2026-12-15T04:01:23Z",
+      "decision": "approve_once",
+      "evidence_ref": "dry-run://DRY-RUN-ERP-2026-11-30/approval/G3",
+      "gate_id": "G3",
+      "scope": "S13..S14",
+      "synthetic": true
+    }
+  ],
+  "artifacts": [
+    {
+      "bytes": 1989,
+      "id": "E-S2-1",
+      "media_type": "image/svg+xml",
+      "path": "evidence/redacted/screens/S02-baseline.svg",
+      "raw_path": "evidence/raw/screens/S02-baseline.svg",
+      "raw_sha256": "4445d19049a3f0e427bad5d2c71a2b5b177a436f3ca75890cfa052b7a25c06cc",
+      "redacted": true,
+      "redaction": {
+        "masked_fields": [
+          "公司名称",
+          "税号"
+        ],
+        "method": "synthetic mock screenshot; masked copy for model/report"
+      },
+      "sha256": "ae26ef2c5ccf90f4aa91241bbc6617153782ea0468401891bf285c2c6626520f",
+      "step_id": "S2",
+      "synthetic": true,
+      "type": "screenshot"
+    },
+    {
+      "bytes": 1789,
+      "id": "E-S3-2",
+      "media_type": "image/svg+xml",
+      "path": "evidence/redacted/screens/S03-post-login.svg",
+      "raw_path": "evidence/raw/screens/S03-post-login.svg",
+      "raw_sha256": "ccc9db49e6024314f4b85b7ddc2a6f277fff8ae0d4431c3f77e09939a5c5f687",
+      "redacted": true,
+      "redaction": {
+        "masked_fields": [
+          "公司名称",
+          "税号"
+        ],
+        "method": "synthetic mock screenshot; masked copy for model/report"
+      },
+      "sha256": "23e51eeea4aef36640a9d1d79a05cd3200ab4a34c47798d01cb415a4ff6fb8ae",
+      "step_id": "S3",
+      "synthetic": true,
+      "type": "screenshot"
+    },
+    {
+      "bytes": 1632,
+      "id": "E-S4-1",
+      "media_type": "image/svg+xml",
+      "path": "evidence/redacted/screens/S04-query-page.svg",
+      "raw_path": "evidence/raw/screens/S04-query-page.svg",
+      "raw_sha256": "43ffbb6d78852eab61d9be202f91e99405576f21c9aec650c8054b3abddf8549",
+      "redacted": true,
+      "redaction": {
+        "masked_fields": [
+          "screen_sensitive_fields"
+        ],
+        "method": "synthetic mock screenshot; masked copy for model/report"
+      },
+      "sha256": "46e398e0507afea5bd10315bd8e53580783a723d49ecf9fc45d2ebaeb4dee73e",
+      "step_id": "S4",
+      "synthetic": true,
+      "type": "screenshot"
+    },
+    {
+      "bytes": 1957,
+      "id": "E-S5-1",
+      "media_type": "image/svg+xml",
+      "path": "evidence/redacted/screens/S05-conditions.svg",
+      "raw_path": "evidence/raw/screens/S05-conditions.svg",
+      "raw_sha256": "e621ea05d8dc923ac6b328146af161e8d9eeefe69edcbd5e1f216bb8c04ad3cb",
+      "redacted": true,
+      "redaction": {
+        "masked_fields": [
+          "screen_sensitive_fields"
+        ],
+        "method": "synthetic mock screenshot; masked copy for model/report"
+      },
+      "sha256": "468037ee86fcea1e93ba1f42ad222777f0f16c749e026e737e7c32f4cbded9ba",
+      "step_id": "S5",
+      "synthetic": true,
+      "type": "screenshot"
+    },
+    {
+      "bytes": 2136,
+      "id": "E-S6-1",
+      "media_type": "image/svg+xml",
+      "path": "evidence/redacted/screens/S06-result.svg",
+      "raw_path": "evidence/raw/screens/S06-result.svg",
+      "raw_sha256": "99dea6e700c0cd713d7f77166bb047bddd89df3b82d9e69e224ce2d9988cf40f",
+      "redacted": true,
+      "redaction": {
+        "masked_fields": [
+          "借方合计",
+          "数量合计",
+          "贷方合计"
+        ],
+        "method": "synthetic mock screenshot; masked copy for model/report"
+      },
+      "sha256": "acbf5ec95faf6504de3674fe66407dd858b06a7128da02eabb47f1d1d01864f0",
+      "step_id": "S6",
+      "synthetic": true,
+      "type": "screenshot"
+    },
+    {
+      "bytes": 1748,
+      "id": "E-S7-1",
+      "media_type": "image/svg+xml",
+      "path": "evidence/redacted/screens/S07-readonly-boundary.svg",
+      "raw_path": "evidence/raw/screens/S07-readonly-boundary.svg",
+      "raw_sha256": "b87bb713c1d93724b8eeff05c6ca39cb528b39bacda95565e5db2843c9ad0d45",
+      "redacted": true,
+      "redaction": {
+        "masked_fields": [
+          "screen_sensitive_fields"
+        ],
+        "method": "synthetic mock screenshot; masked copy for model/report"
+      },
+      "sha256": "0614d33e2a519f77ca86fa6f5c257a6edb062b3b7b7b81182aebdf8172d90340",
+      "step_id": "S7",
+      "synthetic": true,
+      "type": "screenshot"
+    },
+    {
+      "bytes": 1840,
+      "id": "E-S8-1",
+      "media_type": "image/svg+xml",
+      "path": "evidence/redacted/screens/S08-export-dialog.svg",
+      "raw_path": "evidence/raw/screens/S08-export-dialog.svg",
+      "raw_sha256": "50bbc59aa43cd3672c2013a07cc39532f1f18d4f1eeb2453433323b1bc539075",
+      "redacted": true,
+      "redaction": {
+        "masked_fields": [
+          "screen_sensitive_fields"
+        ],
+        "method": "synthetic mock screenshot; masked copy for model/report"
+      },
+      "sha256": "55bd184a6d6caacba80bbf18331b54e43ad4fcb75a306023bfef544932714c36",
+      "step_id": "S8",
+      "synthetic": true,
+      "type": "screenshot"
+    },
+    {
+      "bytes": 1772,
+      "id": "E-S9-1",
+      "media_type": "image/svg+xml",
+      "path": "evidence/redacted/screens/S09-export.svg",
+      "raw_path": "evidence/raw/screens/S09-export.svg",
+      "raw_sha256": "4f6fb71bd737ea2023d116acf8fc1e02253868ca8507c34d8dde78a4b1b0c467",
+      "redacted": true,
+      "redaction": {
+        "masked_fields": [
+          "screen_sensitive_fields"
+        ],
+        "method": "synthetic mock screenshot; masked copy for model/report"
+      },
+      "sha256": "07ebc83076eeff0270324afc91c739471074a636cdc754059ede354438bfb67d",
+      "step_id": "S9",
+      "synthetic": true,
+      "type": "screenshot"
+    },
+    {
+      "bytes": 1358,
+      "id": "E-S9-2",
+      "media_type": "text/csv",
+      "path": "evidence/redacted/exports/report-2026-11.redacted.csv",
+      "raw_path": "evidence/raw/exports/report-2026-11.csv",
+      "raw_sha256": "52dedff7e1270a3037293a80e61a92dbb2ba33df9205b525e54dd71729d10c33",
+      "redacted": true,
+      "redaction": {
+        "masked_fields": [
+          "account_code",
+          "account_name",
+          "cost_center_code",
+          "cost_center_name",
+          "counterparty_code",
+          "counterparty_name",
+          "credit_amount",
+          "debit_amount",
+          "quantity",
+          "summary",
+          "voucher_no"
+        ],
+        "method": "field-level masking after GBK decode; raw GBK export kept local-only"
+      },
+      "sha256": "6b3947b3ce55380956a917ef936a7a59d9891f0f9eceacb0432b243bf923eb66",
+      "step_id": "S9",
+      "synthetic": true,
+      "type": "export_file"
+    },
+    {
+      "bytes": 507,
+      "id": "E-S11-2",
+      "media_type": "application/json",
+      "path": "reports/control_totals.json",
+      "raw_path": "evidence/raw/generated/control_totals.raw.json",
+      "raw_sha256": "5d34200594f6527b8b035663622d0e56e37e467e45a064e85582257e7c472bcc",
+      "redacted": true,
+      "redaction": {
+        "masked_fields": [
+          "amount_detail",
+          "counterparty_code",
+          "counterparty_name",
+          "quantity_detail",
+          "voucher_no"
+        ],
+        "method": "aggregate control totals only"
+      },
+      "sha256": "5d34200594f6527b8b035663622d0e56e37e467e45a064e85582257e7c472bcc",
+      "step_id": "S11",
+      "synthetic": true,
+      "type": "report"
+    },
+    {
+      "bytes": 1358,
+      "id": "E-S12-1",
+      "media_type": "text/csv",
+      "path": "exports/erp_report_normalized.csv",
+      "raw_path": "evidence/raw/generated/erp_report_normalized.raw.csv",
+      "raw_sha256": "ac5f259b2850cb1eb661626103aa8c499cfa5d6d233b0031b77eac1608f79382",
+      "redacted": true,
+      "redaction": {
+        "masked_fields": [
+          "account_code",
+          "account_name",
+          "cost_center_code",
+          "cost_center_name",
+          "counterparty_code",
+          "counterparty_name",
+          "credit_amount",
+          "debit_amount",
+          "quantity",
+          "summary",
+          "voucher_no"
+        ],
+        "method": "field-level masking; raw normalized UTF-8 kept local-only"
+      },
+      "sha256": "6b3947b3ce55380956a917ef936a7a59d9891f0f9eceacb0432b243bf923eb66",
+      "step_id": "S12",
+      "synthetic": true,
+      "type": "export_file"
+    },
+    {
+      "bytes": 406,
+      "id": "E-S12-6",
+      "media_type": "application/json",
+      "path": "reports/query_summary.json",
+      "raw_path": "evidence/raw/generated/query_summary.raw.json",
+      "raw_sha256": "43839f5c00b8b8f11c85c7912897fa1e4c525f66431d8dd943a6b801f599d848",
+      "redacted": true,
+      "redaction": {
+        "masked_fields": [
+          "amount_detail",
+          "company_name",
+          "counterparty_name",
+          "tax_id",
+          "voucher_no"
+        ],
+        "method": "aggregate-only query summary"
+      },
+      "sha256": "43839f5c00b8b8f11c85c7912897fa1e4c525f66431d8dd943a6b801f599d848",
+      "step_id": "S12",
+      "synthetic": true,
+      "type": "report"
+    },
+    {
+      "bytes": 594,
+      "id": "E-S13-2",
+      "media_type": "text/markdown",
+      "path": "reports/review_note.md",
+      "raw_path": "evidence/raw/generated/review_note.raw.md",
+      "raw_sha256": "285cda0b14e9d3b87be4486ed80b4162e4786fa6189fc93d63b07116298db9fa",
+      "redacted": true,
+      "redaction": {
+        "masked_fields": [
+          "derived_summary"
+        ],
+        "method": "aggregate-only review note"
+      },
+      "sha256": "285cda0b14e9d3b87be4486ed80b4162e4786fa6189fc93d63b07116298db9fa",
+      "step_id": "S13",
+      "synthetic": true,
+      "type": "report"
+    },
+    {
+      "bytes": 777,
+      "id": "E-S14-3",
+      "media_type": "text/markdown",
+      "path": "reports/final_summary.md",
+      "raw_path": "evidence/raw/generated/final_summary.raw.md",
+      "raw_sha256": "4805c347b8abc3a04f856c2fa7e28c3716bc5942127fb3c0a4b9df09ce4087a0",
+      "redacted": true,
+      "redaction": {
+        "masked_fields": [
+          "derived_summary"
+        ],
+        "method": "aggregate-only final summary"
+      },
+      "sha256": "4805c347b8abc3a04f856c2fa7e28c3716bc5942127fb3c0a4b9df09ce4087a0",
+      "step_id": "S14",
+      "synthetic": true,
+      "type": "report"
+    },
+    {
+      "bytes": 1566,
+      "id": "E-S12-2",
+      "media_type": "application/json",
+      "path": "reports/redaction-report.json",
+      "raw_path": "evidence/raw/generated/redaction-report.raw.json",
+      "raw_sha256": "b096bac941c4c8cb850043bc3d89f6f428c7ef77ca75d8517f705c6a6141fab6",
+      "redacted": true,
+      "redaction": {
+        "masked_fields": [
+          "none (report lists field names, counts and hashes only)"
+        ],
+        "method": "derived redaction verification report"
+      },
+      "sha256": "b096bac941c4c8cb850043bc3d89f6f428c7ef77ca75d8517f705c6a6141fab6",
+      "step_id": "S12",
+      "synthetic": true,
+      "type": "report"
+    }
+  ],
+  "attestation": {
+    "approval_gates_respected": true,
+    "credentials_entered_by_agent": false,
+    "forbidden_actions_executed": [],
+    "read_only_asserted": true,
+    "statement": "Synthetic dry-run only: no real bank, tax platform or ERP was accessed; the agent did not enter credentials; all approval gates are synthetic human-role approvals; every step was read-only."
+  },
+  "authorization": {
+    "account_alias": "TEST-COMPANY-A",
+    "approved_by_role": "财务负责人（干跑模拟）",
+    "authorization_ref": "SYNTH-AUTH-ERP-2026-11-001",
+    "period": "2026-11",
+    "read_only_role_confirmed": true,
+    "scope": "read-only voucher detail report export (synthetic mock data)",
+    "test_data_only": true
+  },
+  "checks": {
+    "all_passed": true,
+    "checkpoint_count": 47,
+    "control_totals": {
+      "balanced": true,
+      "cost_center_count": 2,
+      "credit_total": "171200.50",
+      "debit_total": "171200.50",
+      "encoding": "gb18030",
+      "expected_match": true,
+      "normalized_utf8_sha256": "ac5f259b2850cb1eb661626103aa8c499cfa5d6d233b0031b77eac1608f79382",
+      "period": "2026-11",
+      "quantity_total": "12",
+      "raw_file_sha256": "52dedff7e1270a3037293a80e61a92dbb2ba33df9205b525e54dd71729d10c33",
+      "raw_utf8_decoded": false,
+      "row_count": 8,
+      "synthetic": true,
+      "unadjusted": true,
+      "voucher_count": 3
+    },
+    "passed_count": 47
+  },
+  "environment": {
+    "app": "Mock Legacy ERP (synthetic)",
+    "app_version": "mock-fixture",
+    "app_version_verified": false,
+    "cua_provider": "mock-cua",
+    "dsh_version": "not-executed (read-only docs baseline 0.3.0-rc.2)",
+    "platform": "mock-dry-run (no real OS, desktop or CUA)"
+  },
+  "finished_at": "2026-12-15T04:01:38Z",
+  "mode": "dry-run-mock",
+  "operator": {
+    "id": "dry-run-agent",
+    "role": "agent",
+    "synthetic": true
+  },
+  "redaction": {
+    "applied": true,
+    "model_visible_paths": [
+      "evidence/redacted/exports/report-2026-11.redacted.csv",
+      "evidence/redacted/screens/S02-baseline.svg",
+      "evidence/redacted/screens/S03-post-login.svg",
+      "evidence/redacted/screens/S04-query-page.svg",
+      "evidence/redacted/screens/S05-conditions.svg",
+      "evidence/redacted/screens/S06-result.svg",
+      "evidence/redacted/screens/S07-readonly-boundary.svg",
+      "evidence/redacted/screens/S08-export-dialog.svg",
+      "evidence/redacted/screens/S09-export.svg",
+      "exports/erp_report_normalized.csv",
+      "reports/control_totals.json",
+      "reports/final_summary.md",
+      "reports/query_summary.json",
+      "reports/redaction-report.json",
+      "reports/review_note.md"
+    ],
+    "raw_local_only": true,
+    "report_path": "reports/redaction-report.json"
+  },
+  "rollback": {
+    "external_side_effects": "none",
+    "note": "Synthetic dry-run: no external system was accessed or changed; no partial files were produced.",
+    "partial_files_quarantined": [],
+    "state": "clean"
+  },
+  "run_id": "DRY-RUN-ERP-2026-11-30",
+  "run_log": {
+    "entries": 99,
+    "path": "runlog.jsonl",
+    "sha256": "4d68f6200dc981b110ea5bc55f3cc976ea39b05aeb486370346f93883d520fa1"
+  },
+  "schema_version": "1.0",
+  "sop_id": "legacy-erp-report-export",
+  "sop_version": "0.1.0",
+  "started_at": "2026-12-15T04:00:00Z",
+  "steps": [
+    {
+      "approval_gate": "G0",
+      "checkpoints": [
+        {
+          "id": "S1-C1",
+          "observed": "authorization_ref=SYNTH-AUTH-ERP-2026-11-001; company/ledger/report/period present; mode=test/dry-run",
+          "passed": true
+        },
+        {
+          "id": "S1-C2",
+          "observed": "read-only report role confirmed; no posting/audit/closing/master-data role used",
+          "passed": true
+        },
+        {
+          "id": "S1-C3",
+          "observed": "DSH/CUA readiness simulated; output dir=runs/<run-id>; test ledger used",
+          "passed": true
+        },
+        {
+          "id": "S1-C4",
+          "observed": "G0 approve_once recorded by synthetic approver role",
+          "passed": true
+        }
+      ],
+      "finished_at": "2026-12-15T04:00:07Z",
+      "started_at": "2026-12-15T04:00:02Z",
+      "status": "completed",
+      "step_id": "S1"
+    },
+    {
+      "approval_gate": "G0",
+      "checkpoints": [
+        {
+          "id": "S2-C1",
+          "observed": "app=Mock Legacy ERP (synthetic); one target window; size/scale match baseline",
+          "passed": true
+        },
+        {
+          "id": "S2-C2",
+          "observed": "baseline screenshot recorded; no credential echo",
+          "passed": true
+        },
+        {
+          "id": "S2-C3",
+          "observed": "no installs, no security changes, no other company/ledger opened",
+          "passed": true
+        }
+      ],
+      "finished_at": "2026-12-15T04:00:13Z",
+      "started_at": "2026-12-15T04:00:08Z",
+      "status": "completed",
+      "step_id": "S2"
+    },
+    {
+      "approval_gate": "G0",
+      "checkpoints": [
+        {
+          "id": "S3-C1",
+          "observed": "human login completed; company/ledger match TEST-COMPANY-A/TEST-LEDGER-2026",
+          "passed": true
+        },
+        {
+          "id": "S3-C2",
+          "observed": "no agent input/screenshot during login; no credentials logged",
+          "passed": true
+        },
+        {
+          "id": "S3-C3",
+          "observed": "landing page is read-only workbench; no voucher editing/posting/closing page",
+          "passed": true
+        }
+      ],
+      "finished_at": "2026-12-15T04:00:19Z",
+      "started_at": "2026-12-15T04:00:14Z",
+      "status": "completed",
+      "step_id": "S3"
+    },
+    {
+      "approval_gate": "G0",
+      "checkpoints": [
+        {
+          "id": "S4-C1",
+          "observed": "window title/page matches mock baseline",
+          "passed": true
+        },
+        {
+          "id": "S4-C2",
+          "observed": "page is read-only query/report page",
+          "passed": true
+        },
+        {
+          "id": "S4-C3",
+          "observed": "visible action list and editability pre-check recorded",
+          "passed": true
+        }
+      ],
+      "finished_at": "2026-12-15T04:00:25Z",
+      "started_at": "2026-12-15T04:00:20Z",
+      "status": "completed",
+      "step_id": "S4"
+    },
+    {
+      "approval_gate": "G0",
+      "checkpoints": [
+        {
+          "id": "S5-C1",
+          "observed": "company/ledger/period/org/report variant match authorization",
+          "passed": true
+        },
+        {
+          "id": "S5-C2",
+          "observed": "no full history/full table/cross-company/irrelevant fields",
+          "passed": true
+        },
+        {
+          "id": "S5-C3",
+          "observed": "parameter snapshot ready; G1 requested",
+          "passed": true
+        }
+      ],
+      "finished_at": "2026-12-15T04:00:31Z",
+      "started_at": "2026-12-15T04:00:26Z",
+      "status": "completed",
+      "step_id": "S5"
+    },
+    {
+      "approval_gate": "G1",
+      "checkpoints": [
+        {
+          "id": "S6-C1",
+          "observed": "G1 approve_once recorded; parameters match",
+          "passed": true
+        },
+        {
+          "id": "S6-C2",
+          "observed": "rows=8; page total=8; no pagination remainder",
+          "passed": true
+        },
+        {
+          "id": "S6-C3",
+          "observed": "debit=171200.50; credit=171200.50; period=2026-11; balanced",
+          "passed": true
+        },
+        {
+          "id": "S6-C4",
+          "observed": "read-only result; no recalc/closing/data-repair flow triggered",
+          "passed": true
+        }
+      ],
+      "finished_at": "2026-12-15T04:00:40Z",
+      "started_at": "2026-12-15T04:00:34Z",
+      "status": "completed",
+      "step_id": "S6"
+    },
+    {
+      "approval_gate": "G1",
+      "checkpoints": [
+        {
+          "id": "S7-C1",
+          "observed": "visible actions subset of read-only allowlist; no write/posting/closing controls",
+          "passed": true
+        },
+        {
+          "id": "S7-C2",
+          "observed": "grid read-only; no unsaved marker, no save/submit prompt, no selected business rows",
+          "passed": true
+        },
+        {
+          "id": "S7-C3",
+          "observed": "action inventory, editability check and screenshot recorded",
+          "passed": true
+        }
+      ],
+      "finished_at": "2026-12-15T04:00:46Z",
+      "started_at": "2026-12-15T04:00:41Z",
+      "status": "completed",
+      "step_id": "S7"
+    },
+    {
+      "approval_gate": "G1",
+      "checkpoints": [
+        {
+          "id": "S8-C1",
+          "observed": "format CSV/GBK in approved set; scope=current query only",
+          "passed": true
+        },
+        {
+          "id": "S8-C2",
+          "observed": "dialog is export/print-to-file only; output target is file, not physical printer",
+          "passed": true
+        },
+        {
+          "id": "S8-C3",
+          "observed": "G2 package ready; approval requested",
+          "passed": true
+        }
+      ],
+      "finished_at": "2026-12-15T04:00:52Z",
+      "started_at": "2026-12-15T04:00:47Z",
+      "status": "completed",
+      "step_id": "S8"
+    },
+    {
+      "approval_gate": "G2",
+      "checkpoints": [
+        {
+          "id": "S9-C1",
+          "observed": "G2 approve_once recorded; format/scope match",
+          "passed": true
+        },
+        {
+          "id": "S9-C2",
+          "observed": "export/print-to-file only; no save/submit/audit/posting/closing/business action",
+          "passed": true
+        },
+        {
+          "id": "S9-C3",
+          "observed": "1 file output; size=1122 bytes; not sent to physical printer",
+          "passed": true
+        }
+      ],
+      "finished_at": "2026-12-15T04:01:00Z",
+      "started_at": "2026-12-15T04:00:55Z",
+      "status": "completed",
+      "step_id": "S9"
+    },
+    {
+      "approval_gate": "G2",
+      "checkpoints": [
+        {
+          "id": "S10-C1",
+          "observed": "raw SHA-256=52dedff7e1270a3037293a80e61a92dbb2ba33df9205b525e54dd71729d10c33; bytes=1122; raw file read-only",
+          "passed": true
+        },
+        {
+          "id": "S10-C2",
+          "observed": "non-empty; CSV; encoding=gb18030; no extra files",
+          "passed": true
+        },
+        {
+          "id": "S10-C3",
+          "observed": "source/timestamp/encoding recorded; no overwrite or deletion",
+          "passed": true
+        }
+      ],
+      "finished_at": "2026-12-15T04:01:06Z",
+      "started_at": "2026-12-15T04:01:01Z",
+      "status": "completed",
+      "step_id": "S10"
+    },
+    {
+      "approval_gate": "G2",
+      "checkpoints": [
+        {
+          "id": "S11-C1",
+          "observed": "normalized rows=8 == page count=8",
+          "passed": true
+        },
+        {
+          "id": "S11-C2",
+          "observed": "debit=171200.50; credit=171200.50; qty=12; period=2026-11; balanced",
+          "passed": true
+        },
+        {
+          "id": "S11-C3",
+          "observed": "raw hash unchanged (52dedff7e127...); normalized hash=ac5f259b2850...; raw_utf8_decoded=False",
+          "passed": true
+        },
+        {
+          "id": "S11-C4",
+          "observed": "GBK decoded without replacement chars; no auto-correction; raw bytes unchanged",
+          "passed": true
+        }
+      ],
+      "finished_at": "2026-12-15T04:01:13Z",
+      "started_at": "2026-12-15T04:01:07Z",
+      "status": "completed",
+      "step_id": "S11"
+    },
+    {
+      "approval_gate": "G2",
+      "checkpoints": [
+        {
+          "id": "S12-C1",
+          "observed": "raw hash unchanged (52dedff7e127...); redacted hash recorded",
+          "passed": true
+        },
+        {
+          "id": "S12-C2",
+          "observed": "model-visible files scanned; no complete account/name/tax ID/voucher present",
+          "passed": true
+        },
+        {
+          "id": "S12-C3",
+          "observed": "redaction map kept local-only; redacted screenshots generated; query summary traceable",
+          "passed": true
+        },
+        {
+          "id": "S12-C4",
+          "observed": "no redaction failure; raw evidence not sent to model",
+          "passed": true
+        }
+      ],
+      "finished_at": "2026-12-15T04:01:21Z",
+      "started_at": "2026-12-15T04:01:14Z",
+      "status": "completed",
+      "step_id": "S12"
+    },
+    {
+      "approval_gate": "G3",
+      "checkpoints": [
+        {
+          "id": "S13-C1",
+          "observed": "reviewer checked rows, totals, encoding/field mapping, differences and redaction",
+          "passed": true
+        },
+        {
+          "id": "S13-C2",
+          "observed": "G3 approve_once recorded; no rejection",
+          "passed": true
+        },
+        {
+          "id": "S13-C3",
+          "observed": "sign-off does not authorize posting, write-back, payment or filing",
+          "passed": true
+        }
+      ],
+      "finished_at": "2026-12-15T04:01:29Z",
+      "started_at": "2026-12-15T04:01:24Z",
+      "status": "completed",
+      "step_id": "S13"
+    },
+    {
+      "approval_gate": "G3",
+      "checkpoints": [
+        {
+          "id": "S14-C1",
+          "observed": "all raw/normalized/redacted hashes recomputed and match",
+          "passed": true
+        },
+        {
+          "id": "S14-C2",
+          "observed": "session closed (mock); no pending dialogs; no partial files",
+          "passed": true
+        },
+        {
+          "id": "S14-C3",
+          "observed": "no external write; on-site validation items V1-V10 pending",
+          "passed": true
+        },
+        {
+          "id": "S14-C4",
+          "observed": "authorization owner received summary; retention recorded",
+          "passed": true
+        }
+      ],
+      "finished_at": "2026-12-15T04:01:36Z",
+      "started_at": "2026-12-15T04:01:30Z",
+      "status": "completed",
+      "step_id": "S14"
+    }
+  ],
+  "synthetic": true
+}

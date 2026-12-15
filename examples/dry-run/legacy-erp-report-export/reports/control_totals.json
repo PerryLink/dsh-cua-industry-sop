@@ -1,0 +1,17 @@
+{
+  "balanced": true,
+  "cost_center_count": 2,
+  "credit_total": "171200.50",
+  "debit_total": "171200.50",
+  "encoding": "gb18030",
+  "expected_match": true,
+  "normalized_utf8_sha256": "ac5f259b2850cb1eb661626103aa8c499cfa5d6d233b0031b77eac1608f79382",
+  "period": "2026-11",
+  "quantity_total": "12",
+  "raw_file_sha256": "52dedff7e1270a3037293a80e61a92dbb2ba33df9205b525e54dd71729d10c33",
+  "raw_utf8_decoded": false,
+  "row_count": 8,
+  "synthetic": true,
+  "unadjusted": true,
+  "voucher_count": 3
+}

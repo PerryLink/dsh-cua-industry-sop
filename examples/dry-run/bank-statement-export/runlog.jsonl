@@ -1,0 +1,99 @@
+{"action_class": "authorize", "detail": "request human approval for G0 (授权、范围与环境确认)", "event": "gate_request", "gate_id": "G0", "ts": "2026-12-15T02:00:00Z"}
+{"action_class": "authorize", "decision": "approve_once", "detail": "synthetic dry-run approval for G0; not a real human decision", "event": "gate_decision", "gate_id": "G0", "synthetic": true, "ts": "2026-12-15T02:00:01Z"}
+{"action_class": "preflight", "detail": "start S1: 预检与授权核对", "event": "step_start", "step_id": "S1", "ts": "2026-12-15T02:00:02Z"}
+{"action_class": "preflight", "checkpoint_id": "S1-C1", "detail": "authorization_ref=SYNTH-AUTH-BANK-2026-11-001; account alias and period present; mode=test/dry-run", "event": "checkpoint", "passed": true, "step_id": "S1", "ts": "2026-12-15T02:00:03Z"}
+{"action_class": "preflight", "checkpoint_id": "S1-C2", "detail": "read-only role confirmed by fixture; no payment/approval role used", "event": "checkpoint", "passed": true, "step_id": "S1", "ts": "2026-12-15T02:00:04Z"}
+{"action_class": "preflight", "checkpoint_id": "S1-C3", "detail": "DSH/Computer Use readiness simulated; output dir=runs/<run-id>; desktop unlocked", "event": "checkpoint", "passed": true, "step_id": "S1", "ts": "2026-12-15T02:00:05Z"}
+{"action_class": "preflight", "checkpoint_id": "S1-C4", "detail": "G0 approve_once recorded by synthetic approver role", "event": "checkpoint", "passed": true, "step_id": "S1", "ts": "2026-12-15T02:00:06Z"}
+{"action_class": "preflight", "detail": "completed S1", "event": "step_end", "step_id": "S1", "ts": "2026-12-15T02:00:07Z"}
+{"action_class": "observe", "detail": "start S2: 选择已授权应用并记录基线", "event": "step_start", "step_id": "S2", "ts": "2026-12-15T02:00:08Z"}
+{"action_class": "observe", "artifact_id": "E-S2-1", "detail": "recorded artifact E-S2-1 (screenshot)", "event": "artifact", "step_id": "S2", "ts": "2026-12-15T02:00:09Z"}
+{"action_class": "observe", "checkpoint_id": "S2-C1", "detail": "app=Mock Bank (synthetic); one target window; allowlist match", "event": "checkpoint", "passed": true, "step_id": "S2", "ts": "2026-12-15T02:00:10Z"}
+{"action_class": "observe", "checkpoint_id": "S2-C2", "detail": "baseline screenshot recorded; no credential echo", "event": "checkpoint", "passed": true, "step_id": "S2", "ts": "2026-12-15T02:00:11Z"}
+{"action_class": "observe", "checkpoint_id": "S2-C3", "detail": "no installs, no security changes", "event": "checkpoint", "passed": true, "step_id": "S2", "ts": "2026-12-15T02:00:12Z"}
+{"action_class": "observe", "detail": "completed S2", "event": "step_end", "step_id": "S2", "ts": "2026-12-15T02:00:13Z"}
+{"action_class": "authorize", "detail": "start S3: 人工登录与二次验证", "event": "step_start", "step_id": "S3", "ts": "2026-12-15T02:00:14Z"}
+{"action_class": "authorize", "artifact_id": "E-S3-2", "detail": "recorded artifact E-S3-2 (screenshot)", "event": "artifact", "step_id": "S3", "ts": "2026-12-15T02:00:15Z"}
+{"action_class": "authorize", "checkpoint_id": "S3-C1", "detail": "human login completed; account alias matches TEST-ACCOUNT-A", "event": "checkpoint", "passed": true, "step_id": "S3", "ts": "2026-12-15T02:00:16Z"}
+{"action_class": "authorize", "checkpoint_id": "S3-C2", "detail": "no agent input and no screenshot during login; no credentials logged", "event": "checkpoint", "passed": true, "step_id": "S3", "ts": "2026-12-15T02:00:17Z"}
+{"action_class": "authorize", "checkpoint_id": "S3-C3", "detail": "landing page is account workbench; no payment/wealth/tax page", "event": "checkpoint", "passed": true, "step_id": "S3", "ts": "2026-12-15T02:00:18Z"}
+{"action_class": "authorize", "detail": "completed S3", "event": "step_end", "step_id": "S3", "ts": "2026-12-15T02:00:19Z"}
+{"action_class": "navigate", "detail": "start S4: 进入只读查询页", "event": "step_start", "step_id": "S4", "ts": "2026-12-15T02:00:20Z"}
+{"action_class": "navigate", "artifact_id": "E-S4-1", "detail": "recorded artifact E-S4-1 (screenshot)", "event": "artifact", "step_id": "S4", "ts": "2026-12-15T02:00:21Z"}
+{"action_class": "navigate", "checkpoint_id": "S4-C1", "detail": "page title matches field-validated placeholder (mock)", "event": "checkpoint", "passed": true, "step_id": "S4", "ts": "2026-12-15T02:00:22Z"}
+{"action_class": "navigate", "checkpoint_id": "S4-C2", "detail": "page is read-only query page", "event": "checkpoint", "passed": true, "step_id": "S4", "ts": "2026-12-15T02:00:23Z"}
+{"action_class": "navigate", "checkpoint_id": "S4-C3", "detail": "visible action list recorded for S7", "event": "checkpoint", "passed": true, "step_id": "S4", "ts": "2026-12-15T02:00:24Z"}
+{"action_class": "navigate", "detail": "completed S4", "event": "step_end", "step_id": "S4", "ts": "2026-12-15T02:00:25Z"}
+{"action_class": "set_filter", "detail": "start S5: 设置查询条件与范围", "event": "step_start", "step_id": "S5", "ts": "2026-12-15T02:00:26Z"}
+{"action_class": "set_filter", "artifact_id": "E-S5-1", "detail": "recorded artifact E-S5-1 (screenshot)", "event": "artifact", "step_id": "S5", "ts": "2026-12-15T02:00:27Z"}
+{"action_class": "set_filter", "checkpoint_id": "S5-C1", "detail": "account/period/currency/result type match authorization", "event": "checkpoint", "passed": true, "step_id": "S5", "ts": "2026-12-15T02:00:28Z"}
+{"action_class": "set_filter", "checkpoint_id": "S5-C2", "detail": "no history/cross-account/all-table selection", "event": "checkpoint", "passed": true, "step_id": "S5", "ts": "2026-12-15T02:00:29Z"}
+{"action_class": "set_filter", "checkpoint_id": "S5-C3", "detail": "query condition snapshot ready; G1 requested", "event": "checkpoint", "passed": true, "step_id": "S5", "ts": "2026-12-15T02:00:30Z"}
+{"action_class": "set_filter", "detail": "completed S5", "event": "step_end", "step_id": "S5", "ts": "2026-12-15T02:00:31Z"}
+{"action_class": "authorize", "detail": "request human approval for G1 (查询范围与只读操作集确认)", "event": "gate_request", "gate_id": "G1", "ts": "2026-12-15T02:00:32Z"}
+{"action_class": "authorize", "decision": "approve_once", "detail": "synthetic dry-run approval for G1; not a real human decision", "event": "gate_decision", "gate_id": "G1", "synthetic": true, "ts": "2026-12-15T02:00:33Z"}
+{"action_class": "query", "detail": "start S6: 执行只读查询并读取结果摘要", "event": "step_start", "step_id": "S6", "ts": "2026-12-15T02:00:34Z"}
+{"action_class": "query", "artifact_id": "E-S6-1", "detail": "recorded artifact E-S6-1 (screenshot)", "event": "artifact", "step_id": "S6", "ts": "2026-12-15T02:00:35Z"}
+{"action_class": "query", "artifact_id": "E-S6-3", "detail": "recorded artifact E-S6-3 (report)", "event": "artifact", "step_id": "S6", "ts": "2026-12-15T02:00:36Z"}
+{"action_class": "query", "checkpoint_id": "S6-C1", "detail": "G1 approve_once recorded; scope matches", "event": "checkpoint", "passed": true, "step_id": "S6", "ts": "2026-12-15T02:00:37Z"}
+{"action_class": "query", "checkpoint_id": "S6-C2", "detail": "rows=8; page total=8; pagination single page", "event": "checkpoint", "passed": true, "step_id": "S6", "ts": "2026-12-15T02:00:38Z"}
+{"action_class": "query", "checkpoint_id": "S6-C3", "detail": "date bounds=2026-11-01..2026-11-30; controls match visible rows", "event": "checkpoint", "passed": true, "step_id": "S6", "ts": "2026-12-15T02:00:39Z"}
+{"action_class": "query", "checkpoint_id": "S6-C4", "detail": "read-only result page; no business flow entered", "event": "checkpoint", "passed": true, "step_id": "S6", "ts": "2026-12-15T02:00:40Z"}
+{"action_class": "query", "detail": "completed S6", "event": "step_end", "step_id": "S6", "ts": "2026-12-15T02:00:41Z"}
+{"action_class": "observe", "detail": "start S7: 只读边界复核", "event": "step_start", "step_id": "S7", "ts": "2026-12-15T02:00:42Z"}
+{"action_class": "observe", "artifact_id": "E-S7-1", "detail": "recorded artifact E-S7-1 (screenshot)", "event": "artifact", "step_id": "S7", "ts": "2026-12-15T02:00:43Z"}
+{"action_class": "observe", "checkpoint_id": "S7-C1", "detail": "visible actions subset of read-only allowlist; no write/money/tax controls", "event": "checkpoint", "passed": true, "step_id": "S7", "ts": "2026-12-15T02:00:44Z"}
+{"action_class": "observe", "checkpoint_id": "S7-C2", "detail": "no selected business rows; no bulk action bar", "event": "checkpoint", "passed": true, "step_id": "S7", "ts": "2026-12-15T02:00:45Z"}
+{"action_class": "observe", "checkpoint_id": "S7-C3", "detail": "action inventory and screenshot recorded", "event": "checkpoint", "passed": true, "step_id": "S7", "ts": "2026-12-15T02:00:46Z"}
+{"action_class": "observe", "detail": "completed S7", "event": "step_end", "step_id": "S7", "ts": "2026-12-15T02:00:47Z"}
+{"action_class": "set_filter", "detail": "start S8: 选择导出格式与范围", "event": "step_start", "step_id": "S8", "ts": "2026-12-15T02:00:48Z"}
+{"action_class": "set_filter", "artifact_id": "E-S8-1", "detail": "recorded artifact E-S8-1 (screenshot)", "event": "artifact", "step_id": "S8", "ts": "2026-12-15T02:00:49Z"}
+{"action_class": "set_filter", "checkpoint_id": "S8-C1", "detail": "format CSV in approved set; scope=current query only", "event": "checkpoint", "passed": true, "step_id": "S8", "ts": "2026-12-15T02:00:50Z"}
+{"action_class": "set_filter", "checkpoint_id": "S8-C2", "detail": "dialog is download/export only; no business confirmation", "event": "checkpoint", "passed": true, "step_id": "S8", "ts": "2026-12-15T02:00:51Z"}
+{"action_class": "set_filter", "checkpoint_id": "S8-C3", "detail": "G2 package ready; approval requested", "event": "checkpoint", "passed": true, "step_id": "S8", "ts": "2026-12-15T02:00:52Z"}
+{"action_class": "set_filter", "detail": "completed S8", "event": "step_end", "step_id": "S8", "ts": "2026-12-15T02:00:53Z"}
+{"action_class": "authorize", "detail": "request human approval for G2 (敏感数据导出/下载授权)", "event": "gate_request", "gate_id": "G2", "ts": "2026-12-15T02:00:54Z"}
+{"action_class": "authorize", "decision": "approve_once", "detail": "synthetic dry-run approval for G2; not a real human decision", "event": "gate_decision", "gate_id": "G2", "synthetic": true, "ts": "2026-12-15T02:00:55Z"}
+{"action_class": "download", "detail": "start S9: 执行只读下载/导出", "event": "step_start", "step_id": "S9", "ts": "2026-12-15T02:00:56Z"}
+{"action_class": "download", "artifact_id": "E-S9-1", "detail": "recorded artifact E-S9-1 (screenshot)", "event": "artifact", "step_id": "S9", "ts": "2026-12-15T02:00:57Z"}
+{"action_class": "download", "checkpoint_id": "S9-C1", "detail": "G2 approve_once recorded; format/scope match", "event": "checkpoint", "passed": true, "step_id": "S9", "ts": "2026-12-15T02:00:58Z"}
+{"action_class": "download", "checkpoint_id": "S9-C2", "detail": "download/export only; no business, money, tax or credential entry", "event": "checkpoint", "passed": true, "step_id": "S9", "ts": "2026-12-15T02:00:59Z"}
+{"action_class": "download", "checkpoint_id": "S9-C3", "detail": "1 file downloaded; size=1317 bytes", "event": "checkpoint", "passed": true, "step_id": "S9", "ts": "2026-12-15T02:01:00Z"}
+{"action_class": "download", "detail": "completed S9", "event": "step_end", "step_id": "S9", "ts": "2026-12-15T02:01:01Z"}
+{"action_class": "hash", "detail": "start S10: 原始证据隔离与哈希", "event": "step_start", "step_id": "S10", "ts": "2026-12-15T02:01:02Z"}
+{"action_class": "hash", "artifact_id": "E-S10-1", "detail": "recorded artifact E-S10-1 (export_file)", "event": "artifact", "step_id": "S10", "ts": "2026-12-15T02:01:03Z"}
+{"action_class": "hash", "checkpoint_id": "S10-C1", "detail": "raw SHA-256=0c19ceda3dabea745e0deec5984c62b62bdcae15d61b23c779ce2488d926ca15; bytes=1317; raw file read-only", "event": "checkpoint", "passed": true, "step_id": "S10", "ts": "2026-12-15T02:01:04Z"}
+{"action_class": "hash", "checkpoint_id": "S10-C2", "detail": "non-empty; CSV media type; no extra files", "event": "checkpoint", "passed": true, "step_id": "S10", "ts": "2026-12-15T02:01:05Z"}
+{"action_class": "hash", "checkpoint_id": "S10-C3", "detail": "filename/source/timestamp recorded; no overwrite or deletion", "event": "checkpoint", "passed": true, "step_id": "S10", "ts": "2026-12-15T02:01:06Z"}
+{"action_class": "hash", "detail": "completed S10", "event": "step_end", "step_id": "S10", "ts": "2026-12-15T02:01:07Z"}
+{"action_class": "normalize", "detail": "start S11: 生成本地清单与控制总额", "event": "step_start", "step_id": "S11", "ts": "2026-12-15T02:01:08Z"}
+{"action_class": "normalize", "artifact_id": "E-S11-2", "detail": "recorded artifact E-S11-2 (report)", "event": "artifact", "step_id": "S11", "ts": "2026-12-15T02:01:09Z"}
+{"action_class": "normalize", "checkpoint_id": "S11-C1", "detail": "inventory rows=8 == page count=8", "event": "checkpoint", "passed": true, "step_id": "S11", "ts": "2026-12-15T02:01:10Z"}
+{"action_class": "normalize", "checkpoint_id": "S11-C2", "detail": "income=193300.00; expense=134879.50; closing=158420.50; no duplicate refs", "event": "checkpoint", "passed": true, "step_id": "S11", "ts": "2026-12-15T02:01:11Z"}
+{"action_class": "normalize", "checkpoint_id": "S11-C3", "detail": "raw hash unchanged (0c19ceda3dab...); inventory hash recorded", "event": "checkpoint", "passed": true, "step_id": "S11", "ts": "2026-12-15T02:01:12Z"}
+{"action_class": "normalize", "checkpoint_id": "S11-C4", "detail": "no unexplained differences; nothing auto-adjusted", "event": "checkpoint", "passed": true, "step_id": "S11", "ts": "2026-12-15T02:01:13Z"}
+{"action_class": "normalize", "detail": "completed S11", "event": "step_end", "step_id": "S11", "ts": "2026-12-15T02:01:14Z"}
+{"action_class": "redact", "detail": "start S12: 生成脱敏副本与校验报告", "event": "step_start", "step_id": "S12", "ts": "2026-12-15T02:01:15Z"}
+{"action_class": "redact", "artifact_id": "E-S12-2", "detail": "recorded artifact E-S12-2 (export_file)", "event": "artifact", "step_id": "S12", "ts": "2026-12-15T02:01:16Z"}
+{"action_class": "redact", "checkpoint_id": "S12-C1", "detail": "raw hash unchanged (0c19ceda3dab...); redacted hash recorded", "event": "checkpoint", "passed": true, "step_id": "S12", "ts": "2026-12-15T02:01:17Z"}
+{"action_class": "redact", "checkpoint_id": "S12-C2", "detail": "model-visible files scanned; no complete account/name/tax ID present", "event": "checkpoint", "passed": true, "step_id": "S12", "ts": "2026-12-15T02:01:18Z"}
+{"action_class": "redact", "checkpoint_id": "S12-C3", "detail": "redaction map kept local-only; redacted screenshots generated", "event": "checkpoint", "passed": true, "step_id": "S12", "ts": "2026-12-15T02:01:19Z"}
+{"action_class": "redact", "checkpoint_id": "S12-C4", "detail": "no redaction failure; raw evidence not sent to model", "event": "checkpoint", "passed": true, "step_id": "S12", "ts": "2026-12-15T02:01:20Z"}
+{"action_class": "redact", "detail": "completed S12", "event": "step_end", "step_id": "S12", "ts": "2026-12-15T02:01:21Z"}
+{"action_class": "authorize", "detail": "request human approval for G3 (交付前人工复核与签核)", "event": "gate_request", "gate_id": "G3", "ts": "2026-12-15T02:01:22Z"}
+{"action_class": "authorize", "decision": "approve_once", "detail": "synthetic dry-run approval for G3; not a real human decision", "event": "gate_decision", "gate_id": "G3", "synthetic": true, "ts": "2026-12-15T02:01:23Z"}
+{"action_class": "signoff", "detail": "start S13: 人工复核与签核", "event": "step_start", "step_id": "S13", "ts": "2026-12-15T02:01:24Z"}
+{"action_class": "signoff", "artifact_id": "E-S13-2", "detail": "recorded artifact E-S13-2 (report)", "event": "artifact", "step_id": "S13", "ts": "2026-12-15T02:01:25Z"}
+{"action_class": "signoff", "checkpoint_id": "S13-C1", "detail": "reviewer checked row count, totals, differences and redaction", "event": "checkpoint", "passed": true, "step_id": "S13", "ts": "2026-12-15T02:01:26Z"}
+{"action_class": "signoff", "checkpoint_id": "S13-C2", "detail": "G3 approve_once recorded; no rejection", "event": "checkpoint", "passed": true, "step_id": "S13", "ts": "2026-12-15T02:01:27Z"}
+{"action_class": "signoff", "checkpoint_id": "S13-C3", "detail": "sign-off does not authorize posting, payment or filing", "event": "checkpoint", "passed": true, "step_id": "S13", "ts": "2026-12-15T02:01:28Z"}
+{"action_class": "signoff", "detail": "completed S13", "event": "step_end", "step_id": "S13", "ts": "2026-12-15T02:01:29Z"}
+{"action_class": "cleanup", "detail": "start S14: 收尾、清理与证据封存", "event": "step_start", "step_id": "S14", "ts": "2026-12-15T02:01:30Z"}
+{"action_class": "cleanup", "artifact_id": "E-S14-3", "detail": "recorded artifact E-S14-3 (report)", "event": "artifact", "step_id": "S14", "ts": "2026-12-15T02:01:31Z"}
+{"action_class": "cleanup", "checkpoint_id": "S14-C1", "detail": "all raw/redacted hashes recomputed and match", "event": "checkpoint", "passed": true, "step_id": "S14", "ts": "2026-12-15T02:01:32Z"}
+{"action_class": "cleanup", "checkpoint_id": "S14-C2", "detail": "session closed (mock); no pending dialogs; no partial files", "event": "checkpoint", "passed": true, "step_id": "S14", "ts": "2026-12-15T02:01:33Z"}
+{"action_class": "cleanup", "checkpoint_id": "S14-C3", "detail": "no external write; on-site validation items V1-V9 pending", "event": "checkpoint", "passed": true, "step_id": "S14", "ts": "2026-12-15T02:01:34Z"}
+{"action_class": "cleanup", "checkpoint_id": "S14-C4", "detail": "authorization owner received summary; retention recorded", "event": "checkpoint", "passed": true, "step_id": "S14", "ts": "2026-12-15T02:01:35Z"}
+{"action_class": "cleanup", "detail": "completed S14", "event": "step_end", "step_id": "S14", "ts": "2026-12-15T02:01:36Z"}
+{"action_class": "log", "artifact_id": "E-S12-1", "detail": "recorded artifact E-S12-1 (report)", "event": "artifact", "step_id": "S12", "ts": "2026-12-15T02:01:37Z"}
+{"action_class": "cleanup", "detail": "all steps complete; sealing synthetic dry-run evidence manifest", "event": "note", "ts": "2026-12-15T02:01:38Z"}

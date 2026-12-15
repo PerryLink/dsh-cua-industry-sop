@@ -1,0 +1,16 @@
+{
+  "balanced": true,
+  "company_alias": "TEST-COMPANY-A",
+  "cost_center_count": 2,
+  "credit_total": "171200.50",
+  "debit_total": "171200.50",
+  "ledger_alias": "TEST-LEDGER-2026",
+  "org_scope": "CC01,CC02",
+  "period": "2026-11",
+  "quantity_total": "12",
+  "report_name": "凭证明细查询（合成）",
+  "row_count": 8,
+  "source_encoding": "gb18030",
+  "synthetic": true,
+  "voucher_count": 3
+}

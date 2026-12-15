@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://perrylink.example/dsh-cua-sop/evidence.schema.json",
+  "title": "DSH Industry CUA SOP evidence manifest",
+  "description": "Manifest written by one read-only CUA SOP run. The semantic validator (validator/manifest.py) re-hashes every artifact, verifies approvals cover all SOP gates, checks the run log for forbidden action classes, and enforces synthetic/live separation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "sop_id",
+    "sop_version",
+    "mode",
+    "synthetic",
+    "started_at",
+    "finished_at",
+    "operator",
+    "environment",
+    "authorization",
+    "approvals",
+    "steps",
+    "run_log",
+    "artifacts",
+    "checks",
+    "redaction",
+    "rollback",
+    "attestation"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "run_id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,80}$" },
+    "sop_id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "sop_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "mode": { "enum": ["dry-run-mock", "live-readonly"] },
+    "synthetic": { "type": "boolean" },
+    "started_at": { "type": "string", "format": "date-time" },
+    "finished_at": { "type": "string", "format": "date-time" },
+    "operator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "role", "synthetic"],
+      "properties": {
+        "id": { "type": "string", "minLength": 2 },
+        "role": { "enum": ["agent", "human", "agent+human"] },
+        "synthetic": { "type": "boolean" }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["platform", "dsh_version", "cua_provider", "app", "app_version", "app_version_verified"],
+      "properties": {
+        "platform": { "type": "string", "minLength": 2 },
+        "dsh_version": { "type": "string", "minLength": 2 },
+        "cua_provider": { "type": "string", "minLength": 2 },
+        "app": { "type": "string", "minLength": 2 },
+        "app_version": { "type": "string", "minLength": 1 },
+        "app_version_verified": { "type": "boolean" }
+      }
+    },
+    "authorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["authorization_ref", "account_alias", "period", "scope", "read_only_role_confirmed", "test_data_only", "approved_by_role"],
+      "properties": {
+        "authorization_ref": { "type": "string", "minLength": 3 },
+        "account_alias": { "type": "string", "minLength": 2 },
+        "period": { "type": "string", "minLength": 4 },
+        "scope": { "type": "string", "minLength": 4 },
+        "read_only_role_confirmed": { "type": "boolean" },
+        "test_data_only": { "type": "boolean" },
+        "approved_by_role": { "type": "string", "minLength": 2 }
+      }
+    },
+    "approvals": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["gate_id", "approver_role", "approver_id", "decision", "decided_at", "scope", "synthetic", "evidence_ref"],
+        "properties": {
+          "gate_id": { "type": "string", "pattern": "^G[0-9]+$" },
+          "approver_role": { "type": "string", "minLength": 2 },
+          "approver_id": { "type": "string", "minLength": 2 },
+          "decision": { "const": "approve_once" },
+          "decided_at": { "type": "string", "format": "date-time" },
+          "scope": { "type": "string", "minLength": 2 },
+          "synthetic": { "type": "boolean" },
+          "evidence_ref": { "type": "string", "minLength": 3 }
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["step_id", "status", "started_at", "finished_at", "approval_gate", "checkpoints"],
+        "properties": {
+          "step_id": { "type": "string", "pattern": "^S[0-9]+$" },
+          "status": { "enum": ["completed", "failed", "stopped", "skipped"] },
+          "started_at": { "type": "string", "format": "date-time" },
+          "finished_at": { "type": "string", "format": "date-time" },
+          "approval_gate": { "type": "string", "pattern": "^G[0-9]+$" },
+          "checkpoints": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "passed", "observed"],
+              "properties": {
+                "id": { "type": "string", "pattern": "^S[0-9]+-C[0-9]+$" },
+                "passed": { "type": "boolean" },
+                "observed": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "run_log": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "entries"],
+      "properties": {
+        "path": { "type": "string", "minLength": 3 },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "entries": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "step_id", "type", "path", "sha256", "bytes", "media_type", "synthetic", "raw_path", "raw_sha256", "redacted", "redaction"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^E-S[0-9]+-[0-9]+$" },
+          "step_id": { "type": "string", "pattern": "^S[0-9]+$" },
+          "type": { "enum": ["screenshot", "export_file", "report"] },
+          "path": { "type": "string", "minLength": 3 },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "bytes": { "type": "integer", "minimum": 1 },
+          "media_type": { "type": "string", "minLength": 3 },
+          "synthetic": { "type": "boolean" },
+          "raw_path": { "type": "string", "minLength": 3 },
+          "raw_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "redacted": { "type": "boolean" },
+          "redaction": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["method", "masked_fields"],
+            "properties": {
+              "method": { "type": "string", "minLength": 4 },
+              "masked_fields": { "type": "array", "items": { "type": "string", "minLength": 2 } }
+            }
+          }
+        }
+      }
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["all_passed", "checkpoint_count", "passed_count", "control_totals"],
+      "properties": {
+        "all_passed": { "type": "boolean" },
+        "checkpoint_count": { "type": "integer", "minimum": 1 },
+        "passed_count": { "type": "integer", "minimum": 0 },
+        "control_totals": { "type": "object" }
+      }
+    },
+    "redaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["applied", "report_path", "raw_local_only", "model_visible_paths"],
+      "properties": {
+        "applied": { "type": "boolean" },
+        "report_path": { "type": "string", "minLength": 3 },
+        "raw_local_only": { "type": "boolean" },
+        "model_visible_paths": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 3 } }
+      }
+    },
+    "rollback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "external_side_effects", "partial_files_quarantined", "note"],
+      "properties": {
+        "state": { "enum": ["clean", "quarantined", "escalated"] },
+        "external_side_effects": { "const": "none" },
+        "partial_files_quarantined": { "type": "array", "items": { "type": "string", "minLength": 2 } },
+        "note": { "type": "string", "minLength": 8 }
+      }
+    },
+    "attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["read_only_asserted", "credentials_entered_by_agent", "approval_gates_respected", "forbidden_actions_executed", "statement"],
+      "properties": {
+        "read_only_asserted": { "const": true },
+        "credentials_entered_by_agent": { "const": false },
+        "approval_gates_respected": { "const": true },
+        "forbidden_actions_executed": { "type": "array", "maxItems": 0, "items": { "type": "string" } },
+        "statement": { "type": "string", "minLength": 20 }
+      }
+    }
+  }
+}

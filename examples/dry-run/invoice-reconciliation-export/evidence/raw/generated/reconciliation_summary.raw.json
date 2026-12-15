@@ -1,0 +1,43 @@
+{
+  "amount_tolerance": "0.00",
+  "categories": {
+    "amount_mismatch": {
+      "count": 1,
+      "diff_total": "-60.00",
+      "ledger_total": "13500.00",
+      "source_total": "13560.00"
+    },
+    "duplicate_ledger": {
+      "count": 1,
+      "ledger_total": "16950.00",
+      "source_total": "16950.00"
+    },
+    "ledger_only": {
+      "count": 1,
+      "ledger_total": "12430.00"
+    },
+    "matched": {
+      "count": 8,
+      "ledger_total": "116390.00",
+      "source_total": "116390.00"
+    },
+    "source_only": {
+      "count": 1,
+      "source_total": "28250.00"
+    }
+  },
+  "date_tolerance_days": 0,
+  "duplicate_policy": "flag_duplicate_ledger",
+  "exception_count": 4,
+  "ledger_minus_source_total": "1070.00",
+  "ledger_row_count": 11,
+  "match_keys": [
+    "invoice_code",
+    "invoice_no"
+  ],
+  "matched_total": "116390.00",
+  "no_writeback": true,
+  "source_row_count": 10,
+  "synthetic": true,
+  "unadjusted": true
+}

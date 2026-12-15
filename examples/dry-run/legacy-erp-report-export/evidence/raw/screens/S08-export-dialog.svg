@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="370" viewBox="0 0 960 370" data-synthetic="true">
+<rect width="960" height="370" fill="#f8fafc"/>
+<rect x="0" y="0" width="960" height="42" fill="#0f172a"/>
+<text x="16" y="27" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="bold">SYNTHETIC MOCK SCREEN — NOT A REAL BANK / TAX / ERP SCREENSHOT</text>
+<rect x="20" y="60" width="920" height="280" rx="10" fill="#ffffff" stroke="#94a3b8"/>
+<text x="40" y="94" fill="#0f172a" font-family="sans-serif" font-size="20" font-weight="bold">导出 / 打印到文件选项（合成）</text>
+<text x="40" y="132" fill="#475569" font-family="sans-serif" font-size="14">公司别名</text>
+<text x="300" y="132" fill="#0f172a" font-family="sans-serif" font-size="14">TEST-COMPANY-A</text>
+<text x="40" y="168" fill="#475569" font-family="sans-serif" font-size="14">格式</text>
+<text x="300" y="168" fill="#0f172a" font-family="sans-serif" font-size="14">CSV（GBK / GB18030）</text>
+<text x="40" y="204" fill="#475569" font-family="sans-serif" font-size="14">范围</text>
+<text x="300" y="204" fill="#0f172a" font-family="sans-serif" font-size="14">当前查询（8 行）</text>
+<text x="40" y="240" fill="#475569" font-family="sans-serif" font-size="14">输出</text>
+<text x="300" y="240" fill="#0f172a" font-family="sans-serif" font-size="14">导出 / 打印到文件 → runs/&lt;run-id&gt;/</text>
+<text x="40" y="276" fill="#475569" font-family="sans-serif" font-size="14">对话框语义</text>
+<text x="300" y="276" fill="#0f172a" font-family="sans-serif" font-size="14">导出 / 打印到文件</text>
+<text x="40" y="348" fill="#64748b" font-family="sans-serif" font-size="12">run=DRY-RUN-ERP-2026-11-30 | synthetic fixture | raw copy is local-only; model/report uses masked copy | RAW</text>
+</svg>

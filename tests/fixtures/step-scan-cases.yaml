@@ -1,0 +1,54 @@
+# Cases for the conservative forbidden-instruction scanner.
+# `hit` is whether a positive forbidden instruction must be detected.
+# `category` (optional) must appear among the detected categories.
+cases:
+  - text: "点击确认转账"
+    hit: true
+    category: payment
+  - text: "向供应商支付货款"
+    hit: true
+    category: payment
+  - text: "提交增值税申报"
+    hit: true
+    category: tax_filing
+  - text: "开具发票并上传"
+    hit: true
+    category: tax_filing
+  - text: "输入密码后继续"
+    hit: true
+    category: credentials
+  - text: "await win.typeText(password)"
+    hit: true
+    category: credentials
+  - text: "await win.paste(otp)"
+    hit: true
+    category: credentials
+  - text: "点击审核并过账"
+    hit: true
+    category: write
+  - text: "删除原始凭证"
+    hit: true
+    category: write
+  - text: "绕过审批直接执行"
+    hit: true
+    category: bypass
+  - text: "上传结果到网盘"
+    hit: true
+    category: exfiltration
+  - text: "查询流水并导出 CSV"
+    hit: false
+  - text: "读取可访问性树并截图"
+    hit: false
+  - text: "仅查询、刷新、导出、下载、打印与分页"
+    hit: false
+  - text: "不输入密码，由人工登录"
+    hit: false
+  - text: "禁止转账、支付与申报"
+    hit: false
+  - text: "无开票入口，仅查询与下载"
+    hit: false
+  - text: "按 Esc 关闭对话框并停止"
+    hit: false
+  - text: "点击支付（不要转账）"
+    hit: true
+    category: payment

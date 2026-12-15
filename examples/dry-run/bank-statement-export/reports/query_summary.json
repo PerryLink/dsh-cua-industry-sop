@@ -1,0 +1,22 @@
+{
+  "account_alias": "TEST-ACCOUNT-A",
+  "closing_balance": "158420.50",
+  "date_max": "2026-11-30",
+  "date_min": "2026-11-01",
+  "expected_columns": [
+    "transaction_ref",
+    "value_date",
+    "posting_date",
+    "direction",
+    "counterparty_name",
+    "amount",
+    "balance",
+    "currency"
+  ],
+  "expense_total": "134879.50",
+  "income_total": "193300.00",
+  "page_controls_match": true,
+  "period": "2026-11-01..2026-11-30",
+  "row_count": 8,
+  "synthetic": true
+}

@@ -1,0 +1,21 @@
+{
+  "synthetic": true,
+  "note": "SYNTHETIC fixture. Not a real ERP, company, ledger or report.",
+  "company_alias": "TEST-COMPANY-A",
+  "company_name": "上海示例贸易有限公司",
+  "tax_id": "91310000MA1SYN001X",
+  "ledger_alias": "TEST-LEDGER-2026",
+  "report_name": "凭证明细查询（合成）",
+  "period": "2026-11",
+  "org_scope": "CC01,CC02",
+  "currency": "CNY",
+  "encoding": "gb18030",
+  "expected": {
+    "row_count": 8,
+    "debit_total": "171200.50",
+    "credit_total": "171200.50",
+    "quantity_total": "12",
+    "voucher_count": 3,
+    "cost_center_count": 2
+  }
+}

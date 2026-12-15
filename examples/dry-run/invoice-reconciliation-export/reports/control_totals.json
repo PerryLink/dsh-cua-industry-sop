@@ -1,0 +1,53 @@
+{
+  "ledger": {
+    "grand_total": "159270.00",
+    "raw_copy": "evidence/raw/ledger/ledger-2026-11.csv",
+    "row_count": 11,
+    "sha256": "09bf8cd1dca900c777cf531c147eb9b5e559da22973002f5f087bc451fb3a6c6"
+  },
+  "page_controls_match": true,
+  "reconciliation": {
+    "categories": {
+      "amount_mismatch": {
+        "count": 1,
+        "diff_total": "-60.00",
+        "ledger_total": "13500.00",
+        "source_total": "13560.00"
+      },
+      "duplicate_ledger": {
+        "count": 1,
+        "ledger_total": "16950.00",
+        "source_total": "16950.00"
+      },
+      "ledger_only": {
+        "count": 1,
+        "ledger_total": "12430.00"
+      },
+      "matched": {
+        "count": 8,
+        "ledger_total": "116390.00",
+        "source_total": "116390.00"
+      },
+      "source_only": {
+        "count": 1,
+        "source_total": "28250.00"
+      }
+    },
+    "exception_count": 4,
+    "ledger_grand_total": "159270.00",
+    "ledger_minus_source_total": "1070.00",
+    "matched_total": "116390.00",
+    "source_grand_total": "158200.00"
+  },
+  "source": {
+    "amount_total": "140000.00",
+    "date_max": "2026-11-29",
+    "date_min": "2026-11-02",
+    "duplicate_keys": [],
+    "grand_total": "158200.00",
+    "raw_file_sha256": "84bb24643304174a24f3e7a325b9b7470aff42fa48995a5bc8008516935ba8d7",
+    "row_count": 10,
+    "tax_total": "18200.00"
+  },
+  "synthetic": true
+}

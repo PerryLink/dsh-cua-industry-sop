@@ -1,0 +1,39 @@
+# Synthetic dry-run scenario for sops/legacy-erp-report-export.yaml.
+# No real legacy ERP, company, ledger or report is involved.
+synthetic: true
+sop_id: legacy-erp-report-export
+run_id: DRY-RUN-ERP-2026-11-30
+base_time: "2026-12-15T04:00:00Z"
+operator:
+  id: "dry-run-agent"
+  role: "agent"
+  synthetic: true
+environment:
+  platform: "mock-dry-run (no real OS, desktop or CUA)"
+  dsh_version: "not-executed (read-only docs baseline 0.3.0-rc.2)"
+  cua_provider: "mock-cua"
+  app: "Mock Legacy ERP (synthetic)"
+  app_version: "mock-fixture"
+  app_version_verified: false
+authorization:
+  authorization_ref: "SYNTH-AUTH-ERP-2026-11-001"
+  account_alias: "TEST-COMPANY-A"
+  period: "2026-11"
+  scope: "read-only voucher detail report export (synthetic mock data)"
+  read_only_role_confirmed: true
+  test_data_only: true
+  approved_by_role: "财务负责人（干跑模拟）"
+fixture_dir: examples/mock-data/erp
+files:
+  query: query.json
+  report: report-2026-11.csv
+expected:
+  encoding: "gb18030"
+  row_count: 8
+  debit_total: "171200.50"
+  credit_total: "171200.50"
+  quantity_total: "12"
+  voucher_count: 3
+  cost_center_count: 2
+  period: "2026-11"
+  balanced: true

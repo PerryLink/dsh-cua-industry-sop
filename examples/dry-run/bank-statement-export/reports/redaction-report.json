@@ -1,0 +1,50 @@
+{
+  "applied": true,
+  "checks": {
+    "pattern_hits_in_redacted": 0,
+    "raw_values_found_in_redacted": 0,
+    "scanned_file_count": 14
+  },
+  "masked_fields": [
+    "account_number",
+    "amount",
+    "amount_detail",
+    "balance",
+    "balance_detail",
+    "counterparty_account",
+    "counterparty_name",
+    "counterparty_tax_id",
+    "derived_summary",
+    "summary",
+    "transaction_ref",
+    "可用余额",
+    "户名",
+    "支出合计",
+    "收入合计",
+    "期末余额",
+    "账号",
+    "账户"
+  ],
+  "method": "field masking via validator/redaction.py; raw files kept local-only; redacted derivatives in exports/, reports/, evidence/redacted/",
+  "raw_local_only": true,
+  "raw_values_checked": 34,
+  "scanned_files": [
+    "evidence/redacted/exports/statement-2026-11.redacted.csv",
+    "evidence/redacted/screens/S02-baseline.svg",
+    "evidence/redacted/screens/S03-post-login.svg",
+    "evidence/redacted/screens/S04-query-page.svg",
+    "evidence/redacted/screens/S05-conditions.svg",
+    "evidence/redacted/screens/S06-result.svg",
+    "evidence/redacted/screens/S07-readonly-boundary.svg",
+    "evidence/redacted/screens/S08-export-dialog.svg",
+    "evidence/redacted/screens/S09-download.svg",
+    "exports/bank_inventory.csv",
+    "reports/control_totals.json",
+    "reports/final_summary.md",
+    "reports/query_summary.json",
+    "reports/review_note.md"
+  ],
+  "schema_version": "1.0",
+  "synthetic": true,
+  "violations": []
+}

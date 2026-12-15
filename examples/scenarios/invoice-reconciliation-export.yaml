@@ -1,0 +1,55 @@
+# Synthetic dry-run scenario for sops/invoice-reconciliation-export.yaml.
+# No real ERP, tax platform, company, invoice or ledger is involved.
+synthetic: true
+sop_id: invoice-reconciliation-export
+run_id: DRY-RUN-INVOICE-2026-11-30
+base_time: "2026-12-15T03:00:00Z"
+operator:
+  id: "dry-run-agent"
+  role: "agent"
+  synthetic: true
+environment:
+  platform: "mock-dry-run (no real OS, desktop or CUA)"
+  dsh_version: "not-executed (read-only docs baseline 0.3.0-rc.2)"
+  cua_provider: "mock-cua"
+  app: "Mock Invoice Platform (synthetic)"
+  app_version: "mock-fixture"
+  app_version_verified: false
+authorization:
+  authorization_ref: "SYNTH-AUTH-INV-2026-11-001"
+  account_alias: "TEST-ENTITY-A"
+  period: "2026-11-01..2026-11-30"
+  scope: "sales invoice export + local ledger reconciliation (synthetic mock data)"
+  read_only_role_confirmed: true
+  test_data_only: true
+  approved_by_role: "财务负责人（干跑模拟）"
+fixture_dir: examples/mock-data/invoice
+files:
+  entity: entity.json
+  invoices: invoices-2026-11.csv
+  ledger: ledger-2026-11.csv
+rules:
+  match_keys: [invoice_code, invoice_no]
+  amount_tolerance: "0.00"
+  date_tolerance_days: 0
+  duplicate_policy: "flag_duplicate_ledger"
+  unclassified: "exception"
+expected:
+  source_row_count: 10
+  source_amount_total: "140000.00"
+  source_tax_total: "18200.00"
+  source_grand_total: "158200.00"
+  ledger_row_count: 11
+  ledger_grand_total: "159270.00"
+  matched_count: 8
+  matched_total: "116390.00"
+  amount_mismatch_count: 1
+  amount_mismatch_diff: "-60.00"
+  source_only_count: 1
+  source_only_total: "28250.00"
+  ledger_only_count: 1
+  ledger_only_total: "12430.00"
+  duplicate_ledger_count: 1
+  duplicate_ledger_total: "16950.00"
+  exception_count: 4
+  ledger_total_diff: "1070.00"

@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "note": "SYNTHETIC fixture. Not a real bank, account, company or tax ID.",
+  "bank_name": "Mock Bank (synthetic)",
+  "account_alias": "TEST-ACCOUNT-A",
+  "account_name": "上海示例贸易有限公司",
+  "account_no": "6222021234567890123",
+  "currency": "CNY",
+  "period": "2026-11-01..2026-11-30",
+  "opening_balance": "100000.00",
+  "closing_balance": "158420.50"
+}

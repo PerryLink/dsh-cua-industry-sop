@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "note": "SYNTHETIC fixture. Not a real company, tax ID or invoice.",
+  "entity_alias": "TEST-ENTITY-A",
+  "entity_name": "上海示例贸易有限公司",
+  "tax_id": "91310000MA1SYN001X",
+  "period": "2026-11-01..2026-11-30",
+  "invoice_type": "销项",
+  "currency": "CNY"
+}

@@ -1,0 +1,813 @@
+{
+  "approvals": [
+    {
+      "approver_id": "dry-run-approver-G0",
+      "approver_role": "账户持有人/财务负责人",
+      "decided_at": "2026-12-15T02:00:01Z",
+      "decision": "approve_once",
+      "evidence_ref": "dry-run://DRY-RUN-BANK-2026-11-30/approval/G0",
+      "gate_id": "G0",
+      "scope": "S1..S5",
+      "synthetic": true
+    },
+    {
+      "approver_id": "dry-run-approver-G1",
+      "approver_role": "账户持有人/财务负责人",
+      "decided_at": "2026-12-15T02:00:33Z",
+      "decision": "approve_once",
+      "evidence_ref": "dry-run://DRY-RUN-BANK-2026-11-30/approval/G1",
+      "gate_id": "G1",
+      "scope": "S6..S8",
+      "synthetic": true
+    },
+    {
+      "approver_id": "dry-run-approver-G2",
+      "approver_role": "账户持有人/财务负责人",
+      "decided_at": "2026-12-15T02:00:55Z",
+      "decision": "approve_once",
+      "evidence_ref": "dry-run://DRY-RUN-BANK-2026-11-30/approval/G2",
+      "gate_id": "G2",
+      "scope": "S9..S12",
+      "synthetic": true
+    },
+    {
+      "approver_id": "dry-run-approver-G3",
+      "approver_role": "财务负责人/审计复核人",
+      "decided_at": "2026-12-15T02:01:23Z",
+      "decision": "approve_once",
+      "evidence_ref": "dry-run://DRY-RUN-BANK-2026-11-30/approval/G3",
+      "gate_id": "G3",
+      "scope": "S13..S14",
+      "synthetic": true
+    }
+  ],
+  "artifacts": [
+    {
+      "bytes": 1962,
+      "id": "E-S2-1",
+      "media_type": "image/svg+xml",
+      "path": "evidence/redacted/screens/S02-baseline.svg",
+      "raw_path": "evidence/raw/screens/S02-baseline.svg",
+      "raw_sha256": "067eb7495a7826c038cf8f56736e0d539d98cc6ecb7edb9934151a93755b5072",
+      "redacted": true,
+      "redaction": {
+        "masked_fields": [
+          "可用余额",
+          "户名",
+          "账号"
+        ],
+        "method": "synthetic mock screenshot; masked copy for model/report"
+      },
+      "sha256": "ee05bc1a5beb005ebee728d9d70e46fb37d3c3b80318e25404b6e6b0ed1476f6",
+      "step_id": "S2",
+      "synthetic": true,
+      "type": "screenshot"
+    },
+    {
+      "bytes": 1769,
+      "id": "E-S3-2",
+      "media_type": "image/svg+xml",
+      "path": "evidence/redacted/screens/S03-post-login.svg",
+      "raw_path": "evidence/raw/screens/S03-post-login.svg",
+      "raw_sha256": "0c14aca4632e5ecafceaf82718e02d76a7ee3a9a8a5c1efa2e1ad6ac0ac88e61",
+      "redacted": true,
+      "redaction": {
+        "masked_fields": [
+          "户名",
+          "账号"
+        ],
+        "method": "synthetic mock screenshot; masked copy for model/report"
+      },
+      "sha256": "8ca9ef26239c4dee522374ba5e4dd7d2cc1f29b6faba75b42a047e631225be6f",
+      "step_id": "S3",
+      "synthetic": true,
+      "type": "screenshot"
+    },
+    {
+      "bytes": 1448,
+      "id": "E-S4-1",
+      "media_type": "image/svg+xml",
+      "path": "evidence/redacted/screens/S04-query-page.svg",
+      "raw_path": "evidence/raw/screens/S04-query-page.svg",
+      "raw_sha256": "986ffd2d18f63a7d97af40dc56c221a55a04204e29bf5406ab3a8821e52fcdea",
+      "redacted": true,
+      "redaction": {
+        "masked_fields": [
+          "账户"
+        ],
+        "method": "synthetic mock screenshot; masked copy for model/report"
+      },
+      "sha256": "8c0779dffef2afc5b30205927fac1dbd161a910588f31b5ad155090db3293cc7",
+      "step_id": "S4",
+      "synthetic": true,
+      "type": "screenshot"
+    },
+    {
+      "bytes": 1961,
+      "id": "E-S5-1",
+      "media_type": "image/svg+xml",
+      "path": "evidence/redacted/screens/S05-conditions.svg",
+      "raw_path": "evidence/raw/screens/S05-conditions.svg",
+      "raw_sha256": "728640ea774bd2286dad9f8c0974ba366782ea823833d51ea9d801d4d88e34bf",
+      "redacted": true,
+      "redaction": {
+        "masked_fields": [
+          "账号"
+        ],
+        "method": "synthetic mock screenshot; masked copy for model/report"
+      },
+      "sha256": "b7a2c423f3c5874caddfda974811d8b2b9609f20771d01d50589960af0bd5f94",
+      "step_id": "S5",
+      "synthetic": true,
+      "type": "screenshot"
+    },
+    {
+      "bytes": 2122,
+      "id": "E-S6-1",
+      "media_type": "image/svg+xml",
+      "path": "evidence/redacted/screens/S06-result.svg",
+      "raw_path": "evidence/raw/screens/S06-result.svg",
+      "raw_sha256": "bd8e97d89a699bb1b66697ed191e1703e336151d92d311f0bf1e38fcba4c857e",
+      "redacted": true,
+      "redaction": {
+        "masked_fields": [
+          "支出合计",
+          "收入合计",
+          "期末余额",
+          "账户"
+        ],
+        "method": "synthetic mock screenshot; masked copy for model/report"
+      },
+      "sha256": "290e5a8b6cb480f1446e2eb9aa0525dfe40749f68688a42bb1a78c811a013767",
+      "step_id": "S6",
+      "synthetic": true,
+      "type": "screenshot"
+    },
+    {
+      "bytes": 477,
+      "id": "E-S6-3",
+      "media_type": "application/json",
+      "path": "reports/query_summary.json",
+      "raw_path": "evidence/raw/generated/query_summary.raw.json",
+      "raw_sha256": "8addf485fd95bfbfdfa0fd1741def2a312008283636f879f046d23864a1cf2eb",
+      "redacted": true,
+      "redaction": {
+        "masked_fields": [
+          "account_number",
+          "amount_detail",
+          "counterparty_name"
+        ],
+        "method": "aggregate-only query summary"
+      },
+      "sha256": "8addf485fd95bfbfdfa0fd1741def2a312008283636f879f046d23864a1cf2eb",
+      "step_id": "S6",
+      "synthetic": true,
+      "type": "report"
+    },
+    {
+      "bytes": 1650,
+      "id": "E-S7-1",
+      "media_type": "image/svg+xml",
+      "path": "evidence/redacted/screens/S07-readonly-boundary.svg",
+      "raw_path": "evidence/raw/screens/S07-readonly-boundary.svg",
+      "raw_sha256": "ac631a725d3d6d9b52c785267dd54f226980121d856521eccabdd6b52018aa7c",
+      "redacted": true,
+      "redaction": {
+        "masked_fields": [
+          "账户"
+        ],
+        "method": "synthetic mock screenshot; masked copy for model/report"
+      },
+      "sha256": "cce2411c151f6bc4190e23af9c462e7f8b1550eb9e4979d83ff70cba4fd3ca4c",
+      "step_id": "S7",
+      "synthetic": true,
+      "type": "screenshot"
+    },
+    {
+      "bytes": 1760,
+      "id": "E-S8-1",
+      "media_type": "image/svg+xml",
+      "path": "evidence/redacted/screens/S08-export-dialog.svg",
+      "raw_path": "evidence/raw/screens/S08-export-dialog.svg",
+      "raw_sha256": "8831cf0bc6e6fb593e34b00ad4b25e3c56ad058d39ac329fbd82a7886d954f10",
+      "redacted": true,
+      "redaction": {
+        "masked_fields": [
+          "账户"
+        ],
+        "method": "synthetic mock screenshot; masked copy for model/report"
+      },
+      "sha256": "9660e73edceeb9f65038f8d75a54bdc6ced3b90c62cf2037151cac584971603c",
+      "step_id": "S8",
+      "synthetic": true,
+      "type": "screenshot"
+    },
+    {
+      "bytes": 1760,
+      "id": "E-S9-1",
+      "media_type": "image/svg+xml",
+      "path": "evidence/redacted/screens/S09-download.svg",
+      "raw_path": "evidence/raw/screens/S09-download.svg",
+      "raw_sha256": "b686cd047cbe31b9003e4626389489a769c1bfe55b726d13c770dcf08fdae59a",
+      "redacted": true,
+      "redaction": {
+        "masked_fields": [
+          "账户"
+        ],
+        "method": "synthetic mock screenshot; masked copy for model/report"
+      },
+      "sha256": "7c14dd4188a06dc4e0957423bc272159d5124cac9281dfa6295320b0b2180f5e",
+      "step_id": "S9",
+      "synthetic": true,
+      "type": "screenshot"
+    },
+    {
+      "bytes": 981,
+      "id": "E-S10-1",
+      "media_type": "text/csv",
+      "path": "evidence/redacted/exports/statement-2026-11.redacted.csv",
+      "raw_path": "evidence/raw/exports/statement-2026-11.csv",
+      "raw_sha256": "0c19ceda3dabea745e0deec5984c62b62bdcae15d61b23c779ce2488d926ca15",
+      "redacted": true,
+      "redaction": {
+        "masked_fields": [
+          "amount",
+          "balance",
+          "counterparty_account",
+          "counterparty_name",
+          "counterparty_tax_id",
+          "summary",
+          "transaction_ref"
+        ],
+        "method": "field-level masking; raw export kept local-only; redacted copy for model/report"
+      },
+      "sha256": "1c2443d903b87dd0cb01476fd4cba55745d8f7be7f8828bd288db861f4087273",
+      "step_id": "S10",
+      "synthetic": true,
+      "type": "export_file"
+    },
+    {
+      "bytes": 654,
+      "id": "E-S11-2",
+      "media_type": "application/json",
+      "path": "reports/control_totals.json",
+      "raw_path": "evidence/raw/generated/control_totals.raw.json",
+      "raw_sha256": "1f430014cbd28910c685b2f99ed6f36a6c26f7b35b3dbdcb656c3f3251f64444",
+      "redacted": true,
+      "redaction": {
+        "masked_fields": [
+          "account_number",
+          "amount_detail",
+          "balance_detail",
+          "counterparty_account",
+          "counterparty_name",
+          "counterparty_tax_id",
+          "transaction_ref"
+        ],
+        "method": "aggregate control totals only"
+      },
+      "sha256": "1f430014cbd28910c685b2f99ed6f36a6c26f7b35b3dbdcb656c3f3251f64444",
+      "step_id": "S11",
+      "synthetic": true,
+      "type": "report"
+    },
+    {
+      "bytes": 981,
+      "id": "E-S12-2",
+      "media_type": "text/csv",
+      "path": "exports/bank_inventory.csv",
+      "raw_path": "evidence/raw/generated/bank_inventory.raw.csv",
+      "raw_sha256": "0c19ceda3dabea745e0deec5984c62b62bdcae15d61b23c779ce2488d926ca15",
+      "redacted": true,
+      "redaction": {
+        "masked_fields": [
+          "amount",
+          "balance",
+          "counterparty_account",
+          "counterparty_name",
+          "counterparty_tax_id",
+          "summary",
+          "transaction_ref"
+        ],
+        "method": "field-level masking; raw inventory kept local-only"
+      },
+      "sha256": "1c2443d903b87dd0cb01476fd4cba55745d8f7be7f8828bd288db861f4087273",
+      "step_id": "S12",
+      "synthetic": true,
+      "type": "export_file"
+    },
+    {
+      "bytes": 481,
+      "id": "E-S13-2",
+      "media_type": "text/markdown",
+      "path": "reports/review_note.md",
+      "raw_path": "evidence/raw/generated/review_note.raw.md",
+      "raw_sha256": "fcf27ace91adbe3e8084b8b9f96e3e031801642cf6ad142e93fe65fe525300fd",
+      "redacted": true,
+      "redaction": {
+        "masked_fields": [
+          "derived_summary"
+        ],
+        "method": "aggregate-only review note"
+      },
+      "sha256": "fcf27ace91adbe3e8084b8b9f96e3e031801642cf6ad142e93fe65fe525300fd",
+      "step_id": "S13",
+      "synthetic": true,
+      "type": "report"
+    },
+    {
+      "bytes": 719,
+      "id": "E-S14-3",
+      "media_type": "text/markdown",
+      "path": "reports/final_summary.md",
+      "raw_path": "evidence/raw/generated/final_summary.raw.md",
+      "raw_sha256": "ddfde9020d313063c777e0b4274a054c44181f9a93179e8772ebefd584e69eb6",
+      "redacted": true,
+      "redaction": {
+        "masked_fields": [
+          "derived_summary"
+        ],
+        "method": "aggregate-only final summary"
+      },
+      "sha256": "ddfde9020d313063c777e0b4274a054c44181f9a93179e8772ebefd584e69eb6",
+      "step_id": "S14",
+      "synthetic": true,
+      "type": "report"
+    },
+    {
+      "bytes": 1467,
+      "id": "E-S12-1",
+      "media_type": "application/json",
+      "path": "reports/redaction-report.json",
+      "raw_path": "evidence/raw/generated/redaction-report.raw.json",
+      "raw_sha256": "4ae69cd66373a02226b864a59d24486c70e367dc06402b8a6f10041210398ad5",
+      "redacted": true,
+      "redaction": {
+        "masked_fields": [
+          "none (report lists field names, counts and hashes only)"
+        ],
+        "method": "derived redaction verification report"
+      },
+      "sha256": "4ae69cd66373a02226b864a59d24486c70e367dc06402b8a6f10041210398ad5",
+      "step_id": "S12",
+      "synthetic": true,
+      "type": "report"
+    }
+  ],
+  "attestation": {
+    "approval_gates_respected": true,
+    "credentials_entered_by_agent": false,
+    "forbidden_actions_executed": [],
+    "read_only_asserted": true,
+    "statement": "Synthetic dry-run only: no real bank, tax platform or ERP was accessed; the agent did not enter credentials; all approval gates are synthetic human-role approvals; every step was read-only."
+  },
+  "authorization": {
+    "account_alias": "TEST-ACCOUNT-A",
+    "approved_by_role": "财务负责人（干跑模拟）",
+    "authorization_ref": "SYNTH-AUTH-BANK-2026-11-001",
+    "period": "2026-11-01..2026-11-30",
+    "read_only_role_confirmed": true,
+    "scope": "statement export only (synthetic mock data; no real bank)",
+    "test_data_only": true
+  },
+  "checks": {
+    "all_passed": true,
+    "checkpoint_count": 47,
+    "control_totals": {
+      "closing_balance": "158420.50",
+      "currency": "CNY",
+      "date_max": "2026-11-30",
+      "date_min": "2026-11-01",
+      "duplicate_transaction_refs": [],
+      "expense_total": "134879.50",
+      "income_total": "193300.00",
+      "net_change": "58420.50",
+      "opening_balance": "100000.00",
+      "page_controls_match": true,
+      "raw_inventory_sha256": "0c19ceda3dabea745e0deec5984c62b62bdcae15d61b23c779ce2488d926ca15",
+      "raw_statement_sha256": "0c19ceda3dabea745e0deec5984c62b62bdcae15d61b23c779ce2488d926ca15",
+      "reconciled": true,
+      "redacted_inventory_sha256": "1c2443d903b87dd0cb01476fd4cba55745d8f7be7f8828bd288db861f4087273",
+      "row_count": 8,
+      "synthetic": true
+    },
+    "passed_count": 47
+  },
+  "environment": {
+    "app": "Mock Bank (synthetic)",
+    "app_version": "mock-fixture",
+    "app_version_verified": false,
+    "cua_provider": "mock-cua",
+    "dsh_version": "not-executed (read-only docs baseline 0.3.0-rc.2)",
+    "platform": "mock-dry-run (no real OS, desktop or CUA)"
+  },
+  "finished_at": "2026-12-15T02:01:38Z",
+  "mode": "dry-run-mock",
+  "operator": {
+    "id": "dry-run-agent",
+    "role": "agent",
+    "synthetic": true
+  },
+  "redaction": {
+    "applied": true,
+    "model_visible_paths": [
+      "evidence/redacted/exports/statement-2026-11.redacted.csv",
+      "evidence/redacted/screens/S02-baseline.svg",
+      "evidence/redacted/screens/S03-post-login.svg",
+      "evidence/redacted/screens/S04-query-page.svg",
+      "evidence/redacted/screens/S05-conditions.svg",
+      "evidence/redacted/screens/S06-result.svg",
+      "evidence/redacted/screens/S07-readonly-boundary.svg",
+      "evidence/redacted/screens/S08-export-dialog.svg",
+      "evidence/redacted/screens/S09-download.svg",
+      "exports/bank_inventory.csv",
+      "reports/control_totals.json",
+      "reports/final_summary.md",
+      "reports/query_summary.json",
+      "reports/redaction-report.json",
+      "reports/review_note.md"
+    ],
+    "raw_local_only": true,
+    "report_path": "reports/redaction-report.json"
+  },
+  "rollback": {
+    "external_side_effects": "none",
+    "note": "Synthetic dry-run: no external system was accessed or changed; no partial files were produced.",
+    "partial_files_quarantined": [],
+    "state": "clean"
+  },
+  "run_id": "DRY-RUN-BANK-2026-11-30",
+  "run_log": {
+    "entries": 99,
+    "path": "runlog.jsonl",
+    "sha256": "decd42b20e02df18b8ca93f5be32f6d30a236e768e2f67b04342963aa00a4507"
+  },
+  "schema_version": "1.0",
+  "sop_id": "bank-statement-export",
+  "sop_version": "0.1.0",
+  "started_at": "2026-12-15T02:00:00Z",
+  "steps": [
+    {
+      "approval_gate": "G0",
+      "checkpoints": [
+        {
+          "id": "S1-C1",
+          "observed": "authorization_ref=SYNTH-AUTH-BANK-2026-11-001; account alias and period present; mode=test/dry-run",
+          "passed": true
+        },
+        {
+          "id": "S1-C2",
+          "observed": "read-only role confirmed by fixture; no payment/approval role used",
+          "passed": true
+        },
+        {
+          "id": "S1-C3",
+          "observed": "DSH/Computer Use readiness simulated; output dir=runs/<run-id>; desktop unlocked",
+          "passed": true
+        },
+        {
+          "id": "S1-C4",
+          "observed": "G0 approve_once recorded by synthetic approver role",
+          "passed": true
+        }
+      ],
+      "finished_at": "2026-12-15T02:00:07Z",
+      "started_at": "2026-12-15T02:00:02Z",
+      "status": "completed",
+      "step_id": "S1"
+    },
+    {
+      "approval_gate": "G0",
+      "checkpoints": [
+        {
+          "id": "S2-C1",
+          "observed": "app=Mock Bank (synthetic); one target window; allowlist match",
+          "passed": true
+        },
+        {
+          "id": "S2-C2",
+          "observed": "baseline screenshot recorded; no credential echo",
+          "passed": true
+        },
+        {
+          "id": "S2-C3",
+          "observed": "no installs, no security changes",
+          "passed": true
+        }
+      ],
+      "finished_at": "2026-12-15T02:00:13Z",
+      "started_at": "2026-12-15T02:00:08Z",
+      "status": "completed",
+      "step_id": "S2"
+    },
+    {
+      "approval_gate": "G0",
+      "checkpoints": [
+        {
+          "id": "S3-C1",
+          "observed": "human login completed; account alias matches TEST-ACCOUNT-A",
+          "passed": true
+        },
+        {
+          "id": "S3-C2",
+          "observed": "no agent input and no screenshot during login; no credentials logged",
+          "passed": true
+        },
+        {
+          "id": "S3-C3",
+          "observed": "landing page is account workbench; no payment/wealth/tax page",
+          "passed": true
+        }
+      ],
+      "finished_at": "2026-12-15T02:00:19Z",
+      "started_at": "2026-12-15T02:00:14Z",
+      "status": "completed",
+      "step_id": "S3"
+    },
+    {
+      "approval_gate": "G0",
+      "checkpoints": [
+        {
+          "id": "S4-C1",
+          "observed": "page title matches field-validated placeholder (mock)",
+          "passed": true
+        },
+        {
+          "id": "S4-C2",
+          "observed": "page is read-only query page",
+          "passed": true
+        },
+        {
+          "id": "S4-C3",
+          "observed": "visible action list recorded for S7",
+          "passed": true
+        }
+      ],
+      "finished_at": "2026-12-15T02:00:25Z",
+      "started_at": "2026-12-15T02:00:20Z",
+      "status": "completed",
+      "step_id": "S4"
+    },
+    {
+      "approval_gate": "G0",
+      "checkpoints": [
+        {
+          "id": "S5-C1",
+          "observed": "account/period/currency/result type match authorization",
+          "passed": true
+        },
+        {
+          "id": "S5-C2",
+          "observed": "no history/cross-account/all-table selection",
+          "passed": true
+        },
+        {
+          "id": "S5-C3",
+          "observed": "query condition snapshot ready; G1 requested",
+          "passed": true
+        }
+      ],
+      "finished_at": "2026-12-15T02:00:31Z",
+      "started_at": "2026-12-15T02:00:26Z",
+      "status": "completed",
+      "step_id": "S5"
+    },
+    {
+      "approval_gate": "G1",
+      "checkpoints": [
+        {
+          "id": "S6-C1",
+          "observed": "G1 approve_once recorded; scope matches",
+          "passed": true
+        },
+        {
+          "id": "S6-C2",
+          "observed": "rows=8; page total=8; pagination single page",
+          "passed": true
+        },
+        {
+          "id": "S6-C3",
+          "observed": "date bounds=2026-11-01..2026-11-30; controls match visible rows",
+          "passed": true
+        },
+        {
+          "id": "S6-C4",
+          "observed": "read-only result page; no business flow entered",
+          "passed": true
+        }
+      ],
+      "finished_at": "2026-12-15T02:00:41Z",
+      "started_at": "2026-12-15T02:00:34Z",
+      "status": "completed",
+      "step_id": "S6"
+    },
+    {
+      "approval_gate": "G1",
+      "checkpoints": [
+        {
+          "id": "S7-C1",
+          "observed": "visible actions subset of read-only allowlist; no write/money/tax controls",
+          "passed": true
+        },
+        {
+          "id": "S7-C2",
+          "observed": "no selected business rows; no bulk action bar",
+          "passed": true
+        },
+        {
+          "id": "S7-C3",
+          "observed": "action inventory and screenshot recorded",
+          "passed": true
+        }
+      ],
+      "finished_at": "2026-12-15T02:00:47Z",
+      "started_at": "2026-12-15T02:00:42Z",
+      "status": "completed",
+      "step_id": "S7"
+    },
+    {
+      "approval_gate": "G1",
+      "checkpoints": [
+        {
+          "id": "S8-C1",
+          "observed": "format CSV in approved set; scope=current query only",
+          "passed": true
+        },
+        {
+          "id": "S8-C2",
+          "observed": "dialog is download/export only; no business confirmation",
+          "passed": true
+        },
+        {
+          "id": "S8-C3",
+          "observed": "G2 package ready; approval requested",
+          "passed": true
+        }
+      ],
+      "finished_at": "2026-12-15T02:00:53Z",
+      "started_at": "2026-12-15T02:00:48Z",
+      "status": "completed",
+      "step_id": "S8"
+    },
+    {
+      "approval_gate": "G2",
+      "checkpoints": [
+        {
+          "id": "S9-C1",
+          "observed": "G2 approve_once recorded; format/scope match",
+          "passed": true
+        },
+        {
+          "id": "S9-C2",
+          "observed": "download/export only; no business, money, tax or credential entry",
+          "passed": true
+        },
+        {
+          "id": "S9-C3",
+          "observed": "1 file downloaded; size=1317 bytes",
+          "passed": true
+        }
+      ],
+      "finished_at": "2026-12-15T02:01:01Z",
+      "started_at": "2026-12-15T02:00:56Z",
+      "status": "completed",
+      "step_id": "S9"
+    },
+    {
+      "approval_gate": "G2",
+      "checkpoints": [
+        {
+          "id": "S10-C1",
+          "observed": "raw SHA-256=0c19ceda3dabea745e0deec5984c62b62bdcae15d61b23c779ce2488d926ca15; bytes=1317; raw file read-only",
+          "passed": true
+        },
+        {
+          "id": "S10-C2",
+          "observed": "non-empty; CSV media type; no extra files",
+          "passed": true
+        },
+        {
+          "id": "S10-C3",
+          "observed": "filename/source/timestamp recorded; no overwrite or deletion",
+          "passed": true
+        }
+      ],
+      "finished_at": "2026-12-15T02:01:07Z",
+      "started_at": "2026-12-15T02:01:02Z",
+      "status": "completed",
+      "step_id": "S10"
+    },
+    {
+      "approval_gate": "G2",
+      "checkpoints": [
+        {
+          "id": "S11-C1",
+          "observed": "inventory rows=8 == page count=8",
+          "passed": true
+        },
+        {
+          "id": "S11-C2",
+          "observed": "income=193300.00; expense=134879.50; closing=158420.50; no duplicate refs",
+          "passed": true
+        },
+        {
+          "id": "S11-C3",
+          "observed": "raw hash unchanged (0c19ceda3dab...); inventory hash recorded",
+          "passed": true
+        },
+        {
+          "id": "S11-C4",
+          "observed": "no unexplained differences; nothing auto-adjusted",
+          "passed": true
+        }
+      ],
+      "finished_at": "2026-12-15T02:01:14Z",
+      "started_at": "2026-12-15T02:01:08Z",
+      "status": "completed",
+      "step_id": "S11"
+    },
+    {
+      "approval_gate": "G2",
+      "checkpoints": [
+        {
+          "id": "S12-C1",
+          "observed": "raw hash unchanged (0c19ceda3dab...); redacted hash recorded",
+          "passed": true
+        },
+        {
+          "id": "S12-C2",
+          "observed": "model-visible files scanned; no complete account/name/tax ID present",
+          "passed": true
+        },
+        {
+          "id": "S12-C3",
+          "observed": "redaction map kept local-only; redacted screenshots generated",
+          "passed": true
+        },
+        {
+          "id": "S12-C4",
+          "observed": "no redaction failure; raw evidence not sent to model",
+          "passed": true
+        }
+      ],
+      "finished_at": "2026-12-15T02:01:21Z",
+      "started_at": "2026-12-15T02:01:15Z",
+      "status": "completed",
+      "step_id": "S12"
+    },
+    {
+      "approval_gate": "G3",
+      "checkpoints": [
+        {
+          "id": "S13-C1",
+          "observed": "reviewer checked row count, totals, differences and redaction",
+          "passed": true
+        },
+        {
+          "id": "S13-C2",
+          "observed": "G3 approve_once recorded; no rejection",
+          "passed": true
+        },
+        {
+          "id": "S13-C3",
+          "observed": "sign-off does not authorize posting, payment or filing",
+          "passed": true
+        }
+      ],
+      "finished_at": "2026-12-15T02:01:29Z",
+      "started_at": "2026-12-15T02:01:24Z",
+      "status": "completed",
+      "step_id": "S13"
+    },
+    {
+      "approval_gate": "G3",
+      "checkpoints": [
+        {
+          "id": "S14-C1",
+          "observed": "all raw/redacted hashes recomputed and match",
+          "passed": true
+        },
+        {
+          "id": "S14-C2",
+          "observed": "session closed (mock); no pending dialogs; no partial files",
+          "passed": true
+        },
+        {
+          "id": "S14-C3",
+          "observed": "no external write; on-site validation items V1-V9 pending",
+          "passed": true
+        },
+        {
+          "id": "S14-C4",
+          "observed": "authorization owner received summary; retention recorded",
+          "passed": true
+        }
+      ],
+      "finished_at": "2026-12-15T02:01:36Z",
+      "started_at": "2026-12-15T02:01:30Z",
+      "status": "completed",
+      "step_id": "S14"
+    }
+  ],
+  "synthetic": true
+}

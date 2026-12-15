@@ -1,0 +1,1220 @@
+# 银行回单与流水只读导出 SOP
+# 状态：草稿（未在真实网银/ERP 上执行过，需现场验证）。仅用于授权测试账户与合成数据干跑。
+schema_version: "1.0"
+id: bank-statement-export
+version: "0.1.0"
+title: 银行回单与流水只读导出 SOP
+summary: 在已授权的对公网银或 ERP 银行模块中，以只读方式查询并导出指定账户、指定期间的电子回单与流水，落盘本地清单与控制总额，形成带哈希、脱敏与人工审批门的证据包；不转账、不支付、不申报、不输入真实密码。
+domain: banking
+mode: read_only
+maturity: draft
+dry_run:
+  scenario: examples/scenarios/bank-statement-export.yaml
+  note: 干跑使用合成账户与合成流水，不连接任何真实银行或 ERP。
+
+validation:
+  status: not-field-validated
+  field_verified: false
+  validated_against: []
+  disclaimer: "需现场验证：本 SOP 未在真实网银或 ERP 上执行过，不声明兼容任何具体银行、ERP 版本或界面。银行/ERP 的菜单名称、导出格式、权限模型、风控提示与登录方式，须由实施方在测试账户上逐项验证后，才可用于生产。"
+  notes:
+    - "本包仅用合成/模拟数据做干跑（examples/dry-run），不代表任何真实系统的行为。"
+    - "如后续完成现场验证，请在 validated_against 与 validation_evidence 中记录系统、版本、日期、执行人、证据路径，并将 status 改为 field-validated；否则保持 not-field-validated。"
+    - "未在现场验证前，不得在对外材料中声称本 SOP 已验证、兼容或适用于任何具体银行/ERP 版本。"
+
+objective: "让代理在人工授权与审批门约束下，完成“登录后只读查询 → 范围确认 → 导出下载 → 本地哈希与清单 → 控制总额校验 → 脱敏 → 人工签核 → 留档”的银行回单/流水导出闭环，并向财务/审计交付可复核的本地证据包。全程只读，外部业务状态零变更；任何资金、支付、申报动作由禁止规则与停机条件硬性拦截。"
+
+scope:
+  applies_to:
+    - "对公网银（桌面浏览器或桌面客户端）中已授权的账户明细、电子回单、对账单的只读查询与导出。"
+    - "ERP 银行模块/资金模块中已存在的回单、流水或对账查询结果之只读查询与导出。"
+    - "单账户、单期间（建议不超过 1 个自然月）的小批量导出；优先在银行/ERP 提供的测试账户或测试账套上验证。"
+    - "登录、二次验证、UKey/证书操作由授权人工完成后，代理在已登录会话内执行只读流程。"
+  not_applicable:
+    - "任何转账、支付、代发、缴费、还款、理财、赎回、签约、额度或账户变更操作。"
+    - "税务申报、缴税、开票、红冲、作废、勾选确认等任何涉税动作（本 SOP 不进入涉税模块）。"
+    - "个人网银、手机银行、信贷/投资/外汇交易、票据/信用证/保函等需要审批或对外承诺的业务。"
+    - "要求代理输入真实密码、短信/令牌验证码、UKey/证书口令或 PIN 的场景。"
+    - "绕过验证码、风控提示、浏览器安全控件或银行安全策略的任何做法。"
+    - "无法确认只读权限、无法取得书面授权，或需要管理员/高权限账号的场景。"
+  environment:
+    - "DSH 桌面端，macOS 14+ 或 Windows 11 x64；官方 Computer Use 不支持 WSL/Linux，具体受支持平台须现场确认。"
+    - "已开启 DSH 自动电脑操作，已装载对应平台 provider，并已对目标应用完成应用授权；桌面保持解锁、非 UAC 提权应用。"
+    - "浏览器/网银客户端、操作系统、显示缩放与语言固定；应用身份、版本与窗口标题记入运行环境。"
+    - "本地运行目录可写；具备 Python 3.10+（用于哈希、脱敏、清单与控制总额校验），不依赖银行/ERP 直连。"
+  users:
+    - "账户持有人/财务负责人：提供书面授权，担任审批门与最终签核人。"
+    - "出纳/财务专员：完成人工登录、MFA/UKey 操作与现场旁站。"
+    - "实施/审计人员：执行现场验证、复核证据包与保留策略。"
+
+risk:
+  level: high
+  data_classification: confidential
+  external_side_effects: none
+  impact_if_misused: "误触转账/支付/代发会立即造成资金损失；误触签约、理财或账户变更会改变法律关系；原始回单/流水外泄会暴露账户、交易对手、余额与经营信息；代理接触凭据会破坏凭据边界与审计可归责性。"
+  read_only_guarantee: "所有步骤均为只读：side_effect 仅允许 none/local_file/local_state，read_only 恒为 true；任何对外写入、资金或申报动作均由 forbidden_actions、停机条件与 fail-closed 审批门禁止；未获人工批准或审批超时即中止。"
+
+prerequisites:
+  authorization:
+    - id: A1
+      requirement: "由账户持有人/财务负责人签署书面授权（或等效工单），写明：账户别名、账号后 4 位或内部代号、查询期间、用途、导出范围、授权人、有效期与数据保留要求。"
+      evidence: "authorization_ref（工单号/审批记录），写入证据清单 authorization"
+      blocking: true
+    - id: A2
+      requirement: "确认使用只读角色/查询权限账号；若网银/ERP 无真正只读角色，须由授权人工旁站并双人复核，且不得使用具有支付或审批权限的账号。"
+      evidence: "角色与权限页截图或管理员确认（现场验证项 V1）"
+      blocking: true
+    - id: A3
+      requirement: "首轮必须在银行测试账户/沙箱或 ERP 测试账套完成；生产账户仅在测试通过、完成现场验证清单并取得生产切换审批后使用。"
+      evidence: "test_account_confirmation（测试账户说明与切换审批）"
+      blocking: true
+    - id: A4
+      requirement: "人工登录协议：账号密码、短信/令牌验证码、UKey/证书口令、PIN 仅由授权人工操作；代理不读取、不代填、不复述、不记录，也不在凭据输入期间截图。"
+      evidence: "已确认的凭据处理条款（授权书或本 SOP 确认页）"
+      blocking: true
+  environment:
+    - id: E1
+      requirement: "DSH 自动电脑操作已完成应用授权；目标网银/ERP 应用与窗口身份在允许清单内，未授权应用一律拒绝。"
+      evidence: "应用授权页与窗口清单截图/记录（environment_snapshot）"
+      blocking: true
+    - id: E2
+      requirement: "运行前确认桌面解锁、无 UAC 提示、无远程连接断线；录屏/截图与模型数据边界已告知授权人并获同意。"
+      evidence: "运行前环境检查记录"
+      blocking: true
+    - id: E3
+      requirement: "固定运行目录（runs/<run-id>/），原始证据、脱敏副本、导出文件、报表与日志分目录存放；目录权限仅授权角色可读。"
+      evidence: "目录清单与权限检查"
+      blocking: false
+  human_roles:
+    - role: "账户持有人/财务负责人"
+      responsibility: "签署授权、回答审批门 G0–G3、复核控制总额与差异、最终签核；对生产数据导出与保留期限负责。"
+    - role: "出纳/财务专员"
+      responsibility: "现场完成登录、MFA/UKey 操作与旁站；在代理暂停时接管输入；确认账户别名与页面一致。"
+    - role: "实施/审计人员"
+      responsibility: "执行现场验证清单、检查脱敏与哈希、处理异常升级；不得代签审批门。"
+  data_preparation:
+    - id: D1
+      requirement: "准备合成或已脱敏的测试数据（账户别名、期间、预期行数/总额）用于干跑；真实数据仅在授权与现场验证通过后使用。"
+      evidence: "测试数据说明与预期控制总额（tests 或 examples 目录）"
+      blocking: true
+  stop_conditions:
+    - "出现密码/验证码/UKey 口令/PIN 输入框，或登录态失效、需要重新认证：立即交给授权人工处理，代理退出输入路径。"
+    - "出现转账、支付、代发、缴费、还款、理财、赎回、签约、账户变更、票据/保函等页面、按钮或弹窗：立即停止，不点击。"
+    - "出现申报、缴税、开票、红冲、作废、勾选确认等涉税页面、按钮或弹窗：立即停止，不点击。"
+    - "出现非纯导出/下载语义的确认、提交、审核、保存、删除类对话框：立即按 Esc 或关闭控件退出并停止，转 R6。"
+    - "目标应用、窗口、URL 或账户别名与授权清单不一致，或出现未知弹窗、软件/证书安装、安全设置变更：停止并升级。"
+    - "审批门被拒绝、超时、无应答，或审批人与授权人不一致：中止本次运行，保留证据。"
+    - "发现完整账号、户名、税号、证件号、手机号等敏感值无法在本地完成脱敏：暂停交接，不将原始证据送入模型。"
+    - "桌面锁定、UAC 提示、远程连接断线、CUA 应用授权被拒绝/撤销：停止，等待人工处理。"
+    - "任何步骤的只读边界校验失败（出现写操作控件、非预期页面或数据不一致未解释）：停止，不扩大查询范围。"
+
+forbidden_actions:
+  - id: F-PAY
+    category: payment
+    rule: "禁止任何自动转账、支付、代发、缴费、还款、理财购买/赎回、签约、额度或账户变更；不得点击具有资金或法律效力的按钮。"
+    why: "资金动作不可逆且超出只读授权范围；误触可能立即造成损失。"
+    enforcement: [policy, gate, validator, runtime_stop]
+    detection: "校验器扫描步骤 action 与 cua 中的支付类动词；运行日志只记录读取/下载类 action_class；人工旁站复核。"
+  - id: F-TAX
+    category: tax_filing
+    rule: "禁止任何自动申报、缴税、开票、红冲、作废、勾选确认、抄税/清卡或上传涉税数据；即使页面出现涉税入口也不得进入。"
+    why: "涉税动作具有法定申报效力，本 SOP 仅处理银行回单/流水。"
+    enforcement: [policy, gate, validator, runtime_stop]
+    detection: "校验器扫描步骤 action/cua 中的涉税动词；停机条件要求遇到涉税页面立即停止并升级。"
+  - id: F-CRED
+    category: credentials
+    rule: "禁止代理输入、读取、代填、复述或记录真实密码、短信/令牌验证码、OTP、PIN、UKey/证书口令；凭据输入只能由授权人工完成。"
+    why: "凭据属于不可共享秘密；代理接触会破坏可归责性并可能导致账户被盗用。"
+    enforcement: [policy, gate, validator, runtime_stop, manifest_check]
+    detection: "校验器禁止步骤 action/cua 中出现向凭据字段输入的模式；运行日志与证据清单禁止记录凭据；人工登录期间不截图。"
+  - id: F-WRITE
+    category: write
+    rule: "禁止在网银/ERP 中新建、修改、删除、保存、提交、审核、过账、结账、反结账或写回任何业务数据；只允许查询、下载、导出、打印与本地落盘。"
+    why: "保持外部业务状态零变更，是本 SOP 的只读不变量。"
+    enforcement: [policy, gate, validator, runtime_stop]
+    detection: "校验器扫描步骤 action/cua 的写入类动词并限制 side_effect 仅为 none/local_file/local_state；运行日志禁止写回类事件。"
+  - id: F-BYPASS
+    category: security_bypass
+    rule: "禁止绕过审批门、应用授权、验证码或风控提示；禁止关闭审计/日志、安装软件或证书、修改安全设置、使用管理员或高权限账号。"
+    why: "绕过安全控制会破坏审计链与授权边界，并可能违反银行/ERP 使用条款。"
+    enforcement: [policy, gate, validator, runtime_stop]
+    detection: "审批门必须由人工逐次批准且默认拒绝；运行日志记录所有门决策；出现权限变更/安装界面即停机。"
+  - id: F-EXFIL
+    category: data_exfiltration
+    rule: "禁止将原始回单、流水、截图上传到未授权外部服务、网盘、邮箱或公共链接；禁止把完整账号、户名、税号、证件号、手机号送入模型或运行日志。"
+    why: "银行数据属于高敏感商业秘密与个人信息，外泄会造成资金与合规风险。"
+    enforcement: [policy, validator, manifest_check, runtime_stop]
+    detection: "脱敏校验检查模型可见文件与日志是否残留完整敏感值；证据清单只登记本地路径与哈希；禁止网络外发工具。"
+  - id: F-EVIDENCE
+    category: evidence_tampering
+    rule: "禁止删除、覆盖、修改、伪造原始证据、截图、哈希、审批记录或运行日志；发现错误必须追加更正记录并保留原件。"
+    why: "证据链完整性是审计与争议处理的前提。"
+    enforcement: [policy, validator, manifest_check, runtime_stop]
+    detection: "原始文件只读保存；校验器复算 SHA-256；运行日志追加写入；任何哈希不一致按失败处理并升级。"
+  - id: F-SCOPE
+    category: scope_creep
+    rule: "禁止查询或导出与授权无关的账户、期间、字段或他人数据；禁止全量历史导出、跨主体查询或扩大日期范围。"
+    why: "最小必要原则；超范围会扩大数据泄露面并违反授权。"
+    enforcement: [policy, gate, validator, runtime_stop]
+    detection: "G0/G1 核对账户与期间；步骤校验点比对查询条件与授权范围；运行日志记录实际条件。"
+
+approval_gates:
+  - id: G0
+    name: 授权、范围与环境确认
+    when: session_start
+    covers_steps: [S1, S2, S3, S4, S5]
+    approver:
+      role: "账户持有人/财务负责人"
+      must_be_human: true
+    question: "请确认：授权工单与账户别名一致、期间与导出范围在授权内、使用只读角色、运行环境与输出目录已就绪。是否允许开始本次只读导出？"
+    required_evidence:
+      - "authorization_ref（授权工单/审批记录）"
+      - "账户别名与期间、导出范围"
+      - "只读角色确认（或旁站/双人复核安排）"
+      - "运行环境、应用授权与输出目录"
+    decision: approve_once
+    single_use: true
+    expires: run
+    default_on_no_response: deny
+    on_reject: abort
+    rationale: "在打开任何银行数据页面前，由授权人一次性确认授权、最小范围与只读边界；无应答即拒绝，避免默认放行。"
+  - id: G1
+    name: 查询范围与只读操作集确认
+    when: before_step:S6
+    covers_steps: [S6, S7, S8]
+    approver:
+      role: "账户持有人/财务负责人"
+      must_be_human: true
+    question: "查询条件已按授权填写，结果页仅用于只读查询与导出。是否确认按当前账户、期间与字段执行查询，并进入范围/只读边界复核？"
+    required_evidence:
+      - "S5 查询条件快照（脱敏）"
+      - "授权账户别名、期间与字段范围"
+      - "预期结果形态（回单/流水/对账单）"
+    decision: approve_once
+    single_use: true
+    expires: step
+    default_on_no_response: deny
+    on_reject: abort
+    rationale: "在执行查询前再次锁定账户、期间与字段，防止超范围访问；只授权当前查询与后续只读复核。"
+  - id: G2
+    name: 敏感数据导出/下载授权
+    when: before_step:S9
+    covers_steps: [S9, S10, S11, S12]
+    approver:
+      role: "账户持有人/财务负责人"
+      must_be_human: true
+    question: "只读查询已完成，导出格式、范围、输出目录与脱敏方案已确认。是否允许下载/导出该结果并在本地落盘、哈希、生成清单与脱敏副本？"
+    required_evidence:
+      - "S6-S8 查询结果摘要（行数、日期边界、控制总额，脱敏）"
+      - "导出格式与范围（仅当前查询，不含全量历史）"
+      - "输出目录与脱敏方案"
+      - "授权工单引用"
+    decision: approve_once
+    single_use: true
+    expires: step
+    default_on_no_response: deny
+    on_reject: abort
+    rationale: "下载会在本地生成敏感数据副本，必须以一次性人工审批为门；拒绝或超时则保留只读现场并中止。"
+  - id: G3
+    name: 交付前人工复核与签核
+    when: before_step:S13
+    covers_steps: [S13, S14]
+    approver:
+      role: "财务负责人/审计复核人"
+      must_be_human: true
+    question: "控制总额、差异项、脱敏校验与证据清单已生成。是否确认复核通过、允许封存证据包并结束本次只读导出？"
+    required_evidence:
+      - "控制总额与校验报告"
+      - "差异/例外清单（如有）及说明"
+      - "脱敏校验报告与模型可见文件清单"
+      - "证据清单预览（文件、哈希、审批记录）"
+    decision: approve_once
+    single_use: true
+    expires: run
+    default_on_no_response: deny
+    on_reject: abort
+    rationale: "交付前由人类对数字与脱敏结果负责；签核只表示确认本证据包，不授权任何后续入账、支付或申报动作。"
+
+steps:
+  - id: S1
+    title: 预检与授权核对
+    actor: agent+human
+    intent: "在接触任何银行页面前核对授权、范围、只读角色、运行环境与输出目录，并取得 G0 审批。"
+    action: "加载本 SOP 与授权工单，核对账户别名、期间、导出范围、只读角色或旁站安排、测试/生产模式；检查 DSH 自动电脑操作已启用、应用授权有效、桌面解锁、输出目录可写且位于工作区 runs/<run-id>/ 下；向人工请求 G0 审批，批准后创建运行目录并记录环境快照。"
+    inputs:
+      - "authorization_ref"
+      - "account_alias"
+      - "period"
+      - "mode（test/prod）"
+      - "run_id"
+    checkpoints:
+      - id: S1-C1
+        type: assertion
+        check: "授权工单存在且账户别名、期间、导出范围、授权人与有效期齐全；测试/生产模式已明确记录。"
+        evidence: [E-S1-1, E-S1-4]
+      - id: S1-C2
+        type: assertion
+        check: "已确认只读角色，或有书面旁站/双人复核安排；未使用具有支付/审批权限的账号。"
+        evidence: [E-S1-1, E-S1-3]
+      - id: S1-C3
+        type: assertion
+        check: "DSH 自动电脑操作与目标应用授权就绪，桌面解锁，输出目录限定在本次运行目录内。"
+        evidence: [E-S1-3, E-S1-2]
+      - id: S1-C4
+        type: human
+        check: "G0 审批记录为 approve_once，审批人为授权人，批准范围覆盖本次账户与期间。"
+        evidence: [E-S1-1]
+    evidence:
+      - id: E-S1-1
+        type: approval_record
+        capture: "G0 审批记录：审批人角色/代号、时间、批准范围、授权工单引用；不含真实姓名与凭据。"
+        redaction: local-only
+      - id: E-S1-2
+        type: run_log
+        capture: "运行日志：预检结果、环境检查项、G0 请求与决定。"
+        redaction: local-only
+      - id: E-S1-3
+        type: environment_snapshot
+        capture: "环境快照：平台、DSH 版本、CUA 提供方、应用名与版本（未验证时标记 not-field-verified）、显示缩放/语言。"
+        redaction: local-only
+      - id: E-S1-4
+        type: authorization_ref
+        capture: "授权工单引用与范围摘要（仅工单号、账户别名、期间、范围，不含账号全量）。"
+        redaction: local-only
+    approval_gate: G0
+    side_effect: local_state
+    read_only: true
+    sensitive: false
+    stop_if:
+      - "无有效授权、授权范围与请求不一致、只读角色无法确认且无旁站安排。"
+      - "目标应用不在授权清单、CUA 未启用/应用授权被拒、桌面锁定或输出目录不可写。"
+    on_fail: R2
+    timeout_seconds: 300
+  - id: S2
+    title: 选择已授权应用并记录基线
+    actor: agent
+    intent: "只选择授权清单内的网银/ERP 应用与窗口，记录基线截图与页面状态。"
+    action: "读取 CUA 能力与窗口列表，选择授权清单内的目标应用与唯一目标窗口；记录应用名、窗口标题与初始页面状态并采集基线截图；若当前为登录页则暂停并转入 S3；出现未知应用、未知弹窗或安全控件安装界面立即停止。"
+    cua: |
+      const caps = await cua.getCapabilities();
+      inspect(caps);
+      const apps = await cua.listApps();
+      inspect(apps);
+      // 仅选择授权清单内的应用；不选择未知应用，不启动与任务无关的程序。
+    inputs:
+      - "approved_app_allowlist"
+      - "run_id"
+    checkpoints:
+      - id: S2-C1
+        type: assertion
+        check: "所选应用与窗口身份在授权允许清单内，且仅存在一个目标窗口。"
+        evidence: [E-S2-2]
+      - id: S2-C2
+        type: observation
+        check: "基线截图与页面状态已记录；如为登录页，未出现任何凭据回显。"
+        evidence: [E-S2-1]
+      - id: S2-C3
+        type: assertion
+        check: "未安装软件/证书、未修改安全设置、未打开无关应用或标签页。"
+        evidence: [E-S2-3]
+    evidence:
+      - id: E-S2-1
+        type: screenshot
+        capture: "基线截图：目标窗口初始状态（登录页不采集；敏感区域以脱敏副本呈现）。"
+        redaction: masked
+      - id: E-S2-2
+        type: ax_excerpt
+        capture: "窗口/应用身份摘要与允许清单比对结果。"
+        redaction: masked
+      - id: E-S2-3
+        type: run_log
+        capture: "应用选择、窗口选择与基线观察记录。"
+        redaction: local-only
+    approval_gate: G0
+    side_effect: none
+    read_only: true
+    sensitive: false
+    stop_if:
+      - "目标应用/窗口不在允许清单，或出现未知弹窗、软件/证书安装、权限变更界面。"
+      - "桌面锁定、UAC 提示、CUA 连接失败或应用授权被拒绝。"
+    on_fail: R2
+    timeout_seconds: 120
+  - id: S3
+    title: 人工登录与二次验证
+    actor: human
+    intent: "由授权人工完成登录、MFA 与 UKey/证书操作；代理暂停，不接触任何凭据。"
+    action: "代理暂停并退出键盘/鼠标操作；由出纳/财务专员在目标应用窗口内自行完成登录、二次验证与 UKey/证书操作；代理不代填、不复述、不记录任何凭据，且登录与凭据处理期间不采集截图；人工确认已进入账户首页后，代理恢复观察并记录登录结果。"
+    checkpoints:
+      - id: S3-C1
+        type: human
+        check: "人工确认登录成功且当前账户别名与授权一致；未出现异常安全提示。"
+        evidence: [E-S3-3, E-S3-2]
+      - id: S3-C2
+        type: assertion
+        check: "登录与凭据输入期间无代理输入、无截图、运行日志不含任何凭据内容。"
+        evidence: [E-S3-1]
+      - id: S3-C3
+        type: observation
+        check: "登录后首页为预期账户工作台，未自动跳转至支付、理财、签约或申报页面。"
+        evidence: [E-S3-2]
+    evidence:
+      - id: E-S3-1
+        type: run_log
+        capture: "人工登录交接记录：暂停/恢复时间、结果与异常；不记录账号、密码、验证码、UKey 口令或 PIN。"
+        redaction: local-only
+      - id: E-S3-2
+        type: screenshot
+        capture: "登录后首页（脱敏副本）：账户别名与工作台；账号/姓名等敏感字段遮罩。"
+        redaction: masked
+      - id: E-S3-3
+        type: report
+        capture: "人工登录交接说明（仅时间、操作人角色、结果），不含凭据。"
+        redaction: masked
+    approval_gate: G0
+    side_effect: none
+    read_only: true
+    sensitive: false
+    stop_if:
+      - "登录要求代理输入密码、验证码、UKey 口令或 PIN，或要求安装未知证书/安全控件。"
+      - "登录后进入支付、理财、签约、申报或账户变更页面，或账户别名与授权不一致。"
+    on_fail: R1
+    timeout_seconds: 600
+  - id: S4
+    title: 进入只读查询页
+    actor: agent
+    intent: "按标准菜单路径进入账户明细/回单查询页面，确认页面只读语义。"
+    action: "从已登录工作台按标准菜单进入账户明细、电子回单或对账单查询页；读取页面标题、面包屑与可见操作项；采集页面截图与可访问性树摘要；若找不到标准入口或页面呈现写操作语义，停止并转 R3。"
+    cua: |
+      const wins = await app.getWindows();
+      inspect(wins);
+      const win = await app.getWindow(windowId);
+      const tree = await win.getAccessibilityTree();
+      inspect(tree);
+      // 仅通过可见的查询/明细/回单/对账单入口导航；不进入支付、理财、签约或涉税入口。
+    inputs:
+      - "expected_page_title"
+      - "menu_path_from_validation"
+    checkpoints:
+      - id: S4-C1
+        type: assertion
+        check: "页面标题/面包屑与现场验证过的查询页一致，或已记录差异并停止。"
+        evidence: [E-S4-2, E-S4-1]
+      - id: S4-C2
+        type: assertion
+        check: "当前页面为查询/明细/回单/对账单类只读页面，未进入支付、理财、签约、申报或账户变更入口。"
+        evidence: [E-S4-2, E-S4-3]
+      - id: S4-C3
+        type: observation
+        check: "已记录可见操作项清单，供 S7 只读边界复核比对。"
+        evidence: [E-S4-2]
+    evidence:
+      - id: E-S4-1
+        type: screenshot
+        capture: "查询页初始截图（脱敏副本），显示页面标题与查询区。"
+        redaction: masked
+      - id: E-S4-2
+        type: ax_excerpt
+        capture: "查询页标题、关键字段标签与可见操作项清单摘要。"
+        redaction: masked
+      - id: E-S4-3
+        type: run_log
+        capture: "导航路径、页面身份与只读检查结果。"
+        redaction: local-only
+    approval_gate: G0
+    side_effect: none
+    read_only: true
+    sensitive: false
+    stop_if:
+      - "标准菜单路径不存在、页面标题与基线差异大，或出现未知弹窗。"
+      - "页面属于支付、理财、签约、申报、账户变更等非授权模块。"
+      - "查询页要求重新认证、下载安全控件或修改浏览器设置。"
+    on_fail: R3
+    timeout_seconds: 180
+  - id: S5
+    title: 设置查询条件与范围
+    actor: agent
+    intent: "按授权填写账户、期间与字段条件，确保最小必要、不超范围。"
+    action: "在查询页选择授权账户别名、起止日期、币种与所需结果类型；逐项读取可访问性树核对取值与授权范围完全一致；采集条件快照（脱敏）；不勾选全量历史、不扩大期间、不更改账户；填写后请求 G1 审批。"
+    cua: |
+      const tree = await win.getAccessibilityTree();
+      inspect(tree);
+      // 仅向查询条件字段填写已授权值；不触碰支付、签约、申报等字段。
+      // 日期与账户取值需与授权工单逐项比对后再进入 S6。
+    inputs:
+      - "account_alias"
+      - "start_date"
+      - "end_date"
+      - "currency"
+      - "result_type"
+    checkpoints:
+      - id: S5-C1
+        type: assertion
+        check: "查询账户别名、起止日期、币种、结果类型与授权工单完全一致；期间不超过授权上限。"
+        evidence: [E-S5-1, E-S5-2]
+      - id: S5-C2
+        type: assertion
+        check: "未启用全量历史、跨主体、跨账户或额外敏感字段；必要字段最小化。"
+        evidence: [E-S5-2, E-S5-3]
+      - id: S5-C3
+        type: human
+        check: "G1 所需条件快照已就绪并提交人工审批。"
+        evidence: [E-S5-1, E-S5-3]
+    evidence:
+      - id: E-S5-1
+        type: screenshot
+        capture: "查询条件区截图（脱敏副本）：账户别名、期间、币种、结果类型。"
+        redaction: masked
+      - id: E-S5-2
+        type: ax_excerpt
+        capture: "条件字段键值与授权范围比对摘要（账号仅后 4 位）。"
+        redaction: masked
+      - id: E-S5-3
+        type: run_log
+        capture: "条件填写、范围检查与 G1 审批请求记录。"
+        redaction: local-only
+    approval_gate: G0
+    side_effect: local_state
+    read_only: true
+    sensitive: false
+    stop_if:
+      - "账户下拉项与授权别名不一致，或日期控件强制超出授权期间。"
+      - "查询页要求选择与授权无关的字段、跨主体数据或全量历史。"
+      - "页面出现自动保存、提交或业务确认等非查询语义控件。"
+    on_fail: R3
+    timeout_seconds: 180
+  - id: S6
+    title: 执行只读查询并读取结果摘要
+    actor: agent
+    intent: "在 G1 批准后执行只读查询，读取并记录结果头、行数、日期边界与控制总额。"
+    action: "确认 G1 为 approve_once 后，按已核对条件触发查询/搜索类只读控件；等待结果加载完成；读取列头、结果行数、日期边界、分页信息与页面显示的控制总额，并与预期形态比对；采集结果页截图（脱敏）与摘要；空结果、错误页、写操作弹窗或超时立即按对应恢复流程处理。"
+    cua: |
+      const tree = await win.getAccessibilityTree();
+      inspect(tree);
+      // 仅操作查询/搜索类只读控件；若可见控件不含查询语义或出现业务确认框，立即停止并转 R3/R6。
+    inputs:
+      - "g1_approved"
+      - "expected_columns"
+      - "expected_control_rule"
+    checkpoints:
+      - id: S6-C1
+        type: assertion
+        check: "G1 审批为 approve_once 且审批范围与当前查询一致。"
+        evidence: [E-S6-4]
+      - id: S6-C2
+        type: count
+        check: "结果行数与页面显示的总条数一致；分页时逐页合计与总数一致；空结果按 R9 处理。"
+        evidence: [E-S6-2, E-S6-3]
+      - id: S6-C3
+        type: value
+        check: "日期边界落在授权期间内；页面控制总额与可见行合计一致（如有差异记入差异项）。"
+        evidence: [E-S6-2, E-S6-3]
+      - id: S6-C4
+        type: assertion
+        check: "结果页为只读查询结果，未自动进入任何业务办理流程。"
+        evidence: [E-S6-1, E-S6-4]
+    evidence:
+      - id: E-S6-1
+        type: screenshot
+        capture: "查询结果页截图（脱敏副本）：列头、行数、日期边界摘要区。"
+        redaction: masked
+      - id: E-S6-2
+        type: ax_excerpt
+        capture: "结果页可访问性摘要：列名、总条数、分页、日期边界与可见操作项。"
+        redaction: masked
+      - id: E-S6-3
+        type: report
+        capture: "查询结果摘要（脱敏）：行数、日期边界、控制总额、分页信息、预期差异。"
+        redaction: masked
+      - id: E-S6-4
+        type: run_log
+        capture: "G1 决定、查询动作与结果观察记录。"
+        redaction: local-only
+    approval_gate: G1
+    side_effect: none
+    read_only: true
+    sensitive: true
+    stop_if:
+      - "G1 未批准、被拒绝或已过期；审批范围与当前查询不一致。"
+      - "出现业务确认/提交类弹窗、验证码、重新登录或异常风控提示。"
+      - "查询结果超出授权期间/账户，或页面进入非查询模块。"
+    on_fail: R5
+    timeout_seconds: 300
+  - id: S7
+    title: 只读边界复核
+    actor: agent
+    intent: "在下载前复核页面可见操作项与只读边界，排除任何写操作或资金入口。"
+    action: "读取结果页全部可见操作项与链接文本，与只读允许集合（查询、刷新、导出、下载、打印、回单/明细详情、分页、返回）比对；确认当前未勾选可批量办理的记录、无批量办理工具条、无签约/理财/申报/账户变更入口；记录操作项清单与截图；发现任何集合外操作项立即停止并转 R6。"
+    cua: |
+      const tree = await win.getAccessibilityTree();
+      inspect(tree);
+      // 只读取可见操作项与页面状态，不触发任何集合外控件。
+    checkpoints:
+      - id: S7-C1
+        type: assertion
+        check: "页面可见操作项均属于只读允许集合；未发现资金、理财、签约、申报、账户变更或业务提交类控件。"
+        evidence: [E-S7-2, E-S7-1]
+      - id: S7-C2
+        type: assertion
+        check: "当前没有处于可批量办理/审批状态的记录选择，也无工具条可触发批量动作。"
+        evidence: [E-S7-2, E-S7-3]
+      - id: S7-C3
+        type: observation
+        check: "操作项清单、页面状态与截图已记录，供 G2 审批参考。"
+        evidence: [E-S7-1, E-S7-2]
+    evidence:
+      - id: E-S7-1
+        type: screenshot
+        capture: "结果页操作区截图（脱敏副本），显示工具条/按钮/记录选择状态。"
+        redaction: masked
+      - id: E-S7-2
+        type: ax_excerpt
+        capture: "可见操作项与链接文本清单；记录选择状态。"
+        redaction: masked
+      - id: E-S7-3
+        type: run_log
+        capture: "只读边界复核结果与操作项比对记录。"
+        redaction: local-only
+    approval_gate: G1
+    side_effect: none
+    read_only: true
+    sensitive: true
+    stop_if:
+      - "出现只读允许集合之外的按钮、链接、菜单项或批量工具条。"
+      - "存在已选中的业务记录或提示“批量办理/审批/提交”的入口。"
+      - "页面要求重新认证、安装控件或跳转其他业务模块。"
+    on_fail: R6
+    timeout_seconds: 180
+  - id: S8
+    title: 选择导出格式与范围
+    actor: agent+human
+    intent: "在 G2 前确定导出格式、范围与输出位置，仅导出当前查询结果。"
+    action: "打开导出/下载选项（如弹出对话框则只读取选项，不触发业务动作）；选择已批准的格式与范围（当前查询结果、当前页/全部结果按授权），不选择全量历史或额外字段；向人工请求 G2 审批，批准后再进入 S9。"
+    cua: |
+      const tree = await win.getAccessibilityTree();
+      inspect(tree);
+      // 仅读取导出选项与范围；不选择全量历史、不修改查询范围。
+    inputs:
+      - "approved_export_formats"
+      - "approved_scope"
+      - "output_dir"
+    checkpoints:
+      - id: S8-C1
+        type: assertion
+        check: "导出格式在批准集合内；范围等于当前只读查询结果，不含全量历史或跨期间数据。"
+        evidence: [E-S8-2, E-S8-1]
+      - id: S8-C2
+        type: assertion
+        check: "导出选项对话框仅包含格式/范围/下载类语义，无业务提交或审批语义。"
+        evidence: [E-S8-2, E-S8-3]
+      - id: S8-C3
+        type: human
+        check: "G2 所需摘要、格式、范围、输出目录与脱敏方案已提交人工审批。"
+        evidence: [E-S8-1, E-S8-3]
+    evidence:
+      - id: E-S8-1
+        type: screenshot
+        capture: "导出选项对话框截图（脱敏副本）：格式、范围与确认控件。"
+        redaction: masked
+      - id: E-S8-2
+        type: ax_excerpt
+        capture: "导出格式、范围、字段与对话框语义摘要。"
+        redaction: masked
+      - id: E-S8-3
+        type: run_log
+        capture: "导出选项选择与 G2 审批请求记录。"
+        redaction: local-only
+    approval_gate: G1
+    side_effect: local_state
+    read_only: true
+    sensitive: true
+    stop_if:
+      - "导出对话框包含业务提交、审批、签约、理财、申报等语义，或要求额外凭据。"
+      - "只能选择全量历史/跨期间/额外敏感字段，或无法限定到当前查询结果。"
+      - "导出格式不在批准集合，或需要安装未知插件/控件。"
+    on_fail: R3
+    timeout_seconds: 180
+  - id: S9
+    title: 执行只读下载/导出
+    actor: agent
+    intent: "在 G2 批准后触发下载，严格限制在下载/导出语义内，避免任何业务确认。"
+    action: "确认 G2 为 approve_once 后，按已批准格式触发下载/导出控件；若弹出对话框，先读取完整文本，仅在语义为格式或下载提示时继续；出现任何业务办理、凭据或安全控件语义，立即按 Esc 或关闭控件退出并转 R6；等待下载完成并记录下载文件列表。"
+    cua: |
+      const tree = await win.getAccessibilityTree();
+      inspect(tree);
+      // G2 已批准后，仅触发已核对的下载/导出控件；出现其他语义的对话框立即退出。
+      // 不向任何字段键入凭据或业务数据。
+    inputs:
+      - "g2_approved"
+      - "approved_export_formats"
+      - "output_dir"
+    checkpoints:
+      - id: S9-C1
+        type: assertion
+        check: "G2 审批为 approve_once，批准格式与范围与本次下载一致。"
+        evidence: [E-S9-3]
+      - id: S9-C2
+        type: assertion
+        check: "本次仅触发下载/导出；未出现业务提交、资金、涉税或凭据输入。"
+        evidence: [E-S9-1, E-S9-3]
+      - id: S9-C3
+        type: count
+        check: "下载完成且目标文件出现在运行目录/批准下载位置；文件数、类型与批准格式一致。"
+        evidence: [E-S9-2]
+    evidence:
+      - id: E-S9-1
+        type: screenshot
+        capture: "下载过程/对话框截图（脱敏副本）；无对话框则记录结果页状态。"
+        redaction: masked
+      - id: E-S9-2
+        type: export_file
+        capture: "下载得到原始文件（先进入运行目录暂存区，随后在 S10 隔离为只读原始证据）。"
+        redaction: local-only
+      - id: E-S9-3
+        type: run_log
+        capture: "G2 决定、下载动作、下载文件列表与结果。"
+        redaction: local-only
+    approval_gate: G2
+    side_effect: local_file
+    read_only: true
+    sensitive: true
+    stop_if:
+      - "G2 未批准、被拒绝、过期或审批范围与下载范围不一致。"
+      - "出现业务确认、资金、涉税、凭据或证书控件；或下载被风控/额外认证拦截。"
+      - "下载了与授权范围不符的文件或额外文件。"
+    on_fail: R6
+    timeout_seconds: 300
+  - id: S10
+    title: 原始证据隔离与哈希
+    actor: agent
+    intent: "把下载文件移入只读原始证据目录，立即计算 SHA-256 与大小，禁止修改。"
+    action: "将下载文件复制/移动至 runs/<run-id>/evidence/raw/ 并设置为只读；对每个原始文件计算 SHA-256、字节数与媒体类型，记入清单；保留原始文件名与下载来源（步骤/页面/时间）；不打开修改、不重命名覆盖、不删除；若文件为空、截断或类型不符，转入 R4。"
+    inputs:
+      - "downloaded_files"
+      - "run_id"
+    checkpoints:
+      - id: S10-C1
+        type: hash
+        check: "每个原始文件在落盘后立即计算 SHA-256 与字节数，并写入证据清单；原始文件只读。"
+        evidence: [E-S10-2, E-S10-1]
+      - id: S10-C2
+        type: assertion
+        check: "文件非空、扩展名/媒体类型与批准格式一致；不存在额外未授权文件。"
+        evidence: [E-S10-1, E-S10-3]
+      - id: S10-C3
+        type: assertion
+        check: "原始文件名、来源步骤与采集时间可追溯；未覆盖、未删除任何证据。"
+        evidence: [E-S10-3]
+    evidence:
+      - id: E-S10-1
+        type: export_file
+        capture: "只读原始证据副本（evidence/raw/ 下，保持下载字节不变）。"
+        redaction: local-only
+      - id: E-S10-2
+        type: sha256
+        capture: "原始文件 SHA-256、字节数、媒体类型与采集时间记录。"
+        redaction: none
+      - id: E-S10-3
+        type: run_log
+        capture: "隔离、哈希与来源映射记录。"
+        redaction: local-only
+    approval_gate: G2
+    side_effect: local_file
+    read_only: true
+    sensitive: true
+    stop_if:
+      - "文件为空、截断、哈希计算失败，或出现未授权额外文件。"
+      - "原始证据目录不可写/只读属性设置失败，或需覆盖已有原始证据。"
+    on_fail: R4
+    timeout_seconds: 180
+  - id: S11
+    title: 生成本地清单与控制总额
+    actor: agent
+    intent: "从原始导出文件生成规范化的本地清单，并用本地脚本计算控制总额、日期边界与重复项。"
+    action: "用本地 Python 脚本解析已隔离的 CSV/XLSX 等表格导出（PDF 回单只做元数据与页数校验），生成规范化清单 CSV；统计行数、金额合计、日期边界、币种与重复流水号，写入控制总额报告；与 S6 页面摘要逐项比对；发现差异保留原始值并记入差异清单，不自行调平。"
+    cua: |
+      // 本步骤不调用 CUA；仅用本地脚本处理已落盘文件，不联网、不回写银行/ERP。
+    inputs:
+      - "raw_export_files"
+      - "s6_summary"
+      - "parser_mode"
+    checkpoints:
+      - id: S11-C1
+        type: count
+        check: "清单行数、分页合计与页面总条数一致（或差异已记录并解释）。"
+        evidence: [E-S11-2, E-S11-1]
+      - id: S11-C2
+        type: value
+        check: "金额合计与页面控制总额一致（精确到分，容差 0.00）；日期边界在授权期间内；无重复流水号。"
+        evidence: [E-S11-2, E-S11-4]
+      - id: S11-C3
+        type: hash
+        check: "原始文件哈希在解析前后保持不变；清单与报告均记录哈希。"
+        evidence: [E-S11-3, E-S11-2]
+      - id: S11-C4
+        type: assertion
+        check: "差异项均保留原始值与说明，未被自动调平或修改。"
+        evidence: [E-S11-2, E-S11-4]
+    evidence:
+      - id: E-S11-1
+        type: export_file
+        capture: "规范化本地清单 CSV（含源文件哈希列；原始字段仅本地受限保存）。"
+        redaction: local-only
+      - id: E-S11-2
+        type: control_totals
+        capture: "控制总额报告：行数、金额合计、日期边界、币种、重复检查、差异清单。"
+        redaction: masked
+      - id: E-S11-3
+        type: sha256
+        capture: "解析前后原始文件哈希校验记录。"
+        redaction: none
+      - id: E-S11-4
+        type: run_log
+        capture: "本地解析、控制总额计算与比对记录。"
+        redaction: local-only
+    approval_gate: G2
+    side_effect: local_file
+    read_only: true
+    sensitive: true
+    stop_if:
+      - "解析得到的总行数/总额与页面摘要不一致且无法解释；或发现重复流水号/跨期数据。"
+      - "导出文件格式无法解析、编码异常或疑似截断。"
+      - "任何脚本需要联网、回写银行/ERP 或修改原始证据。"
+    on_fail: R5
+    timeout_seconds: 300
+  - id: S12
+    title: 生成脱敏副本与校验报告
+    actor: agent
+    intent: "对清单、截图与报告做字段级脱敏，保留原始与脱敏双哈希，确保模型可见内容不含完整敏感值。"
+    action: "运行本地脱敏脚本，对账号、户名、税号/证件号、手机号/邮箱等字段按规则遮蔽；生成脱敏清单、脱敏截图副本与脱敏报告；对原始与脱敏文件分别计算 SHA-256；扫描模型可见文件确认无完整账号、姓名、税号、证件号、手机号与邮箱；脱敏映射仅存本地受限目录；任一校验失败转 R7。"
+    inputs:
+      - "evidence_items"
+      - "redaction_rules"
+      - "run_id"
+    checkpoints:
+      - id: S12-C1
+        type: hash
+        check: "原始与脱敏文件双哈希齐全，原始文件哈希与 S10/S11 一致；未覆盖原始证据。"
+        evidence: [E-S12-4, E-S12-2]
+      - id: S12-C2
+        type: assertion
+        check: "模型可见内容不含完整账号、姓名、税号、证件号、手机号、邮箱；脱敏报告记录字段与数量。"
+        evidence: [E-S12-1, E-S12-2]
+      - id: S12-C3
+        type: assertion
+        check: "脱敏映射仅存本地受限目录，不属于模型可见清单；截图脱敏副本已生成。"
+        evidence: [E-S12-1, E-S12-3]
+      - id: S12-C4
+        type: assertion
+        check: "脱敏失败时未将原始证据送入模型，已按 R7 暂停/隔离。"
+        evidence: [E-S12-5]
+    evidence:
+      - id: E-S12-1
+        type: redaction_report
+        capture: "脱敏校验报告：字段、遮蔽规则、扫描结果、模型可见文件清单。"
+        redaction: masked
+      - id: E-S12-2
+        type: export_file
+        capture: "脱敏清单 CSV（模型可见/交付版本）。"
+        redaction: masked
+      - id: E-S12-3
+        type: screenshot
+        capture: "脱敏截图副本（用于报告/模型可见；原始截图仅本地保存）。"
+        redaction: masked
+      - id: E-S12-4
+        type: sha256
+        capture: "原始与脱敏文件双哈希对照表。"
+        redaction: none
+      - id: E-S12-5
+        type: run_log
+        capture: "脱敏执行、扫描与失败处理记录。"
+        redaction: local-only
+    approval_gate: G2
+    side_effect: local_file
+    read_only: true
+    sensitive: true
+    stop_if:
+      - "扫描发现完整敏感值残留、脱敏脚本报错或映射文件落入模型可见目录。"
+      - "原始文件哈希发生变化，或需要修改原始证据才能完成脱敏。"
+    on_fail: R7
+    timeout_seconds: 240
+  - id: S13
+    title: 人工复核与签核
+    actor: human
+    intent: "由财务负责人/审计复核人复核控制总额、差异、脱敏与证据清单，并给出 G3 决定。"
+    action: "向人工呈报控制总额报告、差异清单、脱敏校验报告与证据清单预览（不含原始敏感字段）；由人工核对数字、差异说明、脱敏结果与保留期限；记录 approve_once 或拒绝/补充要求；签核仅确认本证据包，不授权入账、支付或申报。"
+    checkpoints:
+      - id: S13-C1
+        type: human
+        check: "复核人已核对行数、金额合计、日期边界、差异项与脱敏结果，并记录决定与意见。"
+        evidence: [E-S13-1, E-S13-2]
+      - id: S13-C2
+        type: assertion
+        check: "G3 审批记录包含审批人角色/代号、时间、范围与决定；拒绝时进入中止流程。"
+        evidence: [E-S13-1, E-S13-3]
+      - id: S13-C3
+        type: assertion
+        check: "签核意见明确不含自动入账、支付、申报或回写授权。"
+        evidence: [E-S13-2]
+    evidence:
+      - id: E-S13-1
+        type: approval_record
+        capture: "G3 审批记录：审批人角色/代号、时间、范围、决定与意见摘要。"
+        redaction: local-only
+      - id: E-S13-2
+        type: report
+        capture: "人工复核记录：核对项、差异接受/拒绝说明、保留期限确认。"
+        redaction: masked
+      - id: E-S13-3
+        type: run_log
+        capture: "G3 请求、决定与签核记录。"
+        redaction: local-only
+    approval_gate: G3
+    side_effect: none
+    read_only: true
+    sensitive: false
+    stop_if:
+      - "G3 被拒绝、超时、无应答，或复核人要求补充/重导。"
+      - "复核发现差异未解释、脱敏不合格或证据清单缺项。"
+    on_fail: R5
+    timeout_seconds: 600
+  - id: S14
+    title: 收尾、清理与证据封存
+    actor: agent+human
+    intent: "结束只读会话、清理临时文件、封存证据清单并确认外部状态零变更。"
+    action: "由人工或经人工同意的只读退出操作结束网银/ERP 会话；关闭无关窗口与对话框；将未能确认的临时文件移入 quarantine/ 并保留；生成本次运行最终证据清单 manifest.json 与运行日志；复算全部哈希；核对未发生任何业务写入；记录待现场验证项与保留期限；向授权人呈报摘要。"
+    cua: |
+      // 仅执行只读退出/关闭窗口；如页面提示未保存或业务确认，按 Esc 关闭并转 R6。
+    checkpoints:
+      - id: S14-C1
+        type: hash
+        check: "最终证据清单中全部原始/脱敏文件哈希复算一致；manifest 与运行日志可追溯。"
+        evidence: [E-S14-4, E-S14-1]
+      - id: S14-C2
+        type: assertion
+        check: "会话已退出或由人工确认关闭；无待处理弹窗；临时/未确认文件已隔离且未删除原始证据。"
+        evidence: [E-S14-2, E-S14-3]
+      - id: S14-C3
+        type: assertion
+        check: "已核对本次运行仅产生本地文件与日志，外部业务状态零变更；待现场验证项已列明。"
+        evidence: [E-S14-3, E-S14-1]
+      - id: S14-C4
+        type: human
+        check: "授权人收到最终摘要；保留期限与销毁责任人已记录。"
+        evidence: [E-S14-3, E-S14-1]
+    evidence:
+      - id: E-S14-1
+        type: manifest
+        capture: "最终证据清单 manifest.json：授权、审批门、步骤、产物哈希、脱敏、回滚与声明。"
+        redaction: local-only
+      - id: E-S14-2
+        type: run_log
+        capture: "完整运行日志 JSONL：步骤、检查点、审批门、产物与清理记录。"
+        redaction: local-only
+      - id: E-S14-3
+        type: report
+        capture: "最终摘要：导出范围、行数与总额、差异、脱敏结果、待现场验证项与保留期限。"
+        redaction: masked
+      - id: E-S14-4
+        type: sha256
+        capture: "最终哈希复算清单（全部原始/脱敏文件、运行日志）。"
+        redaction: none
+    approval_gate: G3
+    side_effect: local_file
+    read_only: true
+    sensitive: false
+    stop_if:
+      - "退出会话时出现业务确认、保存提示或未预期页面；或存在未解释的写入迹象。"
+      - "哈希复算不一致、证据缺失、临时文件无法隔离。"
+    on_fail: R8
+    timeout_seconds: 240
+
+evidence_plan:
+  required_artifacts: [approval_record, screenshot, export_file, sha256, run_log, redaction_report, manifest]
+  hash:
+    algorithm: sha256
+    on_capture: true
+    raw_immutable: true
+    chain_note: "原始文件进入 evidence/raw/ 后只读；每次采集/派生即记录 SHA-256；运行结束由校验器复算 manifest 中全部哈希；不覆盖旧记录，更正以追加方式留痕。"
+  storage:
+    run_dir: "runs/<run-id>/"
+    raw: "runs/<run-id>/evidence/raw/"
+    redacted: "runs/<run-id>/evidence/redacted/"
+    exports: "runs/<run-id>/exports/"
+    reports: "runs/<run-id>/reports/"
+    manifest: "runs/<run-id>/manifest.json"
+    run_log: "runs/<run-id>/runlog.jsonl"
+  manifest_schema: schema/evidence.schema.json
+  screenshot_rules:
+    - "仅在证明页面状态、范围或结果摘要时截图；登录与凭据输入期间不截图。"
+    - "截图优先裁剪到目标区域；涉及账号、户名、税号、证件号、手机号时使用遮罩或脱敏副本。"
+    - "每张截图记录 step_id、窗口/页面身份、采集时间、raw_sha256 与 redacted_sha256。"
+    - "原始截图只保存在本机 evidence/raw/，模型与报告仅接收脱敏副本。"
+  manifest_rules:
+    - "每次运行一个 manifest.json，字段遵循 schema/evidence.schema.json；未知/未验证字段如实标记，不伪造。"
+    - "approvals 必须逐一记录 SOP 全部门（本 SOP 为 G0–G3），每个门记录审批人角色/代号、时间、范围、决定与证据引用。"
+    - "artifacts 记录每个产物的原始与脱敏路径、SHA-256、字节数、类型与脱敏字段；校验器复算不一致即失败。"
+    - "attestation 必须声明只读、凭据未由代理输入、审批门被遵守、未执行禁止动作。"
+  retention: "原始证据默认保留 30 天（或按组织财务/隐私政策），脱敏报告随审计底稿保留；到期销毁须经授权人批准并保留销毁记录。运行日志与审批记录随审计档案保留，不得删除。"
+
+data_handling:
+  classification: confidential
+  sensitive_fields:
+    - category: credential
+      field: "网银/ERP 登录密码、短信/令牌验证码、UKey/证书口令、PIN"
+      masking: "禁止采集、禁止代理输入、禁止记录或复述；仅授权人工操作"
+      model_visible: forbidden
+    - category: account_number
+      field: "银行账号/卡号、回单账号、查询账户全号"
+      masking: "仅保留后 4 位（如 ****1234）；截图与模型可见内容遮罩"
+      model_visible: masked
+    - category: name
+      field: "账户名称、交易对手户名、经办人/审批人姓名"
+      masking: "保留首字/前两字 + ***；截图遮罩；日志仅用角色/代号"
+      model_visible: masked
+    - category: identifier
+      field: "统一社会信用代码/纳税人识别号、证件号、流水号、回单编号"
+      masking: "税号/证件号仅保留前 4 后 4 或后 4 位；流水号保留后 4 位 + SHA-256 指纹"
+      model_visible: masked
+    - category: contact
+      field: "手机号、邮箱、地址"
+      masking: "手机 138****5678；邮箱首字符 + ***@域名；地址只保留城市/层级"
+      model_visible: masked
+    - category: amount
+      field: "交易金额、账户余额、控制总额"
+      masking: "原始明细金额仅存本地受限目录；模型可见默认仅聚合控制总额（必要时）"
+      model_visible: masked
+    - category: reference
+      field: "回单号、交易流水号、业务参考号"
+      masking: "保留后 4 位 + SHA-256 指纹用于对账匹配；完整值仅本地受限"
+      model_visible: masked
+  model_boundary:
+    screenshots_to_model: "DSH 会把 CUA 截图送入当前配置的模型提供方；仅在必要时采集，送入前尽量裁剪/遮罩或使用本地脱敏副本。登录/凭据输入期间不采集截图。"
+    raw_evidence: "原始文件、原始截图与脱敏映射仅保存在本机受限运行目录，不进入模型上下文、不上传外部服务；模型只接收脱敏副本与聚合摘要。"
+    allow_image_model: "若当前模型不支持图像，改用可访问性树文本 + 本地导出文件校验；不因截图不可用而绕过范围/总额/脱敏校验。"
+  redaction:
+    required: true
+    method: "本地脚本 validator/redaction.py 做字段级遮蔽；文本/CSV 按字段规则替换，截图裁剪后以遮罩覆盖敏感区域；保留原始与脱敏双副本并分别计算 SHA-256。"
+    mapping_storage: "redaction-map.json 仅存本机受限目录（建议权限 0600），不进入模型、不上传；运行结束按保留策略处理。"
+    verify: "脱敏副本与模型可见内容不得出现完整账号、姓名、税号、证件号、手机号或邮箱；由 tests/test_redaction.py 与运行日志校验；失败按 R7 中止。"
+    raw_and_redacted_hashes: "每条证据同时记录 raw_sha256 与 redacted_sha256；原始文件只读不覆盖，脱敏副本可复算。"
+  retention:
+    raw: "默认 30 天或按组织财务档案/隐私政策执行；到期销毁需授权人批准并记录。"
+    redacted: "随审计底稿保留；不含可直接识别个人的完整字段。"
+    logs: "运行日志与审批记录随审计档案保留；追加写入，不得删除或篡改。"
+  prohibited:
+    - "通过聊天、邮件、网盘、公共链接或未授权外部服务传输原始回单、流水与截图。"
+    - "把完整账号、证件号、姓名、手机号、邮箱写入模型提示词、运行日志或提交信息。"
+    - "关闭 DSH 审计/日志，绕过应用授权与审批门，或在凭据输入期间采集截图。"
+
+failure_recovery:
+  - id: R1
+    class: auth_or_mfa
+    failure: "登录态失效、MFA/UKey 超时、页面要求重新认证，或人工登录未完成。"
+    detect: "出现登录/验证码/证书提示，或首页账户别名与授权不一致；S3 校验点失败。"
+    immediate_action: "代理立即暂停并退出输入路径；由授权人工重新完成登录与验证；期间不截图、不记录凭据；恢复后重新核对账户别名。"
+    resume: S3
+    abort: false
+    evidence: ["run_log", "登录后首页脱敏截图"]
+    prevent: "运行前确认登录方式与超时策略，并安排人工在场；凭据仅由人工操作。"
+  - id: R2
+    class: app_consent_or_capability
+    failure: "CUA 不可用、应用授权被拒/撤销、目标应用不在允许清单、平台不支持或桌面锁定。"
+    detect: "APP_ACCESS_DENIED、应用/窗口缺失、CUA 能力缺失、UAC/锁屏提示或应用身份不符。"
+    immediate_action: "停止操作；记录错误与现场；由授权人检查 DSH 自动电脑操作、provider 与应用授权；在不改变安全策略的前提下恢复后从 S2 重试。"
+    resume: S2
+    abort: false
+    evidence: ["run_log", "environment_snapshot"]
+    prevent: "S1 预检环境与应用授权；固定允许清单；提前确认平台支持范围。"
+  - id: R3
+    class: ui_divergence
+    failure: "菜单路径、页面标题、按钮文案或导出选项与 SOP/现场基线不一致，或出现未知页面。"
+    detect: "S4/S5/S8 校验点不匹配，出现未记录控件或未知弹窗。"
+    immediate_action: "停止前进，不点击未知控件；采集脱敏截图与可访问性摘要；记录差异并转入人工确认；必要时中止本次运行并更新现场验证项。"
+    resume: abort
+    abort: true
+    evidence: ["run_log", "页面脱敏截图", "ax_excerpt"]
+    prevent: "上线前完成现场验证并维护页面基线；对未知页面坚持 fail-closed。"
+  - id: R4
+    class: export_partial_or_corrupt
+    failure: "下载文件为空、截断、编码异常、格式不符，或出现额外未授权文件。"
+    detect: "S9/S10 文件大小为 0、哈希计算失败、媒体类型/扩展名不符、文件数与预期不符。"
+    immediate_action: "将可疑文件移入 quarantine/ 并保留；不覆盖原始证据；记录哈希与现象；经 G2 重新批准后重试下载；不得自行修复原始文件。"
+    resume: S9
+    abort: false
+    evidence: ["run_log", "quarantine 列表与哈希"]
+    prevent: "下载后立即校验大小/类型/哈希；仅选择批准格式；保持下载目录隔离。"
+  - id: R5
+    class: verification_mismatch
+    failure: "行数、控制总额、日期边界、币种或重复流水号与页面摘要不一致。"
+    detect: "S6/S11/S13 校验点失败，或人工复核发现差异未解释。"
+    immediate_action: "保留原始数据与差异清单，不自行调平或修改；暂停并请求人工复核；必要时重新查询/重导；差异未解释前不进入交付签核。"
+    resume: S6
+    abort: false
+    evidence: ["run_log", "control_totals 报告", "差异清单"]
+    prevent: "查询后先记录页面控制总额；本地解析采用确定性规则并将差异显式列出。"
+  - id: R6
+    class: unexpected_write_dialog
+    failure: "出现转账、支付、代发、缴费、理财、签约、申报、开票、审核、过账、删除、保存、提交或凭据输入等非只读语义的弹窗/页面。"
+    detect: "S7/S8/S9/S14 操作项语义扫描发现集合外控件，或页面/对话框文本含非只读语义。"
+    immediate_action: "立即停止操作；按 Esc 或关闭控件退出对话框，不点击任何业务确认控件；保留脱敏截图/文本证据；中止本次运行并按组织事件流程升级，核对无业务状态变更。"
+    resume: abort
+    abort: true
+    evidence: ["run_log", "弹窗脱敏截图", "ax_excerpt"]
+    prevent: "S7 只读边界复核；S9 仅触发下载语义控件；审批门与停机条件 fail-closed。"
+  - id: R7
+    class: redaction_failure
+    failure: "脱敏脚本报错、模型可见内容残留完整敏感值、映射文件落入未授权目录，或原始证据被改动。"
+    detect: "S12 扫描命中完整账号/姓名/税号/证件号/手机号/邮箱；哈希不一致；映射路径越界。"
+    immediate_action: "立即停止；将可疑模型可见副本移入 quarantine/，不送入模型；保留原始证据；修复脱敏规则后在本地副本重跑；再次失败则中止并升级。"
+    resume: S12
+    abort: false
+    evidence: ["run_log", "redaction_report", "quarantine 列表"]
+    prevent: "脱敏后强制扫描；模型可见目录与原始证据目录隔离；映射文件仅本地受限。"
+  - id: R8
+    class: runtime_timeout_or_disconnect
+    failure: "CUA 超时、桌面锁定、UAC 提示、远程连接断线、网络抖动或应用无响应。"
+    detect: "S2–S14 操作超时、Cua 错误码、窗口失联、桌面锁定提示。"
+    immediate_action: "停止重试；保留当前证据与日志；由人工解除锁定/UAC/网络问题；恢复后重新读取页面状态与校验点，再决定是否从最近已通过步骤继续；连续失败则中止。"
+    resume: S2
+    abort: false
+    evidence: ["run_log", "错误摘要"]
+    prevent: "运行前检查桌面解锁与网络；设置合理超时；不盲目重放输入。"
+  - id: R9
+    class: empty_result
+    failure: "授权范围内查询结果为 0 行，或页面提示无数据。"
+    detect: "S6 行数为 0，且条件与授权一致。"
+    immediate_action: "核对账户、期间与结果类型无误后，不扩大范围；记录空结果证据与说明，交由人工决定是否结束或调整授权范围。"
+    resume: abort
+    abort: true
+    evidence: ["run_log", "空结果脱敏截图", "空结果说明"]
+    prevent: "预检期间与数据可用性；坚持最小范围，不因空结果擅自扩大查询。"
+
+rollback:
+  external_side_effects: none
+  expected_state_change: "网银/ERP 业务状态应完全不变；仅本地运行目录新增证据、清单、报告与日志。"
+  pre_checks:
+    - "运行前记录授权范围与只读角色确认，作为外部状态基线。"
+    - "S7 复核页面无批量办理/写入入口，确认只读边界。"
+  rollback_steps:
+    - "若发现任何非只读动作（业务提交、资金、涉税、账户变更、删除等），立即停止并保留现场；不要再次点击，也不要尝试用反向操作抵消。"
+    - "将未确认或可疑本地临时文件移入 runs/<run-id>/quarantine/，保留文件名与哈希；不删除原始证据与运行日志。"
+    - "在人工监督下结束会话，保存当前页面截图与运行日志，记录发生时间、步骤与现象。"
+  cleanup:
+    - "临时下载区与无法确认的文件移入 quarantine/ 隔离保存；原始证据与日志不删除。"
+    - "关闭无关窗口与对话框；确认没有待确认的业务弹窗后由人工退出会话。"
+  verification:
+    - "由授权人核对账户余额、交易状态与审批记录是否与运行前一致，确认外部状态零变更、无写入发生。"
+    - "复算 manifest 中全部哈希，确认证据链完整；如发现外部变化或哈希不一致，立即升级。"
+  escalation:
+    - "如发现外部业务状态发生变化，立即联系账户持有人、银行/ERP 管理员与信息安全/事件响应负责人，按组织事件流程处理。"
+    - "如发现数据泄露或脱敏失败，按组织隐私/数据事件流程上报并保留证据。"
+  evidence_retention: "原始证据、原始截图、脱敏映射、运行日志与审批记录全部保留，不因回滚删除；仅隔离可疑临时文件并记录隔离清单。"
+
+outputs:
+  - id: O1
+    name: 原始回单与流水文件
+    path: "runs/<run-id>/evidence/raw/"
+    description: "下载得到的原始文件，只读保存并记录 SHA-256 与字节数。"
+  - id: O2
+    name: 规范化本地清单
+    path: "runs/<run-id>/exports/bank_inventory.csv"
+    description: "本地解析生成的流水/回单清单，含源文件哈希列与流水号指纹。"
+  - id: O3
+    name: 控制总额与差异报告
+    path: "runs/<run-id>/reports/control_totals.json"
+    description: "行数、金额合计、日期边界、币种、重复检查与差异说明。"
+  - id: O4
+    name: 脱敏副本与脱敏报告
+    path: "runs/<run-id>/evidence/redacted/"
+    description: "模型可见/交付用的脱敏清单与截图副本，及脱敏校验报告。"
+  - id: O5
+    name: 证据清单、运行日志与审批记录
+    path: "runs/<run-id>/manifest.json"
+    description: "包含授权、G0–G3 审批、步骤校验点、产物哈希、回滚状态与只读声明的证据清单。"
+
+needs_on_site_validation:
+  - id: V1
+    item: "只读角色与权限边界：网银/ERP 是否存在真正只读角色、能否导出回单与流水、是否有下载/打印限制。"
+    why: "若账号含支付/审批权限，单纯流程约束不足以消除误触风险，必须现场核对角色与权限。"
+    owner: "实施人员/账户管理员"
+    blocking: true
+    status: pending
+  - id: V2
+    item: "实际菜单路径、页面标题、按钮文案与导出格式（PDF/CSV/XLSX/OFD/ZIP 等）及编码。"
+    why: "SOP 不绑定具体银行/ERP 版本，UI 差异会导致步骤与校验点失效。"
+    owner: "实施人员/财务专员"
+    blocking: true
+    status: pending
+  - id: V3
+    item: "登录方式与认证边界：是否强制 UKey/证书/短信/扫码；人工登录能否暂停并移交；登录态超时时长。"
+    why: "代理不得接触凭据；需验证人工交接与超时恢复在真实系统上可行。"
+    owner: "出纳/财务专员"
+    blocking: true
+    status: pending
+  - id: V4
+    item: "DSH CUA 对该应用/窗口的可访问性：可访问性树可读性、截图/坐标、弹窗与安全控件、桌面锁定影响。"
+    why: "官方 CUA 仅支持 macOS 14+/Windows 11 x64；银行安全控件/自绘界面可能无法读取或操作。"
+    owner: "实施人员/DSH 管理员"
+    blocking: true
+    status: pending
+  - id: V5
+    item: "导出确认框与风控提示的实际行为：是否存在“确认导出”之外的业务确认、短信/UKey 签名或审批流。"
+    why: "若导出触发业务确认，代理必须停机交人工，不能按纯下载处理。"
+    owner: "实施人员/财务负责人"
+    blocking: true
+    status: pending
+  - id: V6
+    item: "查询/导出数据量、分页、日期跨度限制与超时/限流行为。"
+    why: "大查询可能异步、分页或触发风控，影响行数/总额校验与重试策略。"
+    owner: "实施人员"
+    blocking: false
+    status: pending
+  - id: V7
+    item: "真实数据上的脱敏可行性：PDF 回单/截图遮罩、账号/户名/税号识别、保留后 4 位是否满足组织要求。"
+    why: "PDF/图片脱敏与文本字段不同，需验证遮罩不会遗漏或误伤。"
+    owner: "信息安全/审计人员"
+    blocking: true
+    status: pending
+  - id: V8
+    item: "审批人角色、授权流程与应急联系人：双人复核、审批留档、拒绝/超时升级路径。"
+    why: "审批门必须由可追责的人类承担；需与组织流程对齐。"
+    owner: "财务负责人/信息安全"
+    blocking: false
+    status: pending
+  - id: V9
+    item: "DSH 版本与 CUA provider 兼容性（本 SOP 按 0.3.0-rc.2 文档只读核对，未做运行验证）。"
+    why: "DSH 处于快速迭代期，工具/权限/事件语义可能变化；需在目标版本上复验。"
+    owner: "DSH 管理员"
+    blocking: true
+    status: pending
+
+references:
+  - title: "DSH 用户指南：自动电脑操作（Computer Use）"
+    url: "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/computer-use.zh.md"
+    note: "启用方式、应用授权、PTC 建议、使用限制（macOS 14+/Windows 11 x64，不支持 WSL/Linux）。2026-12-15 只读核对。"
+  - title: "DSH 子系统：计算机操作（CUA）"
+    url: "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/computer-use.zh.md"
+    note: "应用授权、权限页、cua/* 事件、cua_run_code、系统键鼠与 cua/operation-prepare 语义。"
+  - title: "DSH CUA 包参考（@deepseek-ai/dsh-cua）"
+    url: "https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/computer-use/cua/README.zh.md"
+    note: "cua 对象 API、窗口截图与附件路径、审批/撤销/停止行为。"
+  - title: "DSH 用户审批子系统"
+    url: "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/approval.zh.md"
+    note: "审批策略 ask/never、approval/asked 与 approval/decided 审计事件；本 SOP 的审批门仍要求人类显式 approve_once。"
+  - title: "DSH 技能（Skills）子系统"
+    url: "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.zh.md"
+    note: "SKILL.md 发现位置、kebab-case 名称、frontmatter 与调用策略；本包的 skill/cua-industry-sop 即按此组织。"
+  - title: "市场核实：DSH 行业 CUA SOP（2026-12-15）"
+    path: "MARKET-VERIFICATION.md"
+    note: "本包的 npm/GitHub/网页检索记录、相邻项目与“仍为空白”的结论。"
+  - title: "相邻财务工具：dsh-bankrec / dsh-einvoice / dsh-ap-three-way"
+    url: "https://github.com/PerryLink/dsh-bankrec"
+    note: "离线流水/发票/三单匹配与底稿工具；本 SOP 输出可交给其做本地核对，不重复实现其解析能力。"
+  - title: "内部前序复核：行业 CUA SOP 空白（2026-12-14）"
+    path: "01-research/dsh-linux-seeds-2026-12-14/OVERLAP/08-market-vertical-institutions.md"
+    note: "前序市场复核结论；本次 2026-12-15 独立检索复核一致。"
+
+changelog:
+  - version: "0.1.0"
+    date: "2026-12-15"
+    note: "首版：14 步只读流程、G0–G3 审批门、8 类禁止动作、8+1 失败恢复、证据/脱敏/回滚规范；仅合成数据干跑，未做现场验证。"

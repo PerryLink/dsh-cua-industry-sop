@@ -1,0 +1,13 @@
+{
+  "amount_total": "140000.00",
+  "date_max": "2026-11-29",
+  "date_min": "2026-11-02",
+  "entity_alias": "TEST-ENTITY-A",
+  "grand_total": "158200.00",
+  "invoice_type": "销项",
+  "page_controls_match": true,
+  "period": "2026-11-01..2026-11-30",
+  "source_row_count": 10,
+  "synthetic": true,
+  "tax_total": "18200.00"
+}
