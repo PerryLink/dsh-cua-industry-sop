@@ -494,7 +494,7 @@
     "app_version": "mock-fixture",
     "app_version_verified": false,
     "cua_provider": "mock-cua",
-    "dsh_version": "not-executed (read-only docs baseline 0.3.0-rc.2)",
+    "dsh_version": "not-executed (read-only docs baseline 0.3.0-rc.3)",
     "platform": "mock-dry-run (no real OS, desktop or CUA)"
   },
   "finished_at": "2026-12-15T03:01:41Z",

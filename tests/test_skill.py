@@ -2,12 +2,18 @@
 from __future__ import annotations
 
 import json
+import os
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 import yaml
 
 from conftest import EXPECTED_IDS, PACK_ROOT
+
+SKILL_SRC = PACK_ROOT / "skill" / "cua-industry-sop"
+INSTALLER = PACK_ROOT / "install_skill.py"
 
 
 def _split_frontmatter(text: str) -> tuple[dict, str]:
@@ -87,6 +93,43 @@ def test_readme_required_boundaries():
         assert (PACK_ROOT / "sops" / f"{sid}.yaml").is_file()
 
 
+def test_rc3_cua_baseline_and_standard_mode_documented():
+    readme = (PACK_ROOT / "README.md").read_text(encoding="utf-8")
+    skill = (SKILL_SRC / "SKILL.md").read_text(encoding="utf-8")
+    market = (PACK_ROOT / "MARKET-VERIFICATION.md").read_text(encoding="utf-8")
+    for name, text in (("README", readme), ("SKILL.md", skill), ("MARKET-VERIFICATION", market)):
+        for phrase in (
+            "0.3.0-rc.3",
+            "Standard",
+            "web_search",
+            "web_fetch",
+            "offerSkill",
+            "真机",
+            "真账户",
+        ):
+            assert phrase in text, f"{name} missing rc.3 fact {phrase!r}"
+    for phrase in ("ui-cua.enabled", "默认开启", "install_skill.py", "WSL"):
+        assert phrase in readme, f"README missing {phrase!r}"
+    assert "自动电脑操作默认关闭" not in readme
+    assert "自动电脑操作默认关闭" not in skill
+    assert "按 0.3.0-rc.2" not in readme
+    # rc.3 chat preset only exposes web tools; the skill must point at Standard.
+    assert "Chat" in readme or "chat" in readme
+    assert "DSH bundle 评估（未实现）" in readme
+    # SOPs and skill reference copies must carry the rc.3 on-site item.
+    for sid in EXPECTED_IDS:
+        sop = (PACK_ROOT / "sops" / f"{sid}.yaml").read_text(encoding="utf-8")
+        assert "0.3.0-rc.3" in sop and "0.3.0-rc.2" not in sop, f"{sid} still cites rc.2"
+        scenario = (PACK_ROOT / "examples" / "scenarios" / f"{sid}.yaml").read_text(encoding="utf-8")
+        assert "0.3.0-rc.3" in scenario and "0.3.0-rc.2" not in scenario, f"{sid} scenario still cites rc.2"
+        manifest = (PACK_ROOT / "examples" / "dry-run" / sid / "manifest.json").read_text(encoding="utf-8")
+        assert "0.3.0-rc.3" in manifest and "0.3.0-rc.2" not in manifest, f"{sid} dry-run manifest still cites rc.2"
+    # The historical market-verification record is preserved and annotated, not rewritten.
+    assert "2026-12-15" in market
+    assert "已改为默认开启" in market
+    assert "未做真机验证" in market
+
+
 def test_market_verification_document():
     text = (PACK_ROOT / "MARKET-VERIFICATION.md").read_text(encoding="utf-8")
     assert "2026-12-15" in text
@@ -127,6 +170,8 @@ def test_packaging_and_ci():
     scripts = pkg["scripts"]
     for key in ("dry-run", "validate", "test", "verify"):
         assert key in scripts and "python3" in scripts[key]
+    assert scripts["install-skill"] == "python3 install_skill.py"
+    assert "install_skill.py" in pkg["files"]
     joined = " ".join(scripts.values())
     assert "npm publish" not in joined and "git push" not in joined and "twine" not in joined
     reqs = (PACK_ROOT / "requirements.txt").read_text(encoding="utf-8")
@@ -142,11 +187,90 @@ def test_packaging_and_ci():
     assert "Apache License" in license_text and "Version 2.0" in license_text
 
 
+def _run_installer(*args: str, cwd: Path | None = None, home: Path | None = None):
+    env = os.environ.copy()
+    if home is not None:
+        env["HOME"] = str(home)
+    return subprocess.run(
+        [sys.executable, str(INSTALLER), *args],
+        cwd=str(cwd) if cwd else None,
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+
+
+def test_install_skill_dry_run_then_install_and_force_backup(tmp_path):
+    project = tmp_path / "project"
+    project.mkdir()
+    fake_home = tmp_path / "home"
+    fake_home.mkdir()
+    target = project / ".dsh" / "skills" / "cua-industry-sop"
+
+    dry = _run_installer("--project-root", str(project), "--dry-run", home=fake_home)
+    assert dry.returncode == 0, dry.stderr
+    assert "would install skill cua-industry-sop" in dry.stdout
+    assert not target.exists()
+    assert not (fake_home / ".dsh").exists()
+
+    result = _run_installer("--project-root", str(project), home=fake_home)
+    assert result.returncode == 0, result.stderr
+    assert "installed skill cua-industry-sop" in result.stdout
+    source = sorted(p.relative_to(SKILL_SRC) for p in SKILL_SRC.rglob("*") if p.is_file())
+    installed = sorted(p.relative_to(target) for p in target.rglob("*") if p.is_file())
+    assert source == installed
+    for rel in source:
+        assert (target / rel).read_bytes() == (SKILL_SRC / rel).read_bytes()
+    # Project-level install must not touch a home-level skills directory.
+    assert not (fake_home / ".dsh").exists()
+
+    refused = _run_installer("--project-root", str(project), home=fake_home)
+    assert refused.returncode != 0
+    assert "refusing to overwrite" in refused.stderr
+    sentinel = target / "keep-me.txt"
+    sentinel.write_text("old install", encoding="utf-8")
+    forced = _run_installer("--project-root", str(project), "--force", home=fake_home)
+    assert forced.returncode == 0, forced.stderr
+    backups = sorted(target.parent.glob("cua-industry-sop.backup-*"))
+    assert len(backups) == 1
+    assert (backups[0] / "keep-me.txt").read_text(encoding="utf-8") == "old install"
+    assert not sentinel.exists()
+    assert (target / "SKILL.md").read_bytes() == (SKILL_SRC / "SKILL.md").read_bytes()
+
+
+def test_install_skill_project_root_discovery_and_user_target(tmp_path):
+    project = tmp_path / "repo"
+    nested = project / "src" / "nested"
+    nested.mkdir(parents=True)
+    (project / ".git").mkdir()
+    dry = _run_installer("--dry-run", cwd=nested)
+    assert dry.returncode == 0, dry.stderr
+    assert str((project / ".dsh" / "skills" / "cua-industry-sop").resolve()) in dry.stdout
+    assert not (project / ".dsh").exists()
+
+    fake_home = tmp_path / "home"
+    fake_home.mkdir()
+    no_home = _run_installer("--target", "user", home=fake_home)
+    assert no_home.returncode != 0
+    assert "--dsh-home" in no_home.stderr
+    assert not (fake_home / ".dsh").exists()
+    assert not (fake_home / "skills").exists()
+
+    dsh_home = tmp_path / "isolated-dsh"
+    ok = _run_installer("--target", "user", "--dsh-home", str(dsh_home))
+    assert ok.returncode == 0, ok.stderr
+    assert (dsh_home / "skills" / "cua-industry-sop" / "SKILL.md").read_bytes() == (
+        SKILL_SRC / "SKILL.md"
+    ).read_bytes()
+    assert not (fake_home / "skills").exists()
+
+
 def test_expected_file_inventory():
     expected = [
         "README.md",
         "MARKET-VERIFICATION.md",
         "validate.py",
+        "install_skill.py",
         "package.json",
         "requirements.txt",
         "requirements-dev.txt",

@@ -13,7 +13,9 @@ description: 行业 CUA 只读 SOP 包（银行回单/流水、发票/单据、�
 | `invoice-reconciliation-export` | 发票/单据只读导出并与本地台账对账 | `references/sops/invoice-reconciliation-export.yaml` |
 | `legacy-erp-report-export` | 旧 ERP 只读查询/报表导出（含 GBK 编码规范化） | `references/sops/legacy-erp-report-export.yaml` |
 
-> 本 skill 未被安装到任何真实 DSH profile；由人工复制到项目级 `.dsh/skills/cua-industry-sop/` 或其他受控位置。**需现场验证**：三条 SOP 都只用合成数据干跑过，未在真实网银、税控、电子税务局或 ERP 上执行；不声明兼容任何具体银行、税控软件、ERP 厂商或版本。使用前必须完成对应 SOP 的 `needs_on_site_validation` 清单（V1…V10，至少 3 项 blocking）。
+> **DSH 基线 0.3.0-rc.3（2026-12-17 只读核对，未执行）**：CUA 在 macOS/Windows 上默认开启（`ui-cua.enabled` 默认 `true`），内置 `computer-use` skill 默认注册（`offerSkill` 默认 `true`）；**chat 预设只提供 `web_search`/`web_fetch`，其它工具在 chat 中返回 `UNKNOWN_TOOL`，执行本 skill 必须在 Standard 模式/预设中新建会话**（Chat 看不到 CUA 工具；内置 `computer-use` skill 不覆盖本 skill 的不同名条目）。CUA 仍只支持 macOS 14+ / Windows 11 x64，**不支持 WSL/Linux**。
+>
+> 本 skill 未被安装到任何真实 DSH profile；可用本包 `install_skill.py` 安装到**项目级** `.dsh/skills/cua-industry-sop/`（或手工复制到受控位置）。**真实执行需要 macOS/Windows 真机与真账户**；在 WSL/Linux 上只能做校验与合成干跑。**需现场验证**：三条 SOP 都只用合成数据干跑过，未在真实网银、税控、电子税务局或 ERP 上执行；不声明兼容任何具体银行、税控软件、ERP 厂商或版本。使用前必须完成对应 SOP 的 `needs_on_site_validation` 清单（V1…V10，至少 3 项 blocking）。
 
 ## 硬不变量（任何一步都不能违反）
 
@@ -29,7 +31,7 @@ description: 行业 CUA 只读 SOP 包（银行回单/流水、发票/单据、�
 ## 执行流程（对用户选定的 SOP）
 
 1. **读 SOP 全文**：先完整读取对应 `references/sops/<id>.yaml`（或包根 `sops/<id>.yaml`），严格按 `steps` 顺序执行；不要即兴改步骤、扩大范围或跳步。
-2. **预检（S1）**：向用户收集 `authorization_ref`、账户/主体/公司别名、期间、导出范围、只读角色确认、输出目录、测试/生产模式；发票 SOP 还需财务台账文件与对账规则；旧 ERP 还需报表名/变体与编码。确认 DSH 自动电脑操作已启用、目标应用已授权、桌面解锁、平台受支持（官方 CUA：macOS 14+ / Windows 11 x64；不支持 WSL/Linux）。
+2. **预检（S1）**：向用户收集 `authorization_ref`、账户/主体/公司别名、期间、导出范围、只读角色确认、输出目录、测试/生产模式；发票 SOP 还需财务台账文件与对账规则；旧 ERP 还需报表名/变体与编码。确认当前会话使用 **Standard** 预设（0.3.0-rc.3 的 chat 预设只提供 `web_search`/`web_fetch`，看不到 CUA 工具）、DSH 自动电脑操作已启用（rc.3 在 macOS/Windows 默认开启，可显式关闭）、目标应用已授权、桌面解锁、平台受支持（官方 CUA：macOS 14+ / Windows 11 x64；不支持 WSL/Linux；真实执行需要真机与真账户）。
 3. **过门**：在 S1 前请求 G0（`session_start`）；在 S6 前请求 G1；在 S9 前请求 G2；在 S13 前请求 G3。每次记录：门 id、审批人角色/代号、时间、批准范围、决定 `approve_once`。可用 DSH 用户问题/审批或人工确认；在 manifest 中如实记录；干跑/自动化环境只能用合成审批（`synthetic: true`）且不得冒充真实审批。
 4. **逐步执行与校验**：每一步开始前确认上一步所有 `checkpoints` 通过；按 `cua` 提示使用 `cua.run_code`/窗口对象；遵守 `stop_if`；每步采集声明的 `evidence`（截图/文件/哈希/日志等）；失败按 `on_fail`/`failure_recovery` 处理，不盲目重试。
 5. **人工登录**：S3 由人工完成登录与二次验证；代理等待并只记录“已完成/未完成”，不记录任何凭据，不在凭据输入期间截图。
@@ -61,5 +63,6 @@ description: 行业 CUA 只读 SOP 包（银行回单/流水、发票/单据、�
 ## 边界
 
 - 本 skill 只覆盖上述三条只读 SOP；不覆盖转账/支付/开票/申报/记账/凭证审核/主数据变更，也不覆盖有只读 API 的云 ERP（应优先用 API 连接器）。
+- 必须使用 Standard 预设；Chat 预设不提供 CUA/`cua_run_code` 工具。macOS/Windows 为 CUA 原生平台，Linux/WSL 无法执行真实 CUA（只能校验/干跑）。
 - 不用于个人网银/手机银行、信贷/投资/外汇、票据/保函等未授权业务。
 - 若用户要求任何写入、支付、申报或凭据代填：拒绝并说明超出本 skill 授权范围。

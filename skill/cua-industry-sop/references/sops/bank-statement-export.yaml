@@ -1182,7 +1182,7 @@ needs_on_site_validation:
     blocking: false
     status: pending
   - id: V9
-    item: "DSH 版本与 CUA provider 兼容性（本 SOP 按 0.3.0-rc.2 文档只读核对，未做运行验证）。"
+    item: "DSH 版本与 CUA provider 兼容性（本 SOP 按 0.3.0-rc.3 文档只读核对，未做运行验证；真实执行需 macOS/Windows 真机与真账户，且使用 Standard 预设）。"
     why: "DSH 处于快速迭代期，工具/权限/事件语义可能变化；需在目标版本上复验。"
     owner: "DSH 管理员"
     blocking: true
@@ -1191,7 +1191,7 @@ needs_on_site_validation:
 references:
   - title: "DSH 用户指南：自动电脑操作（Computer Use）"
     url: "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/computer-use.zh.md"
-    note: "启用方式、应用授权、PTC 建议、使用限制（macOS 14+/Windows 11 x64，不支持 WSL/Linux）。2026-12-15 只读核对。"
+    note: "启用方式、应用授权、PTC 建议、使用限制（macOS 14+/Windows 11 x64，不支持 WSL/Linux）。2026-12-15 首次核对；2026-12-17 按 0.3.0-rc.3 复核（CUA 默认开启、chat 仅 web_search/web_fetch）。"
   - title: "DSH 子系统：计算机操作（CUA）"
     url: "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/computer-use.zh.md"
     note: "应用授权、权限页、cua/* 事件、cua_run_code、系统键鼠与 cua/operation-prepare 语义。"

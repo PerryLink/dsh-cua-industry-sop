@@ -10,7 +10,7 @@ operator:
   synthetic: true
 environment:
   platform: "mock-dry-run (no real OS, desktop or CUA)"
-  dsh_version: "not-executed (read-only docs baseline 0.3.0-rc.2)"
+  dsh_version: "not-executed (read-only docs baseline 0.3.0-rc.3)"
   cua_provider: "mock-cua"
   app: "Mock Legacy ERP (synthetic)"
   app_version: "mock-fixture"

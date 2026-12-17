@@ -4,6 +4,7 @@
 - 核实对象：`04-build/dsh-gap-mvp-2026-12-15/cua-sop/` 立项前的市场查重
 - 结论：**仍为空白**——在公开可检索的 DSH 生态（npm registry、GitHub 仓库/代码搜索、网页）中，**没有发现完整的“网银/税控/旧 ERP 行业 CUA SOP 包”**；相邻实现集中在 CUA 引擎、离线财务核对、云 ERP API 连接器、通用 SOP/清单引擎与“遗留系统记录-回放”研究，均不覆盖“只读导出 + 每步校验点 + 人工审批门 + 证据哈希/脱敏 + 失败恢复/回滚”的行业 SOP 交付。
 - 策略：**不重复造引擎/解析器/连接器**；本包只交付行业 SOP 内容 + 机器可读 schema/validator + 合成干跑 + 证据与审批门规范 + DSH skill 包装；不声明兼容任何具体银行/税控/ERP 版本，全部标 **需现场验证**。
+- 后续更新：**2026-12-17** 按 DSH `0.3.0-rc.3` 复核了基线影响（CUA 默认开启、`offerSkill` 默认注册、chat 预设只留 `web_search`/`web_fetch`），见 **§9**；§1–§8 保留 2026-12-15 检索时的原始记录。
 
 ---
 
@@ -118,7 +119,7 @@
 ## 5. 网页检索与相邻产品
 
 - **ITPUB 博客《DeepSeek Harness会取代RPA吗？企业如何保留已有自动化资产？》**：明确指出“对于部分缺少开放 API 的老旧 ERP、财务和网银系统，RPA 依然是连接这些软件的重要手段”（https://blog.itpub.net/70047400/viewspace-3192006/）。这从侧面说明该场景真实存在，但文章讨论的是 RPA 资产，而非 DSH 行业 SOP 包。
-- **DeepSeek API Docs：自动电脑操作 / Computer Use**：DSH 内置 CUA 默认关闭、智能体只能操作已授权应用（https://api-docs.deepseek.com/zh-cn/guides/computer_use/）。引擎能力已有，行业 SOP 仍缺。
+- **DeepSeek API Docs：自动电脑操作 / Computer Use**：2026-12-15 读取时写着 DSH 内置 CUA 默认关闭、智能体只能操作已授权应用（https://api-docs.deepseek.com/zh-cn/guides/computer_use/）；**DSH 0.3.0-rc.3（2026-12-16 发布）已改为默认开启**（仅 macOS/Windows），见 §9。引擎能力已有，行业 SOP 仍缺。
 - **`dsh-duizhang`（mario03690）**：银行/信用卡账单 PDF 与发票批量转台账表，`reconcile_ledger` 对账；文件/PDF 路线，不是 CUA 界面导出，也没有网银/税控/旧 ERP 操作步骤与审批门/证据包。
 - **`dsh-netcafe`**：发票批量抽取到台账表；文件/LLM 抽取，不是界面 SOP。
 - **`dsh-office-com`**：COM 驱动本机 Office；Office 自动化，不是银行/税控/ERP 界面 SOP。
@@ -141,7 +142,7 @@
 1. 三条只读行业 SOP：银行回单/流水导出、发票/单据导出与对账、旧 ERP 查询/报表导出；每条含目标、适用/不适用、前置授权、14 步、每步校验点、G0–G3 人工审批门、证据/哈希/脱敏、失败恢复/回滚、禁止动作、现场验证清单。
 2. 机器可读 YAML + JSON Schema + 语义校验器 + 负例测试；校验器硬性检查只读、禁止动作、审批门 fail-closed、证据覆盖、字段级脱敏、未验证声明。
 3. 合成数据干跑（含 GBK 旧 ERP 报表、对账差异、脱敏与哈希）与可复算证据 manifest；全部输出可重复生成。
-4. DSH `SKILL.md` 包装 + 执行检查单；说明官方 CUA 平台限制、截图/模型边界、与审批策略的区别；未安装到任何真实 profile。
+4. DSH `SKILL.md` 包装 + 执行检查单 + `install_skill.py` 最小安装包装；说明官方 CUA 平台限制、截图/模型边界、与审批策略的区别；未安装到任何真实 profile，也未在真实 profile 中加载验证。
 
 **不做（避免重复/越界）**
 
@@ -180,4 +181,19 @@
 - `01-research/dsh-linux-seeds-2026-12-14/OVERLAP.md`（C12：行业 CUA SOP 真空白）
 - `01-research/dsh-linux-seeds-2026-12-14/OVERLAP/08-market-vertical-institutions.md`（§0.7 行业 CUA SOP；市场重叠表）
 - `01-research/dsh-linux-seeds-2026-12-14/05-connectors-vertical.md`（Top 3：财务 CUA SOP 包；`dsh-fintax` 等）
-- 本机 DSH checkout `/home/yy/deepseek-harness` 文档（只读核对，未修改）：`docs/user/guide/computer-use.zh.md`、`docs/subsystems/computer-use.zh.md`、`packages/computer-use/cua/README.zh.md`、`docs/subsystems/approval.zh.md`、`docs/subsystems/skills.zh.md`；文档基线为 0.3.0-rc.2（2026-12-14 本地 checkout 状态），**未执行**真实 CUA。
+- 本机 DSH checkout `/home/yy/deepseek-harness` 文档（只读核对，未修改）：`docs/user/guide/computer-use.zh.md`、`docs/subsystems/computer-use.zh.md`、`packages/computer-use/cua/README.zh.md`、`docs/subsystems/approval.zh.md`、`docs/subsystems/skills.zh.md`；2026-12-15 检索时文档基线为 0.3.0-rc.2（2026-12-14 本地 checkout 状态），**未执行**真实 CUA。0.3.0-rc.3 复核见 §9。
+
+---
+
+## 9. DSH 0.3.0-rc.3 更新（2026-12-17）
+
+- **基线**：DSH `0.3.0-rc.3`（npm 2026-12-16 发布；本机只读 checkout `d87fa15ef2`，`dsh --version` 实测 `0.3.0-rc.3`；Cordis 4.2.1）。复核日期 2026-12-17，平台 WSL2 Linux（无 CUA 运行时）。
+- **rc.3 相关变更（只读核对升级指南与 CUA 文档，未执行 CUA）**：
+  1. `ui-cua.enabled` 默认 `true`：在 macOS/Windows 上，未显式关闭的配置会加载 CUA 工具与窗口预览；应用授权与系统输入限制不变（"允许请求使用系统鼠标和键盘"仍默认关闭）。可在插件配置或 `cordis.patch.yml` 关闭。
+  2. 原生提供方 `offerSkill` 默认 `true`：内置 `computer-use` skill 默认注册，会覆盖同层用户/自定义同名 skill，项目 skill 仍优先。本包 skill 名为 `cua-industry-sop`，不冲突。
+  3. chat 预设只提供 `web_search`/`web_fetch`，并省略工作目录提示；被排除工具返回 `UNKNOWN_TOOL`。执行本包需 **Standard** 模式/预设（或自定义 `preset-chat.config.plugins`；`sdk-preset` 可把默认预设设为 `standard`）。
+  4. CUA 仍只支持 macOS 14+ / Windows 11 x64，**不支持 WSL/Linux**；关于问题超时的 `timeoutMs`/`watchTimeout`/`holdTimeout`/`ASK_TIMED_OUT` 是 additive，不改变本包门的人审语义。
+  来源：`docs/upgrade-guide/v0.3.0-rc.2/{cua-default-enabled,computer-use-skill,chat-tools}/guide.zh.md`（指南归档在 rc.3 checkout）、`docs/user/guide/computer-use.zh.md`、`docs/subsystems/computer-use.zh.md`、`packages/computer-use/cua/README.zh.md`、`packages/bundle/web-app/presets/chat.patch.yml`。
+- **对本包的影响**：市场结论（"行业 CUA SOP 仍为空白"）**不变**；README/SKILL/SOP 中的 DSH 基线从 rc.2 更新到 rc.3；skill 安装从"仅手工复制"增加 `install_skill.py`；未实现/未声称 DSH npm bundle（npm 尚未发布，且 0.3.0-rc.3 的 skill 发现按目录扫描即可加载）。
+- **仍未验证**：真实银行/税控/ERP；真实 CUA。**真实 CUA 验证需要 macOS/Windows 真机与真账户**；当前 WSL2 Linux 环境不具备，未做真机验证，也未使用真实 API key/真实账户执行任何 CUA 动作。
+- 本更新不改动 §1–§8 的历史检索记录与日期。

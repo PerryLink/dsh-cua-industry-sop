@@ -20,7 +20,8 @@
     "dry-run": "python3 sim/dry_run.py --all",
     "validate": "python3 validate.py --all",
     "test": "python3 -m pytest tests -q",
-    "verify": "python3 sim/dry_run.py --all && python3 validate.py --all && python3 -m pytest tests -q"
+    "verify": "python3 sim/dry_run.py --all && python3 validate.py --all && python3 -m pytest tests -q",
+    "install-skill": "python3 install_skill.py"
   },
   "files": [
     "sops",
@@ -29,6 +30,7 @@
     "sim",
     "examples",
     "skill",
+    "install_skill.py",
     "tests",
     "validate.py",
     "README.md",
