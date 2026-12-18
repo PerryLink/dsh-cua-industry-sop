@@ -18,7 +18,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
       - run: python3 -m pip install -r requirements-dev.txt
       - run: python3 sim/dry_run.py --all
       - run: python3 validate.py --all
       - run: python3 -m pytest tests -q
+      - name: Node bundle and skill-provider tests
+        run: node --test tests/plugin.test.mjs tests/dsh-catalog.test.mjs
+      - name: Check packed bundle contents
+        run: npm pack --dry-run

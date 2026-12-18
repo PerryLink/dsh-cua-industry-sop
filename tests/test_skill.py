@@ -91,6 +91,15 @@ def test_readme_required_boundaries():
         assert phrase in readme, f"README missing {phrase!r}"
     for sid in EXPECTED_IDS:
         assert (PACK_ROOT / "sops" / f"{sid}.yaml").is_file()
+    for phrase in (
+        "dsh plugin --profile <p> add ./dist/dsh-cua-industry-sop-0.2.0.tgz",
+        "dsh plugin --profile <p> add github:PerryLink/dsh-cua-industry-sop#v0.2.0",
+        "dist/dsh-cua-industry-sop-0.2.0.tgz",
+        "未做 npm 首发",
+        "子代理沿用根会话的应用授权",
+        "没有 CUA 工具",
+    ):
+        assert phrase in readme, f"README missing bundle instruction/boundary {phrase!r}"
 
 
 def test_rc3_cua_baseline_and_standard_mode_documented():
@@ -115,7 +124,8 @@ def test_rc3_cua_baseline_and_standard_mode_documented():
     assert "按 0.3.0-rc.2" not in readme
     # rc.3 chat preset only exposes web tools; the skill must point at Standard.
     assert "Chat" in readme or "chat" in readme
-    assert "DSH bundle 评估（未实现）" in readme
+    assert "DSH bundle 已实现" in readme
+    assert "DSH bundle 评估（未实现）" not in readme
     # SOPs and skill reference copies must carry the rc.3 on-site item.
     for sid in EXPECTED_IDS:
         sop = (PACK_ROOT / "sops" / f"{sid}.yaml").read_text(encoding="utf-8")
@@ -165,13 +175,47 @@ def test_market_verification_document():
 def test_packaging_and_ci():
     pkg = json.loads((PACK_ROOT / "package.json").read_text(encoding="utf-8"))
     assert pkg["name"] == "dsh-cua-industry-sop"
-    assert pkg["version"] == "0.1.0"
+    assert pkg["version"] == "0.2.0"
     assert pkg["private"] is False
+    assert pkg["type"] == "module"
+    assert pkg["main"] == "lib/index.js"
+    assert pkg["exports"]["."] == "./lib/index.js"
+    assert pkg["exports"]["./locale/*.json"] == "./locale/*.json"
+    assert pkg["exports"]["./icon"] == "./icon.svg"
+    assert pkg["dsh"]["bundle"]["patch"] == "./cordis.patch.yml"
+    assert pkg["engines"]["dsh"] == ">=0.2.1-0 <0.4.0-0"
+    assert not pkg.get("dependencies"), "the DSH plugin must have no runtime npm dependencies"
     scripts = pkg["scripts"]
     for key in ("dry-run", "validate", "test", "verify"):
         assert key in scripts and "python3" in scripts[key]
+    assert "node --test tests/plugin.test.mjs tests/dsh-catalog.test.mjs" in scripts["test"]
+    assert scripts["test:python"] == "python3 -m pytest tests -q"
+    assert scripts["test:node"] == "node --test tests/plugin.test.mjs tests/dsh-catalog.test.mjs"
     assert scripts["install-skill"] == "python3 install_skill.py"
     assert "install_skill.py" in pkg["files"]
+    for entry in ("lib", "cordis.patch.yml", "locale", "icon.svg", "skill", "CHANGELOG.md", "PUBLISHING.md"):
+        assert entry in pkg["files"], f"package.json files must include {entry}"
+    for rel in (
+        "lib/index.js",
+        "cordis.patch.yml",
+        "locale/en.json",
+        "locale/zh.json",
+        "icon.svg",
+        "CHANGELOG.md",
+        "tests/plugin.test.mjs",
+        "tests/dsh-catalog.test.mjs",
+    ):
+        assert (PACK_ROOT / rel).is_file(), f"missing {rel}"
+    patch_lines = [
+        line.rstrip()
+        for line in (PACK_ROOT / "cordis.patch.yml").read_text(encoding="utf-8").splitlines()
+        if line.strip() and not line.strip().startswith("#")
+    ]
+    assert patch_lines == [
+        "- insert:",
+        "    - id: cua-industry-sop",
+        "      name: dsh-cua-industry-sop",
+    ]
     joined = " ".join(scripts.values())
     assert "npm publish" not in joined and "git push" not in joined and "twine" not in joined
     reqs = (PACK_ROOT / "requirements.txt").read_text(encoding="utf-8")
@@ -181,7 +225,12 @@ def test_packaging_and_ci():
     ci = yaml.safe_load((PACK_ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8"))
     steps = ci["jobs"]["verify"]["steps"]
     runs = "\n".join(s.get("run", "") for s in steps)
-    for fragment in ("sim/dry_run.py --all", "validate.py --all", "pytest tests"):
+    for fragment in (
+        "sim/dry_run.py --all",
+        "validate.py --all",
+        "pytest tests",
+        "node --test tests/plugin.test.mjs tests/dsh-catalog.test.mjs",
+    ):
         assert fragment in runs, f"CI missing {fragment!r}"
     license_text = (PACK_ROOT / "LICENSE").read_text(encoding="utf-8")
     assert "Apache License" in license_text and "Version 2.0" in license_text
@@ -268,6 +317,8 @@ def test_install_skill_project_root_discovery_and_user_target(tmp_path):
 def test_expected_file_inventory():
     expected = [
         "README.md",
+        "CHANGELOG.md",
+        "PUBLISHING.md",
         "MARKET-VERIFICATION.md",
         "validate.py",
         "install_skill.py",
@@ -275,6 +326,11 @@ def test_expected_file_inventory():
         "requirements.txt",
         "requirements-dev.txt",
         "LICENSE",
+        "lib/index.js",
+        "cordis.patch.yml",
+        "locale/en.json",
+        "locale/zh.json",
+        "icon.svg",
         "schema/sop.schema.json",
         "schema/evidence.schema.json",
         "validator/__init__.py",
@@ -294,6 +350,8 @@ def test_expected_file_inventory():
         "tests/test_manifest.py",
         "tests/test_dry_run.py",
         "tests/test_skill.py",
+        "tests/plugin.test.mjs",
+        "tests/dsh-catalog.test.mjs",
     ]
     for sid in EXPECTED_IDS:
         expected += [

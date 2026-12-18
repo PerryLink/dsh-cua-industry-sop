@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "行业 CUA 只读 SOP",
+    "description": "面向 DSH 自动电脑操作的银行、发票与旧 ERP 只读 SOP，包含人工审批门、证据清单、脱敏与校验器。需要在 Standard 会话、受支持的 macOS/Windows 真机上完成现场验证；不连接任何真实系统，也不替代人工审批。"
+  }
+}

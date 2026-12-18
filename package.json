@@ -1,11 +1,14 @@
 {
   "name": "dsh-cua-industry-sop",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": false,
-  "description": "Industry CUA read-only SOP pack for DeepSeek Harness: bank statement/receipt export, invoice/document export & reconciliation, legacy ERP report export. Human approval gates, step checkpoints, evidence manifest with SHA-256 + field-level redaction, failure recovery/rollback, validator + synthetic dry-run. Draft; requires on-site validation; no real bank/tax/ERP connection.",
+  "description": "Installable DeepSeek Harness bundle and skill provider for read-only industry CUA SOPs: bank statement/receipt export, invoice/document export & reconciliation, and legacy ERP report export. Human approval gates, step checkpoints, evidence manifest with SHA-256 + field-level redaction, failure recovery/rollback, validator + synthetic dry-run. Draft; requires on-site validation; no real bank/tax/ERP connection.",
   "license": "Apache-2.0",
   "keywords": [
     "dsh",
+    "dsh-plugin",
+    "dsh-bundle",
+    "dsh-skill",
     "deepseek-harness",
     "computer-use",
     "cua",
@@ -16,14 +19,36 @@
     "read-only",
     "audit-evidence"
   ],
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-0 <0.4.0-0"
+  },
   "scripts": {
     "dry-run": "python3 sim/dry_run.py --all",
     "validate": "python3 validate.py --all",
-    "test": "python3 -m pytest tests -q",
-    "verify": "python3 sim/dry_run.py --all && python3 validate.py --all && python3 -m pytest tests -q",
+    "test": "python3 -m pytest tests -q && node --test tests/plugin.test.mjs tests/dsh-catalog.test.mjs",
+    "test:python": "python3 -m pytest tests -q",
+    "test:node": "node --test tests/plugin.test.mjs tests/dsh-catalog.test.mjs",
+    "verify": "python3 sim/dry_run.py --all && python3 validate.py --all && python3 -m pytest tests -q && node --test tests/plugin.test.mjs tests/dsh-catalog.test.mjs",
     "install-skill": "python3 install_skill.py"
   },
   "files": [
+    "lib",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
     "sops",
     "schema",
     "validator",
@@ -34,10 +59,14 @@
     "tests",
     "validate.py",
     "README.md",
+    "CHANGELOG.md",
+    "PUBLISHING.md",
     "MARKET-VERIFICATION.md",
     "requirements.txt",
     "requirements-dev.txt",
-    "LICENSE"
+    "LICENSE",
+    "!**/__pycache__",
+    "!**/*.pyc"
   ],
   "repository": {
     "type": "git",

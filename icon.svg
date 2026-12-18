@@ -1,0 +1,12 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="9" y="7" width="18" height="23" rx="2.6" fill="url(#sop-page)" />
+  <rect x="13" y="5" width="10" height="5" rx="1.8" fill="#7AC2FF" />
+  <path d="M13 14H23M13 18H20" stroke="#FFFFFF" stroke-opacity="0.86" stroke-width="1.6" stroke-linecap="round" />
+  <path d="M13.4 24.2L15.7 26.5L20.6 21.6" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <defs>
+    <linearGradient id="sop-page" x1="18" y1="7" x2="18" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#679EFE" />
+      <stop offset="1" stop-color="#4A65E8" />
+    </linearGradient>
+  </defs>
+</svg>

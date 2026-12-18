@@ -195,5 +195,6 @@
   4. CUA 仍只支持 macOS 14+ / Windows 11 x64，**不支持 WSL/Linux**；关于问题超时的 `timeoutMs`/`watchTimeout`/`holdTimeout`/`ASK_TIMED_OUT` 是 additive，不改变本包门的人审语义。
   来源：`docs/upgrade-guide/v0.3.0-rc.2/{cua-default-enabled,computer-use-skill,chat-tools}/guide.zh.md`（指南归档在 rc.3 checkout）、`docs/user/guide/computer-use.zh.md`、`docs/subsystems/computer-use.zh.md`、`packages/computer-use/cua/README.zh.md`、`packages/bundle/web-app/presets/chat.patch.yml`。
 - **对本包的影响**：市场结论（"行业 CUA SOP 仍为空白"）**不变**；README/SKILL/SOP 中的 DSH 基线从 rc.2 更新到 rc.3；skill 安装从"仅手工复制"增加 `install_skill.py`；未实现/未声称 DSH npm bundle（npm 尚未发布，且 0.3.0-rc.3 的 skill 发现按目录扫描即可加载）。
+- **2026-12-18 状态增补**：本包 0.2.0 已实现可安装 DSH bundle（`package.json` 的 `dsh.bundle.patch`、`cordis.patch.yml`、无 npm 依赖的 Node skill provider），bundle 已在临时 `DSH_HOME`/profile 中验证 tarball 安装与 `--dump-config`，skill provider 已通过真实 `SkillRegistry` 集成测试；**仍未在 macOS/Windows 真机 + 真实只读账户上现场验证（not-field-validated），未做 npm 首发，未 push/tag**。上一条中"未实现/未声称 DSH npm bundle"是 2026-12-17 的历史状态。
 - **仍未验证**：真实银行/税控/ERP；真实 CUA。**真实 CUA 验证需要 macOS/Windows 真机与真账户**；当前 WSL2 Linux 环境不具备，未做真机验证，也未使用真实 API key/真实账户执行任何 CUA 动作。
 - 本更新不改动 §1–§8 的历史检索记录与日期。

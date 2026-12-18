@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "CUA industry SOP",
+    "description": "Read-only banking, invoice, and legacy-ERP SOPs for DSH computer use, with human approval gates, evidence manifests, redaction, and a validator. Requires a Standard session, a supported macOS/Windows machine, and on-site validation; it never connects to real systems or replaces approvals."
+  }
+}
