@@ -84,6 +84,7 @@ def test_readme_required_boundaries():
         "G0",
         "G3",
         "MARKET-VERIFICATION.md",
+        "PILOT.md",
         "bank-statement-export",
         "invoice-reconciliation-export",
         "legacy-erp-report-export",
@@ -92,9 +93,9 @@ def test_readme_required_boundaries():
     for sid in EXPECTED_IDS:
         assert (PACK_ROOT / "sops" / f"{sid}.yaml").is_file()
     for phrase in (
-        "dsh plugin --profile <p> add ./dist/dsh-cua-industry-sop-0.2.0.tgz",
-        "dsh plugin --profile <p> add github:PerryLink/dsh-cua-industry-sop#v0.2.0",
-        "dist/dsh-cua-industry-sop-0.2.0.tgz",
+        "dsh plugin --profile <p> add ./dist/dsh-cua-industry-sop-0.2.1.tgz",
+        "dsh plugin --profile <p> add github:PerryLink/dsh-cua-industry-sop#v0.2.1",
+        "dist/dsh-cua-industry-sop-0.2.1.tgz",
         "未做 npm 首发",
         "子代理沿用根会话的应用授权",
         "没有 CUA 工具",
@@ -175,7 +176,7 @@ def test_market_verification_document():
 def test_packaging_and_ci():
     pkg = json.loads((PACK_ROOT / "package.json").read_text(encoding="utf-8"))
     assert pkg["name"] == "dsh-cua-industry-sop"
-    assert pkg["version"] == "0.2.0"
+    assert pkg["version"] == "0.2.1"
     assert pkg["private"] is False
     assert pkg["type"] == "module"
     assert pkg["main"] == "lib/index.js"
@@ -193,7 +194,7 @@ def test_packaging_and_ci():
     assert scripts["test:node"] == "node --test tests/plugin.test.mjs tests/dsh-catalog.test.mjs"
     assert scripts["install-skill"] == "python3 install_skill.py"
     assert "install_skill.py" in pkg["files"]
-    for entry in ("lib", "cordis.patch.yml", "locale", "icon.svg", "skill", "CHANGELOG.md", "PUBLISHING.md"):
+    for entry in ("lib", "cordis.patch.yml", "locale", "icon.svg", "skill", "CHANGELOG.md", "PUBLISHING.md", "PILOT.md"):
         assert entry in pkg["files"], f"package.json files must include {entry}"
     for rel in (
         "lib/index.js",
@@ -320,6 +321,7 @@ def test_expected_file_inventory():
         "CHANGELOG.md",
         "PUBLISHING.md",
         "MARKET-VERIFICATION.md",
+        "PILOT.md",
         "validate.py",
         "install_skill.py",
         "package.json",

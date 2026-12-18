@@ -2,6 +2,24 @@
 
 All notable changes to this project are documented here. Versions follow SemVer for the npm package; the three SOP documents keep their own `version` fields.
 
+## [0.2.1] - 2026-12-18
+
+### Added
+
+- **Field pilot template** (`PILOT.md`) for the `bank-statement-export` SOP: goal and scope, prerequisites (macOS 14+/Windows 11 x64, DSH 0.3.0-rc.3+, CUA enabled, Standard preset, real read-only test account, authorization/privacy/NDA points, no WSL/Linux CUA), pre-flight checklist, stepwise acceptance (skill installation, CUA run, human `approve_once` records for G0–G3, hash/evidence manifest checks, failure rollback), stop conditions, and evidence/redaction rules. The document is explicitly an **unexecuted template**: no customer, real account, real-machine CUA run, or field validation.
+- Links to the pilot template from README and PUBLISHING; `PILOT.md` is included in the package file list.
+- README/PUBLISHING/CHANGELOG command and tag examples updated from 0.2.0 to 0.2.1.
+
+### Changed
+
+- Package version `0.2.0` → `0.2.1`; the pytest/Node assertions for the package version and README command strings were synchronized.
+
+### Not done in this release
+
+- **No code, runtime behavior, dependency, or CUA-default change.** 0.2.1 only adds the pilot document, links, and the file-list entry.
+- **No push, tag, or npm publish.** No real-machine or real-account validation; all three SOPs remain `draft` / `not-field-validated`.
+- **No pilot execution.** The template has not been run with any customer, real test account, or real bank/ERP application.
+
 ## [0.2.0] - 2026-12-18
 
 ### Added
