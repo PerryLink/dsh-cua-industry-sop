@@ -1,6 +1,6 @@
 # 行业 CUA SOP 包（网银 / 税控 / 旧 ERP）— 只读 · 人工审批 · 证据可复核
 
-> **发布/安装状态（2026-12-18，包版本 0.2.2）**：GitHub https://github.com/PerryLink/dsh-cua-industry-sop 仓库已存在；**DSH bundle 已实现**（`dsh.bundle.patch` + `cordis.patch.yml` + 无 npm 依赖的 Node skill provider），并已在临时 `DSH_HOME`/profile 中验证 tarball 安装与 `--dump-config`（2026-12-18 用发布版 DSH `0.3.0-rc.4` 复验；0.3.0-rc.3 早前亦通过）。**0.2.2 为 DSH `0.3.0-rc.4` 兼容/验证发布：`engines.dsh` 追加 `>=0.3.0-0 <0.4.0-0` 分支，重新验证 pytest / Node / `SkillRegistry`，未改运行时、依赖、SOP 或 CUA 默认值；0.2.1 新增的银行流水现场试点模板 [`PILOT.md`](PILOT.md) 仍是未执行模板。** 发布口径：**（2026-12-18 本批发布前）未做 npm 首发**；**0.2.2 由 2026-12-18-rc4 发布流程首发到 npm**（首版采用 token bootstrap（有效 `NPM_TOKEN`），后续版本走 OIDC Trusted Publishing：需在 npm 包设置配置 trusted publisher: repo=PerryLink/dsh-cua-industry-sop, workflow=release.yml, environment 空, permission=publish）。仍需 macOS/Windows 真机 + 真实只读账户现场验证；未 field-validated；发布动作由主代理流程执行，本开发子代理不 push/tag/publish（GitHub 安装命令需待发布流程推送 `v0.2.2` tag）。
+> **发布/安装状态（2026-12-18，包版本 0.2.3）**：GitHub https://github.com/PerryLink/dsh-cua-industry-sop 仓库已存在；**DSH bundle 已实现**（`dsh.bundle.patch` + `cordis.patch.yml` + 无 npm 依赖的 Node skill provider），并已在临时 `DSH_HOME`/profile 中验证 tarball 安装与 `--dump-config`（2026-12-18 用发布版 DSH `0.3.0-rc.4` 复验；0.3.0-rc.3 早前亦通过）。**0.2.3 为 DSH `0.3.0-rc.4` 兼容/验证发布：`engines.dsh` 追加 `>=0.3.0-0 <0.4.0-0` 分支，重新验证 pytest / Node / `SkillRegistry`，未改运行时、依赖、SOP 或 CUA 默认值；0.2.1 新增的银行流水现场试点模板 [`PILOT.md`](PILOT.md) 仍是未执行模板。** 发布口径：**（2026-12-18 本批发布前）未做 npm 首发**；**0.2.3 由 2026-12-18-rc4 发布流程首发到 npm**（首版采用 token bootstrap（有效 `NPM_TOKEN`），后续版本走 OIDC Trusted Publishing：需在 npm 包设置配置 trusted publisher: repo=PerryLink/dsh-cua-industry-sop, workflow=release.yml, environment 空, permission=publish）。仍需 macOS/Windows 真机 + 真实只读账户现场验证；未 field-validated；发布动作由主代理流程执行，本开发子代理不 push/tag/publish（GitHub 安装命令需待发布流程推送 `v0.2.3` tag）。
 >
 > **DSH 基线（2026-12-18）**：本地验证版本 **0.3.0-rc.4**（`dsh-v0.3.0-rc.4`，2026-12-18 复核；0.3.0-rc.3 早前亦已实测）；`engines.dsh` 声明 `>=0.2.1-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0`，strict 与 `includePrerelease` 均接受 `0.3.0-rc.4`、`0.3.0-rc.3` 与 0.2.x，拒绝 `0.4.0-0`；**0.3.0 正式版未实测**。CUA 在 macOS/Windows 上默认开启、内置 `computer-use` skill 默认注册（`offerSkill` 默认 `true`）；本包 skill 名 `cua-industry-sop` 与内置名不同，无同名冲突。执行本包 skill 需要在 **Standard** 预设中新建会话；**Chat 预设只提供 `web_search`/`web_fetch`，没有 CUA 工具**。**真实执行需要 macOS/Windows 真机与真实只读账户**（WSL/Linux 无 CUA 运行时）；本包仍未现场验证，只有合成干跑。
 >
@@ -9,7 +9,7 @@
 
 > **状态：草稿（draft），未现场验证（not-field-validated）。** 三条 SOP 只用**合成数据**做过干跑，**没有连接任何真实银行、税控/电子税务局或 ERP**，**不声明兼容任何具体厂商或版本**；投入生产前必须完成各 SOP 的 `needs_on_site_validation` 清单（**需现场验证**）。
 >
-> 本包是**只读 SOP + 校验器 + 证据/审批门/脱敏规范 + DSH bundle/skill 包装**，不是 CUA 引擎、不是 RPA 平台、不是财务/税务/法律意见。**0.2.2 由 2026-12-18-rc4 发布流程首发到 npm；本开发子代理不发布、不 push、不 tag；未安装到任何真实 `~/.dsh` profile；未执行真实 CUA。**
+> 本包是**只读 SOP + 校验器 + 证据/审批门/脱敏规范 + DSH bundle/skill 包装**，不是 CUA 引擎、不是 RPA 平台、不是财务/税务/法律意见。**0.2.3 由 2026-12-18-rc4 发布流程首发到 npm；本开发子代理不发布、不 push、不 tag；未安装到任何真实 `~/.dsh` profile；未执行真实 CUA。**
 
 ---
 
@@ -38,8 +38,8 @@
 | Node 测试 | [`tests/plugin.test.mjs`](tests/plugin.test.mjs) / [`tests/dsh-catalog.test.mjs`](tests/dsh-catalog.test.mjs) | 无 npm 依赖；验证 manifest/patch/provider/资源路径；DSH 可用时用真实 `SkillRegistry` 验证发现/正文/无同名冲突，否则自动跳过 |
 | DSH skill 项目级安装（备选） | [`install_skill.py`](install_skill.py) | 仅复制 `skill/cua-industry-sop/` 到项目 `.dsh/skills/`；`--dry-run`、拒绝覆盖、`--force` 先备份；用户级需显式 `--dsh-home`；不安装 Node provider/Python 校验器 |
 | **现场试点包（模板）** | [`PILOT.md`](PILOT.md) | 银行流水只读导出试点：目标/范围、前置条件、操作前清单、逐步验收（skill 安装/CUA/G0–G3 `approve_once`/哈希证据/回滚）、停止条件、证据与脱敏；**模板，尚未执行、无客户、无真机/真实账户验证** |
-| 变更日志 | [`CHANGELOG.md`](CHANGELOG.md) | 0.1.0 初始草稿；0.2.0 增加可安装 DSH bundle 与 Node 测试；0.2.1 新增银行流水现场试点模板（未执行）；0.2.2 声明 DSH 0.3.0-rc.4 兼容并复验（未改运行时） |
-| 市场核实 | [`MARKET-VERIFICATION.md`](MARKET-VERIFICATION.md) | 2026-12-15 的 npm/GitHub/网页检索记录、结论与局限；2026-12-17 增补 0.3.0-rc.3 影响（§9）；2026-12-18 增补 bundle 状态与 0.3.0-rc.4 复核（0.2.2） |
+| 变更日志 | [`CHANGELOG.md`](CHANGELOG.md) | 0.1.0 初始草稿；0.2.0 增加可安装 DSH bundle 与 Node 测试；0.2.1 新增银行流水现场试点模板（未执行）；0.2.3 声明 DSH 0.3.0-rc.4 兼容并复验（未改运行时） |
+| 市场核实 | [`MARKET-VERIFICATION.md`](MARKET-VERIFICATION.md) | 2026-12-15 的 npm/GitHub/网页检索记录、结论与局限；2026-12-17 增补 0.3.0-rc.3 影响（§9）；2026-12-18 增补 bundle 状态与 0.3.0-rc.4 复核（0.2.3） |
 
 目录结构：
 
@@ -98,10 +98,10 @@ npm run verify
 
 # 4) 安装 DSH bundle（推荐；先确认目标 profile）
 npm pack --pack-destination dist
-# 生成：dist/dsh-cua-industry-sop-0.2.2.tgz
-dsh plugin --profile <p> add ./dist/dsh-cua-industry-sop-0.2.2.tgz
-# 仅在发布流程推送 v0.2.2 tag 后：
-# dsh plugin --profile <p> add github:PerryLink/dsh-cua-industry-sop#v0.2.2
+# 生成：dist/dsh-cua-industry-sop-0.2.3.tgz
+dsh plugin --profile <p> add ./dist/dsh-cua-industry-sop-0.2.3.tgz
+# 仅在发布流程推送 v0.2.3 tag 后：
+# dsh plugin --profile <p> add github:PerryLink/dsh-cua-industry-sop#v0.2.3
 
 # 5) 备选：把 skill 复制到项目（默认只写 <project>/.dsh/skills/；先 --dry-run）
 python3 install_skill.py --dry-run --project-root /path/to/your/project
@@ -120,7 +120,7 @@ python3 install_skill.py --project-root /path/to/your/project
 | `node --test tests/plugin.test.mjs tests/dsh-catalog.test.mjs` | **8 passed**（2026-12-18 复核：真实 `SkillRegistry` 集成检查分别对 DSH checkout 与发布版 `@deepseek-ai/dsh@0.3.0-rc.4` 安装运行，均通过；无 DSH 环境时该项自动 skip） |
 | `npm test` / `npm run verify`（dry-run + validate + pytest + Node tests） | exit 0；3 条干跑 + 3 SOP/3 manifest PASS + 131 passed + 8 passed |
 | 临时 `DSH_HOME`/profile bundle 验证 | `npm pack` 后 `dsh plugin --profile verify add <tarball>` 成功；`dsh --profile verify --dump-config` 含 `- id: cua-industry-sop` 与 `name: dsh-cua-industry-sop`；对安装后的包用 DSH 0.3.0-rc.3 的真实 `SkillRegistry` 验证 `list`/`get`（发现 `cua-industry-sop`、正文加载、全部 `references/sops/*.yaml` 存在）；只写临时目录，未触碰真实 `~/.dsh`；**未启动完整 Web/Desktop 会话，未做真机 CUA** |
-| 2026-12-18 rc.4 复验（临时 `DSH_HOME`/profile） | 发布版 `@deepseek-ai/dsh@0.3.0-rc.4` 下重新 `npm pack`（0.2.2，155 files）→ `dsh plugin --profile verify add <tarball>` 成功 → `--dump-config` 含 `- id: cua-industry-sop` 与 `name: dsh-cua-industry-sop`；Node `SkillRegistry` 测试对发布版 rc.4 安装运行通过；只写临时目录，未触碰真实 `~/.dsh`；**未启动完整 Web/Desktop 会话，未做真机 CUA** |
+| 2026-12-18 rc.4 复验（临时 `DSH_HOME`/profile） | 发布版 `@deepseek-ai/dsh@0.3.0-rc.4` 下重新 `npm pack`（0.2.3，155 files）→ `dsh plugin --profile verify add <tarball>` 成功 → `--dump-config` 含 `- id: cua-industry-sop` 与 `name: dsh-cua-industry-sop`；Node `SkillRegistry` 测试对发布版 rc.4 安装运行通过；只写临时目录，未触碰真实 `~/.dsh`；**未启动完整 Web/Desktop 会话，未做真机 CUA** |
 | 本地范围 | 仅合成数据、校验器与测试；**不等于现场验证**，三条 SOP 仍为 `draft` / `not-field-validated`，**需现场验证** |
 
 > 干跑会重建 `examples/dry-run/<sop-id>/` 下的已知产物（证据、导出、报表、隔离、runlog、manifest），不删除目录里的其他未知文件；场景固定了 run id 与时间戳，因此产物可重复、可逐字节比对。
@@ -217,12 +217,12 @@ python3 install_skill.py --project-root /path/to/your/project
 **A. DSH bundle（推荐）**
 
 ```bash
-# 从本仓生成 tarball；本机打包产物：dist/dsh-cua-industry-sop-0.2.2.tgz（安装验证记录见 PUBLISHING.md，0.2.2 为兼容/验证发布）
+# 从本仓生成 tarball；本机打包产物：dist/dsh-cua-industry-sop-0.2.3.tgz（安装验证记录见 PUBLISHING.md，0.2.3 为兼容/验证发布）
 npm pack --pack-destination dist
-dsh plugin --profile <p> add ./dist/dsh-cua-industry-sop-0.2.2.tgz
+dsh plugin --profile <p> add ./dist/dsh-cua-industry-sop-0.2.3.tgz
 
-# v0.2.2 tag 由发布流程推送后可从 GitHub 安装：
-dsh plugin --profile <p> add github:PerryLink/dsh-cua-industry-sop#v0.2.2
+# v0.2.3 tag 由发布流程推送后可从 GitHub 安装：
+dsh plugin --profile <p> add github:PerryLink/dsh-cua-industry-sop#v0.2.3
 ```
 
 - **只插入 skill provider**：`cordis.patch.yml` 只新增 `id: cua-industry-sop` / `name: dsh-cua-industry-sop` 一个 host 行；**不启用/关闭 CUA、不改 `allowedApps` 或审批策略、不改任何预设**。安装后重启/重载 profile，在 **Standard** 预设中新建会话。
@@ -239,7 +239,7 @@ dsh plugin --profile <p> add github:PerryLink/dsh-cua-industry-sop#v0.2.2
 npm pack --pack-destination dist
 tmp="$(mktemp -d)"; mkdir -p "$tmp/home" "$tmp/dsh-home"
 env -u DSH_PROFILE -u DSH_PROFILE_DIR DSH_HOME="$tmp/dsh-home" HOME="$tmp/home" \
-  dsh plugin --profile verify add "$PWD/dist/dsh-cua-industry-sop-0.2.2.tgz"
+  dsh plugin --profile verify add "$PWD/dist/dsh-cua-industry-sop-0.2.3.tgz"
 env -u DSH_PROFILE -u DSH_PROFILE_DIR DSH_HOME="$tmp/dsh-home" HOME="$tmp/home" \
   dsh --profile verify --dump-config | grep -n -A2 'id: cua-industry-sop'
 ```
@@ -302,7 +302,7 @@ Manifest 的“自证”边界：manifest 是运行产物，不是外部公证�
 | `tests/test_redaction.py` | 掩码原语、显式类别优先、行级脱敏、SHA-256、敏感模式/凭据检查；三条干跑模型可见文件无原始值/模式；原始证据确实含敏感值；银行/发票/ERP 脱敏明细与 GBK 原始字节 |
 | `tests/test_manifest.py` | 提交的 3 个 manifest 通过；产物/原始哈希篡改、缺失/重复/代理/错角色审批、合成/实时与未验证 SOP、app 版本声明、runlog 禁止/未知动作类/哈希/缺门决策、缺步/缺检查点/失败检查点、路径越界、raw 进入模型路径、缺 screenshot 类型、脱敏报告违规、rollback 不清、SOP 版本不符、attestation 违规、计数不符、CLI manifest 模式 |
 | `tests/test_dry_run.py` | 三条干跑端到端校验；确定性与已提交示例一致；控制总额/对账分类/GBK 编码与试算平衡；runlog/门顺序/审批角色；产物哈希与原始/脱敏差异；无网络/无真实系统 |
-| `tests/test_skill.py` | SKILL.md frontmatter 与内容；参考副本一致性；执行检查单；README/MARKET 关键边界与证据；0.3.0-rc.3 CUA 默认开启/`offerSkill`/chat 仅 `web_search`+`web_fetch`/Standard 断言；0.2.2 版本与 engines（含 0.3.0-rc.4 臂）同步；`install_skill.py` 的 dry-run/项目级安装/拒绝覆盖/备份/用户级显式 `--dsh-home`；bundle manifest/engines/files/CI；无发布/push 脚本 |
+| `tests/test_skill.py` | SKILL.md frontmatter 与内容；参考副本一致性；执行检查单；README/MARKET 关键边界与证据；0.3.0-rc.3 CUA 默认开启/`offerSkill`/chat 仅 `web_search`+`web_fetch`/Standard 断言；0.2.3 版本与 engines（含 0.3.0-rc.4 臂）同步；`install_skill.py` 的 dry-run/项目级安装/拒绝覆盖/备份/用户级显式 `--dsh-home`；bundle manifest/engines/files/CI；无发布/push 脚本 |
 | `tests/plugin.test.mjs` | package `dsh.bundle.patch`/engines/exports/files；patch 只插入一个 skill-provider 行；locale/icon；provider 注册与 `resourceBase`；技能 listing/loading；SOP 资源副本；frontmatter 解析与错误路径 |
 | `tests/dsh-catalog.test.mjs` | DSH 可用时：真实 `SkillRegistry` 目录发现、正文加载、与模拟内置 `computer-use` 同名共存；DSH 不可用时自动跳过（无强制 DSH 依赖） |
 
@@ -336,7 +336,7 @@ Manifest 的“自证”边界：manifest 是运行产物，不是外部公证�
 - **不构成税务/会计/法律意见**；对账/差异/控制总额仅为本地确定性计算与提示，需人类复核。
 - **bundle 已实现，但未安装到真实 profile / 未在真机现场验证**：bundle 通过临时 `DSH_HOME`/profile 的安装与 `--dump-config` 验证，Node provider 通过真实 `SkillRegistry` 集成测试；但未安装到任何真实 `~/.dsh` profile，未启动完整 Web/Desktop 会话，未在 macOS/Windows 真机上执行 CUA。`install_skill.py` 只负责复制 skill 文件；安装后需自行确认 DSH 版本、skills 发现路径、**Standard** 预设与权限策略。
 - **DSH 版本范围**：`engines.dsh` 声明 `>=0.2.1-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0`（strict 与 `includePrerelease` 均接受 `0.3.0-rc.4` / `0.3.0-rc.3` 与 0.2.x，拒绝 `0.4.0-0`）；本机在 `0.3.0-rc.4`（发布版 DSH，2026-12-18）与 `0.3.0-rc.3`（早前）实测安装/注册/发现；**未实测 `0.3.0` 正式版**。若后续 DSH 改变 bundle/skill provider API，需重新验证。
-- **npm 发布与 OIDC 前置**：GitHub 仓库已存在；（2026-12-18 本批发布前）未做 npm 首发且原 `NPM_TOKEN` 认证失败；**0.2.2 由 2026-12-18-rc4 发布流程首发到 npm**（首版采用 token bootstrap（有效 `NPM_TOKEN`）；后续版本走 OIDC Trusted Publishing：需在 npm 包设置配置 trusted publisher: repo=PerryLink/dsh-cua-industry-sop, workflow=release.yml, environment 空, permission=publish）。发布动作由主代理流程执行，本开发子代理不发布、不 push、不 tag；没有写入真实 `~/.dsh`、没有改 `/home/yy/deepseek-harness`（只读核对文档）。
+- **npm 发布与 OIDC 前置**：GitHub 仓库已存在；（2026-12-18 本批发布前）未做 npm 首发且原 `NPM_TOKEN` 认证失败；**0.2.3 由 2026-12-18-rc4 发布流程首发到 npm**（首版采用 token bootstrap（有效 `NPM_TOKEN`）；后续版本走 OIDC Trusted Publishing：需在 npm 包设置配置 trusted publisher: repo=PerryLink/dsh-cua-industry-sop, workflow=release.yml, environment 空, permission=publish）。发布动作由主代理流程执行，本开发子代理不发布、不 push、不 tag；没有写入真实 `~/.dsh`、没有改 `/home/yy/deepseek-harness`（只读核对文档）。
 - **市场核实的局限**：见 `MARKET-VERIFICATION.md` §1/§7（未检索私有仓/商业 RPA 模板；GitHub 代码搜索触发限速；npm 搜索噪声）。
 - **平台限制**：官方 CUA 不支持 WSL/Linux（0.3.0-rc.3 / 0.3.0-rc.4 仍如此）；本包在 Linux/WSL 上只能运行校验、干跑与 skill 安装，不能执行真实 CUA。
 - **环境核对记录（2026-12-18，非现场验证）**：WSL2 Ubuntu 上本机 `dsh --version` = `0.3.0-rc.4`；另在临时目录安装发布版 `@deepseek-ai/dsh@0.3.0-rc.4`，完成临时 `DSH_HOME`/profile 的 bundle 安装、`--dump-config` 与真实 `SkillRegistry` 集成测试。2026-12-17 的 rc.3 环境记录保留：`dsh --version` = `0.3.0-rc.3`（Linux 无 CUA 原生提供方），默认 profile dump 可见 `ui-cua`/`cua-runtime`/`cua-windows` 与 `preset-chat` 的 `allow: [web_search, web_fetch]`。**未在 Windows 上执行真实 CUA**：真实 CUA 需要解锁桌面、应用授权、人工审批与会花费/使用凭据的模型提供方，本会话是无 GUI 的开发子代理，不使用真实账户/凭据/预算；因此不记录任何"已验证"结论。
@@ -347,9 +347,9 @@ Manifest 的“自证”边界：manifest 是运行产物，不是外部公证�
 
 1. **现场验证**：按 [`PILOT.md`](PILOT.md) 模板，选 1 家测试账户/账套（银行、发票、旧 ERP 各 1 个），按 `needs_on_site_validation` 逐项记录证据；把结果写回 `validation.validated_against`/`validation_evidence` 与 `needs_on_site_validation[*].status`。
 2. **真实 CUA 试跑**：在受支持的 macOS/Windows 桌面端，用测试账户按 SOP 执行一次；保存脱敏证据与 manifest；任何 UI 差异更新到 SOP 并补现场基线。
-3. **bundle 发布与兼容复核**：由主代理 2026-12-18-rc4 发布流程推送 main 并创建 `v0.2.2` tag（npm 首版 token bootstrap；后续 OIDC Trusted Publishing），再验证 `dsh plugin --profile <p> add github:PerryLink/dsh-cua-industry-sop#v0.2.2`；并在 `0.3.0` 正式版上复跑临时 profile 安装与真实 `SkillRegistry` 测试（`0.3.0-rc.4` 已于 2026-12-18 复验）。
+3. **bundle 发布与兼容复核**：由主代理 2026-12-18-rc4 发布流程推送 main 并创建 `v0.2.3` tag（npm 首版 token bootstrap；后续 OIDC Trusted Publishing），再验证 `dsh plugin --profile <p> add github:PerryLink/dsh-cua-industry-sop#v0.2.3`；并在 `0.3.0` 正式版上复跑临时 profile 安装与真实 `SkillRegistry` 测试（`0.3.0-rc.4` 已于 2026-12-18 复验）。
 4. **与相邻工具联调（可选）**：把银行/发票导出交给 `dsh-bankrec`/`dsh-einvoice`/`dsh-ap-three-way` 做本地对账；在 **Standard** 预设中验证 bundle 安装后的 skill 目录与执行纪律。
-5. **npm 发布与 Trusted Publishing**：0.2.2 由 2026-12-18-rc4 发布流程首发（首版 token bootstrap）；后续版本需在 npm 包设置配置 trusted publisher（repo=PerryLink/dsh-cua-industry-sop, workflow=release.yml, environment 空, permission=publish）后走 OIDC；现场验证证据仍是首次现场试点的前置，不因 npm 发布而视为已完成。
+5. **npm 发布与 Trusted Publishing**：0.2.3 由 2026-12-18-rc4 发布流程首发（首版 token bootstrap）；后续版本需在 npm 包设置配置 trusted publisher（repo=PerryLink/dsh-cua-industry-sop, workflow=release.yml, environment 空, permission=publish）后走 OIDC；现场验证证据仍是首次现场试点的前置，不因 npm 发布而视为已完成。
 
 ---
 

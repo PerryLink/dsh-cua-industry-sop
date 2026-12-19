@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here. Versions follow SemVer for the npm package; the three SOP documents keep their own `version` fields.
 
+## [0.2.3] - 2026-12-19
+
+- **Trusted Publishing verification release**: 本版仅版本号/文档更新，无代码或依赖变更；用于验证 npm Trusted Publisher（OIDC）配置生效并生成 provenance。
+
 ## [0.2.2] - 2026-12-18
 
 ### Changed
