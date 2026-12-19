@@ -1,6 +1,6 @@
 # Publishing
 
-Current package version: **0.2.2** (2026-12-18).
+Current package version: **0.2.4** (2026-12-19; OIDC verification release; 0.2.2 was the first 2026-12-18-rc4 token-bootstrap release).
 
 Status (2026-12-18-rc4 release): the GitHub repository (`PerryLink/dsh-cua-industry-sop`) exists. **Version 0.2.2 is being first-published to npm by the 2026-12-18-rc4 release flow**: the first release uses token bootstrap (a valid `NPM_TOKEN` held by the release operator; never stored in this repository), and later releases use npm OIDC Trusted Publishing after configuring the package on npmjs.com (repo `PerryLink/dsh-cua-industry-sop`, workflow `release.yml`, environment empty, permission publish). Before this release round npm had not published this package and no npm first release had been done (2026-12-19 pre-release query returned 404). The package is an installable DSH bundle and can also be installed from a locally built tarball.
 

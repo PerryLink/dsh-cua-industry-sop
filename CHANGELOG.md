@@ -2,9 +2,9 @@
 
 All notable changes to this project are documented here. Versions follow SemVer for the npm package; the three SOP documents keep their own `version` fields.
 
-## [0.2.3] - 2026-12-19
+## [0.2.4] - 2026-12-19
 
-- **Trusted Publishing verification release**: 本版仅版本号/文档更新，无代码或依赖变更；用于验证 npm Trusted Publisher（OIDC）配置生效并生成 provenance。
+- **Trusted Publishing（OIDC）验证发布**：仅同步版本号、测试内硬编码版本与 README 安装命令到 0.2.4；0.2.2 为首发版本（token bootstrap，2026-12-18）。0.2.3 验证构建因测试硬编码 0.2.2/README 命令未同步而失败、未发布 npm；无运行时、依赖、SOP 或 CUA 默认值变化。
 
 ## [0.2.2] - 2026-12-18
 

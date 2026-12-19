@@ -93,9 +93,9 @@ def test_readme_required_boundaries():
     for sid in EXPECTED_IDS:
         assert (PACK_ROOT / "sops" / f"{sid}.yaml").is_file()
     for phrase in (
-        "dsh plugin --profile <p> add ./dist/dsh-cua-industry-sop-0.2.2.tgz",
-        "dsh plugin --profile <p> add github:PerryLink/dsh-cua-industry-sop#v0.2.2",
-        "dist/dsh-cua-industry-sop-0.2.2.tgz",
+        "dsh plugin --profile <p> add ./dist/dsh-cua-industry-sop-0.2.4.tgz",
+        "dsh plugin --profile <p> add github:PerryLink/dsh-cua-industry-sop#v0.2.4",
+        "dist/dsh-cua-industry-sop-0.2.4.tgz",
         "未做 npm 首发",
         "子代理沿用根会话的应用授权",
         "没有 CUA 工具",
@@ -176,7 +176,7 @@ def test_market_verification_document():
 def test_packaging_and_ci():
     pkg = json.loads((PACK_ROOT / "package.json").read_text(encoding="utf-8"))
     assert pkg["name"] == "dsh-cua-industry-sop"
-    assert pkg["version"] == "0.2.2"
+    assert pkg["version"] == "0.2.4"
     assert pkg["private"] is False
     assert pkg["type"] == "module"
     assert pkg["main"] == "lib/index.js"
