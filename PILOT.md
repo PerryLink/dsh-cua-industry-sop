@@ -1,6 +1,6 @@
 # 银行流水只读导出 · 现场试点包（PILOT）
 
-> **状态：模板，尚未执行。** 本文件用于规划和记录一次受控的 `bank-statement-export` 现场试点。当前**没有客户、没有真实测试账户、没有真机 CUA 执行记录、没有现场验证结论**；所有勾选项保持空白，SOP 的 `validation.status` 仍为 `not-field-validated`。本模板随 `dsh-cua-industry-sop` **0.2.1** 新增（仅新增文档与链接，不改运行时行为、依赖或 CUA 默认值）。
+> **状态：模板，尚未执行。** 本文件用于规划和记录一次受控的 `bank-statement-export` 现场试点。当前**没有客户、没有真实测试账户、没有真机 CUA 执行记录、没有现场验证结论**；所有勾选项保持空白，SOP 的 `validation.status` 仍为 `not-field-validated`。本模板随 `dsh-cua-industry-sop` **0.2.1** 新增（仅新增文档与链接，不改运行时行为、依赖或 CUA 默认值）；**0.2.2** 为 DSH `0.3.0-rc.4` 兼容/验证发布，未改本模板内容。
 >
 > 本试点只做**银行流水只读导出**：不转账、不支付、不代发、不申报、不缴税、不开票、不记账、不写回、不输入或记录凭据。本包不是银行/ERP 的官方组件，也不构成财务、税务或法律意见。
 
@@ -61,7 +61,7 @@
 | 类别 | 必须满足的条件 | 证据/记录 |
 |---|---|---|
 | 平台 | macOS 14+ 或 Windows 11 x64 **真机/真实桌面**；桌面解锁、无 UAC/远程连接干扰。**WSL/Linux 没有官方 CUA 运行时，不能做本试点**。 | 设备/系统版本、窗口截图（脱敏）、环境检查记录；不使用 WSL 结果冒充真机 |
-| DSH | DSH **0.3.0-rc.3 或更高**；记录实际版本。CUA/自动电脑操作已开启（rc.3 在 macOS/Windows 默认开启；若被关闭，按规范重新开启并复核）。在 **Standard** 预设中新建会话；Chat 预设没有 CUA 工具。 | `dsh --version`、profile 配置摘要、Standard 会话证据 |
+| DSH | DSH **0.3.0-rc.3 或更高**（含 `0.3.0-rc.4`）；记录实际版本。CUA/自动电脑操作已开启（rc.3 起在 macOS/Windows 默认开启；若被关闭，按规范重新开启并复核）。在 **Standard** 预设中新建会话；Chat 预设没有 CUA 工具。 | `dsh --version`、profile 配置摘要、Standard 会话证据 |
 | 技能安装 | 已安装本包 `dsh-cua-industry-sop` 并确认 `cua-industry-sop` skill 可被发现、正文可加载；不要同时保留同名项目级副本造成覆盖。 | 安装命令与输出、版本、skill 列表/加载记录（见 A1） |
 | CUA 与应用授权 | 目标网银/ERP 应用与窗口在允许清单内并已授权；系统“允许请求使用系统鼠标和键盘”等开关状态已确认；子代理沿用根会话授权，分叉/侧边会话需单独授权。 | 应用授权页/窗口清单记录、授权时间与撤销路径 |
 | 真实账户 | 真实只读测试账户/测试账套，且已确认**没有**支付、审批、开票、申报、过账、结账或主数据权限。若系统没有真正只读角色，停止；如经书面批准使用旁站+双人复核，也不得使用具有支付/审批权限的账号。测试账户优先；生产切换需另行审批。 | 角色与权限页记录、管理员/账户持有人确认、测试账户说明 |
@@ -103,11 +103,11 @@
 1. 在试点专用 profile（或经批准的隔离 profile）中安装 `dsh-cua-industry-sop`；如从本仓构建：
    ```bash
    npm pack --pack-destination dist
-   # 生成：dist/dsh-cua-industry-sop-0.2.1.tgz
-   dsh plugin --profile <pilot-profile> add ./dist/dsh-cua-industry-sop-0.2.1.tgz
+   # 生成：dist/dsh-cua-industry-sop-0.2.2.tgz
+   dsh plugin --profile <pilot-profile> add ./dist/dsh-cua-industry-sop-0.2.2.tgz
    dsh --profile <pilot-profile> --dump-config | grep -n -A2 'id: cua-industry-sop'
    ```
-   只有在维护者明确 push 对应 tag 后，才可使用 GitHub 安装形式。npm 尚未发布本包时不要尝试从 npm 安装。
+   只有在发布流程推送对应 tag 后，才可使用 GitHub 安装形式。0.2.2 由 2026-12-18-rc4 发布流程首发到 npm（首版 token bootstrap；后续 OIDC Trusted Publishing）；发布前不要从 npm 安装。
 2. 记录实际 DSH 版本、包版本、profile、操作系统、目标应用/窗口身份（别名即可）；确认使用 **Standard** 预设新建会话，Chat 会话中看不到 CUA 工具。
 3. 确认 skill 可被发现/加载、资源路径可读；确认没有同名项目级 skill 覆盖 bundle provider；确认 CUA 与目标应用授权有效。
 4. **通过标准**：版本与安装记录完整；`cua-industry-sop` 可发现且正文可加载；CUA 已开启；Standard 会话；应用授权有效；无重复/冲突安装。
@@ -257,7 +257,7 @@ runs/<run-id>/
 ## 8. 当前状态（诚实声明）
 
 - 本文件是**未执行的模板**，不是现场报告。包内没有客户数据、真实银行/ERP 数据、真实测试账户、真实审批记录或真机 CUA 结果。
-- 截至 2026-12-18：`dsh-cua-industry-sop` 版本 **0.2.1** 仅新增 `PILOT.md` 与文档/链接，不改变代码、依赖、CUA 默认值或审批行为；**npm 未发布，本轮未 push、未 tag**。
+- 截至 2026-12-18：`dsh-cua-industry-sop` 版本 **0.2.2**（0.2.1 仅新增 `PILOT.md` 与文档/链接；0.2.2 为 DSH `0.3.0-rc.4` 兼容/验证发布，`engines.dsh` 追加 0.3 臂并复验，不改变代码、依赖、CUA 默认值或审批行为）；**0.2.2 由 2026-12-18-rc4 发布流程首发到 npm（首版 token bootstrap；后续 OIDC Trusted Publishing）；本开发子代理不 push/tag/publish**。
 - 仓库里的合成干跑、pytest、Node 测试与临时 profile 安装验证**不等于**现场验证；三条 SOP 仍为 `draft` / `not-field-validated`。真实执行需要 macOS/Windows 真机与真实只读账户；本开发环境（WSL2/Linux）没有 CUA 运行时，不能替代现场试点。
 - 完成试点也不自动构成对任何银行、ERP 厂商/版本、账户类型或组织机构生产环境的适用性声明；未确认的 V1–V9 项目必须继续标为未解决/需现场验证。
 

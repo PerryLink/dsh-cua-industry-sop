@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented here. Versions follow SemVer for the npm package; the three SOP documents keep their own `version` fields.
 
+## [0.2.2] - 2026-12-18
+
+### Changed
+
+- **DSH `0.3.0-rc.4` compatibility**: `engines.dsh` is now `>=0.2.1-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0`. The previous `>=0.2.1-0 <0.4.0-0` clause is preserved (so `0.2.x` and `0.3.0-rc.1`–`rc.3` compatibility under the host's `includePrerelease` evaluator is not dropped); the appended `>=0.3.0-0 <0.4.0-0` arm makes `0.3.0-rc.4` satisfy the range under strict semver as well.
+- **Re-verified on rc.4 (2026-12-18)**: `npm test` passed with pytest `131 passed` and Node tests `8 passed`, including the optional real `SkillRegistry` integration check against the local DSH `0.3.0-rc.4` checkout (`dsh-v0.3.0-rc.4`); `npm run verify` (dry-run + validate + pytest + Node tests) passed. `engines.dsh` semver checks accept `0.3.0-rc.4`, `0.3.0-rc.3`, and `0.2.x`; reject `0.4.0-0`.
+- Package version `0.2.1` → `0.2.2`; README/PUBLISHING/PILOT/tests synchronized (`README` adds the `dsh-v0.3.0-rc.4` / 2026-12-18 verification stamp). `CHANGELOG.md` remains in the package file list.
+- **Release:** `0.2.2` is first-published to npm by the 2026-12-18-rc4 release flow. The first release uses token bootstrap (a valid `NPM_TOKEN`, never stored in the repository); later releases use npm OIDC Trusted Publishing after configuring the trusted publisher on npmjs.com (repo `PerryLink/dsh-cua-industry-sop`, workflow `release.yml`, environment empty, permission publish).
+
+### Not done in this release
+
+- **No code, runtime behavior, dependency, or CUA-default change.** 0.2.2 is a compatibility/verification release; the 0.2.1 field pilot template (`PILOT.md`) is still an unexecuted template.
+- **Release execution and validation boundaries.** Push/tag/npm publish are performed by the 2026-12-18-rc4 release flow, not by the development subagent; no real-machine or real-account CUA validation; all three SOPs remain `draft` / `not-field-validated`.
+
 ## [0.2.1] - 2026-12-18
 
 ### Added

@@ -197,5 +197,6 @@
 - **对本包的影响**：市场结论（"行业 CUA SOP 仍为空白"）**不变**；README/SKILL/SOP 中的 DSH 基线从 rc.2 更新到 rc.3；skill 安装从"仅手工复制"增加 `install_skill.py`；未实现/未声称 DSH npm bundle（npm 尚未发布，且 0.3.0-rc.3 的 skill 发现按目录扫描即可加载）。
 - **2026-12-18 状态增补**：本包 0.2.0 已实现可安装 DSH bundle（`package.json` 的 `dsh.bundle.patch`、`cordis.patch.yml`、无 npm 依赖的 Node skill provider），bundle 已在临时 `DSH_HOME`/profile 中验证 tarball 安装与 `--dump-config`，skill provider 已通过真实 `SkillRegistry` 集成测试；**仍未在 macOS/Windows 真机 + 真实只读账户上现场验证（not-field-validated），未做 npm 首发，未 push/tag**。上一条中"未实现/未声称 DSH npm bundle"是 2026-12-17 的历史状态。
 - **2026-12-18 状态增补（0.2.1）**：仅新增银行流水只读导出试点模板 [`PILOT.md`](PILOT.md) 与 README/PUBLISHING/CHANGELOG 链接，版本 0.2.1；**模板尚未执行，没有客户、真实测试账户或真机 CUA 结果**。代码、依赖、CUA 默认值与审批行为未改，仍未现场验证、未做 npm 首发、未 push/tag。
+- **2026-12-18 状态增补（0.2.2）**：`engines.dsh` 改为 `>=0.2.1-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0`（保留原 `0.2.x` 兼容；strict semver 现接受 `0.3.0-rc.4`）；在发布版 DSH `0.3.0-rc.4` 上复验 pytest 131 + Node 8（含真实 `SkillRegistry` 与临时 profile bundle 安装/`--dump-config`）。代码、依赖、SOP 内容、CUA 默认值与审批行为未改，仍未现场验证；**0.2.2 由 2026-12-18-rc4 发布流程首发到 npm**（首版 token bootstrap；后续 OIDC Trusted Publishing），本开发子代理未 push/tag/publish。
 - **仍未验证**：真实银行/税控/ERP；真实 CUA。**真实 CUA 验证需要 macOS/Windows 真机与真账户**；当前 WSL2 Linux 环境不具备，未做真机验证，也未使用真实 API key/真实账户执行任何 CUA 动作。
 - 本更新不改动 §1–§8 的历史检索记录与日期。
