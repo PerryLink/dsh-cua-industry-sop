@@ -1,5 +1,5 @@
 # The dsh-cua-industry-sop bundle patch. It adds one host-plane skill provider;
 # it does not change CUA defaults, application grants, or any agent preset.
 - insert:
-    - id: cua-industry-sop
+    - id: perrylink-cua-industry-sop
       name: dsh-cua-industry-sop

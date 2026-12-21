@@ -28,12 +28,14 @@
     "./package.json": "./package.json"
   },
   "dsh": {
+    "manifestVersion": 1,
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
   },
   "engines": {
-    "dsh": ">=0.2.1-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0"
+    "node": ">=24.9.0 <25",
+    "dsh": ">=0.3.0-rc.4 <0.4.0"
   },
   "scripts": {
     "dry-run": "python3 sim/dry_run.py --all",
