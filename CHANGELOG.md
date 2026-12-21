@@ -1,5 +1,10 @@
 # Changelog
 
+
+## [0.2.5] - 2026-12-21
+
+- Maintenance release: sync the latest repository state, metadata and documentation.
+
 All notable changes to this project are documented here. Versions follow SemVer for the npm package; the three SOP documents keep their own `version` fields.
 
 ## [0.2.4] - 2026-12-19

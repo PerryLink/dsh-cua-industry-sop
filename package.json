@@ -1,6 +1,6 @@
 {
   "name": "dsh-cua-industry-sop",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "private": false,
   "description": "Read-only industry CUA SOP bundle and skills for DeepSeek Harness: bank statement, invoice/reconciliation, and legacy ERP report export with approval gates, checkpoints, SHA-256 redacted evidence, rollback, and dry-run validator. Draft; no live bank/ERP access.",
   "license": "Apache-2.0",
