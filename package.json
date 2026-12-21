@@ -2,7 +2,7 @@
   "name": "dsh-cua-industry-sop",
   "version": "0.2.4",
   "private": false,
-  "description": "Installable DeepSeek Harness bundle and skill provider for read-only industry CUA SOPs: bank statement/receipt export, invoice/document export & reconciliation, and legacy ERP report export. Human approval gates, step checkpoints, evidence manifest with SHA-256 + field-level redaction, failure recovery/rollback, validator + synthetic dry-run. Draft; requires on-site validation; no real bank/tax/ERP connection.",
+  "description": "Read-only industry CUA SOP bundle and skills for DeepSeek Harness: bank statement, invoice/reconciliation, and legacy ERP report export with approval gates, checkpoints, SHA-256 redacted evidence, rollback, and dry-run validator. Draft; no live bank/ERP access.",
   "license": "Apache-2.0",
   "keywords": [
     "dsh",
@@ -35,7 +35,7 @@
   },
   "engines": {
     "node": ">=24.9.0 <25",
-    "dsh": ">=0.3.0-rc.4 <0.4.0"
+    "dsh": ">=0.3.0-rc.4 <0.4.0-0"
   },
   "scripts": {
     "dry-run": "python3 sim/dry_run.py --all",
