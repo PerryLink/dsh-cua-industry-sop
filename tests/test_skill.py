@@ -184,7 +184,7 @@ def test_packaging_and_ci():
     assert pkg["exports"]["./locale/*.json"] == "./locale/*.json"
     assert pkg["exports"]["./icon"] == "./icon.svg"
     assert pkg["dsh"]["bundle"]["patch"] == "./cordis.patch.yml"
-    assert pkg["engines"]["dsh"] == ">=0.2.1-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0"
+    assert pkg["engines"]["dsh"] == ">=0.3.0-rc.4 <0.4.0-0"
     assert not pkg.get("dependencies"), "the DSH plugin must have no runtime npm dependencies"
     scripts = pkg["scripts"]
     for key in ("dry-run", "validate", "test", "verify"):
@@ -214,7 +214,7 @@ def test_packaging_and_ci():
     ]
     assert patch_lines == [
         "- insert:",
-        "    - id: cua-industry-sop",
+        "    - id: perrylink-cua-industry-sop",
         "      name: dsh-cua-industry-sop",
     ]
     joined = " ".join(scripts.values())

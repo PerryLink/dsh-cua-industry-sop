@@ -44,7 +44,7 @@ test('package declares an installable DSH bundle and its runtime resources', asy
   assert.equal(PACKAGE.exports['./locale/*.json'], './locale/*.json')
   assert.equal(PACKAGE.exports['./icon'], './icon.svg')
   assert.equal(PACKAGE.dsh?.bundle?.patch, './cordis.patch.yml')
-  assert.equal(PACKAGE.engines?.dsh, '>=0.2.1-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0')
+  assert.equal(PACKAGE.engines?.dsh, '>=0.3.0-rc.4 <0.4.0-0')
   assert.deepEqual(PACKAGE.dependencies ?? {}, {})
   for (const entry of ['lib', 'cordis.patch.yml', 'locale', 'icon.svg', 'skill', 'install_skill.py', 'CHANGELOG.md', 'PUBLISHING.md', 'PILOT.md']) {
     assert.ok(PACKAGE.files.includes(entry), `package.json files must include ${entry}`)
@@ -62,7 +62,7 @@ test('bundle patch inserts one skill-provider row and changes nothing else', asy
     .filter(line => line.trim() !== '' && !line.trim().startsWith('#'))
   assert.deepEqual(rows, [
     '- insert:',
-    '    - id: cua-industry-sop',
+    '    - id: perrylink-cua-industry-sop',
     '      name: dsh-cua-industry-sop',
   ])
   // The patch must not override CUA, application grants, or any preset row.
