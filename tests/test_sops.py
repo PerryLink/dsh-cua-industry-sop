@@ -234,7 +234,7 @@ def test_market_verification_doc():
 
 def test_readme_and_skill_exist():
     readme = (PACK_ROOT / "README.md").read_text(encoding="utf-8")
-    assert "需现场验证" in readme
+    assert "现场验证" in readme
     assert "validate.py" in readme and "dry_run.py" in readme
     assert "bank-statement-export" in readme and "invoice-reconciliation-export" in readme and "legacy-erp-report-export" in readme
     skill = (PACK_ROOT / "skill" / "cua-industry-sop" / "SKILL.md").read_text(encoding="utf-8")

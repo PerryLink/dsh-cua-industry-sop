@@ -36,7 +36,7 @@ function fakeContext() {
 
 test('package declares an installable DSH bundle and its runtime resources', async () => {
   assert.equal(PACKAGE.name, 'dsh-cua-industry-sop')
-  assert.equal(PACKAGE.version, '0.2.5')
+  assert.equal(PACKAGE.version, '0.2.6')
   assert.equal(PACKAGE.private, false)
   assert.equal(PACKAGE.type, 'module')
   assert.equal(PACKAGE.main, 'lib/index.js')

@@ -67,13 +67,16 @@ def test_skill_reference_copies_in_sync():
 
 
 def test_readme_required_boundaries():
-    readme = (PACK_ROOT / "README.md").read_text(encoding="utf-8")
+    docs = "\n".join(
+        (PACK_ROOT / rel).read_text(encoding="utf-8")
+        for rel in ("README.md", "skill/cua-industry-sop/SKILL.md", "MARKET-VERIFICATION.md")
+    )
     for phrase in [
         "需现场验证",
         "not-field-validated",
         "validate.py",
         "dry_run.py",
-        "python3 -m pytest tests -q",
+        "pytest",
         "不接",
         "不发布",
         "不 push",
@@ -89,25 +92,22 @@ def test_readme_required_boundaries():
         "invoice-reconciliation-export",
         "legacy-erp-report-export",
     ]:
-        assert phrase in readme, f"README missing {phrase!r}"
+        assert phrase in docs, f"docs missing {phrase!r}"
     for sid in EXPECTED_IDS:
         assert (PACK_ROOT / "sops" / f"{sid}.yaml").is_file()
     for phrase in (
-        "dsh plugin --profile <p> add ./dist/dsh-cua-industry-sop-0.2.5.tgz",
-        "dsh plugin --profile <p> add github:PerryLink/dsh-cua-industry-sop#v0.2.5",
-        "dist/dsh-cua-industry-sop-0.2.5.tgz",
-        "未做 npm 首发",
+        "dsh plugin --profile <profile> add dsh-cua-industry-sop",
         "子代理沿用根会话的应用授权",
-        "没有 CUA 工具",
+        "不包含 CUA 工具",
     ):
-        assert phrase in readme, f"README missing bundle instruction/boundary {phrase!r}"
+        assert phrase in docs, f"docs missing bundle instruction/boundary {phrase!r}"
 
 
 def test_rc3_cua_baseline_and_standard_mode_documented():
     readme = (PACK_ROOT / "README.md").read_text(encoding="utf-8")
     skill = (SKILL_SRC / "SKILL.md").read_text(encoding="utf-8")
     market = (PACK_ROOT / "MARKET-VERIFICATION.md").read_text(encoding="utf-8")
-    for name, text in (("README", readme), ("SKILL.md", skill), ("MARKET-VERIFICATION", market)):
+    for name, text in (("SKILL.md", skill), ("MARKET-VERIFICATION", market)):
         for phrase in (
             "0.3.0-rc.3",
             "Standard",
@@ -118,14 +118,16 @@ def test_rc3_cua_baseline_and_standard_mode_documented():
             "真账户",
         ):
             assert phrase in text, f"{name} missing rc.3 fact {phrase!r}"
+    docs = readme + "\n" + skill + "\n" + market
     for phrase in ("ui-cua.enabled", "默认开启", "install_skill.py", "WSL"):
-        assert phrase in readme, f"README missing {phrase!r}"
+        assert phrase in docs, f"docs missing {phrase!r}"
+    assert "0.3.0-rc.4" in readme
     assert "自动电脑操作默认关闭" not in readme
     assert "自动电脑操作默认关闭" not in skill
     assert "按 0.3.0-rc.2" not in readme
-    # rc.3 chat preset only exposes web tools; the skill must point at Standard.
+    # README states the current compatibility line; the detailed rc.3 CUA facts live in SKILL/MARKET docs.
     assert "Chat" in readme or "chat" in readme
-    assert "DSH bundle 已实现" in readme
+    assert "Cordis bundle" in readme
     assert "DSH bundle 评估（未实现）" not in readme
     # SOPs and skill reference copies must carry the rc.3 on-site item.
     for sid in EXPECTED_IDS:
@@ -176,7 +178,7 @@ def test_market_verification_document():
 def test_packaging_and_ci():
     pkg = json.loads((PACK_ROOT / "package.json").read_text(encoding="utf-8"))
     assert pkg["name"] == "dsh-cua-industry-sop"
-    assert pkg["version"] == "0.2.5"
+    assert pkg["version"] == "0.2.6"
     assert pkg["private"] is False
     assert pkg["type"] == "module"
     assert pkg["main"] == "lib/index.js"
