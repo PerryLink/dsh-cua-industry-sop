@@ -121,7 +121,7 @@ def test_rc3_cua_baseline_and_standard_mode_documented():
     docs = readme + "\n" + skill + "\n" + market
     for phrase in ("ui-cua.enabled", "默认开启", "install_skill.py", "WSL"):
         assert phrase in docs, f"docs missing {phrase!r}"
-    assert "0.3.0-rc.4" in readme
+    assert "0.4.0-alpha.1" in readme
     assert "自动电脑操作默认关闭" not in readme
     assert "自动电脑操作默认关闭" not in skill
     assert "按 0.3.0-rc.2" not in readme
@@ -178,7 +178,7 @@ def test_market_verification_document():
 def test_packaging_and_ci():
     pkg = json.loads((PACK_ROOT / "package.json").read_text(encoding="utf-8"))
     assert pkg["name"] == "dsh-cua-industry-sop"
-    assert pkg["version"] == "0.2.6"
+    assert pkg["version"] == "0.2.7"
     assert pkg["private"] is False
     assert pkg["type"] == "module"
     assert pkg["main"] == "lib/index.js"
@@ -186,7 +186,7 @@ def test_packaging_and_ci():
     assert pkg["exports"]["./locale/*.json"] == "./locale/*.json"
     assert pkg["exports"]["./icon"] == "./icon.svg"
     assert pkg["dsh"]["bundle"]["patch"] == "./cordis.patch.yml"
-    assert pkg["engines"]["dsh"] == ">=0.3.0-rc.4 <0.4.0-0"
+    assert pkg["engines"]["dsh"] == ">=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0"
     assert not pkg.get("dependencies"), "the DSH plugin must have no runtime npm dependencies"
     scripts = pkg["scripts"]
     for key in ("dry-run", "validate", "test", "verify"):
