@@ -7,7 +7,7 @@
 **Read-only industry CUA SOP bundle and skills for DeepSeek Harness: bank statement, invoice reconciliation, and legacy ERP report export with fail-closed approval gates and SHA-256 redacted evidence validation (`draft` / synthetic-verified).**
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero npm runtime dependencies
+DSH `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero npm runtime dependencies
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -77,7 +77,7 @@ The bundle mounts through `cordis.patch.yml` without requiring extra configurati
 
 ## Compatibility
 
-- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0`
+- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.5.0-0`
 - **Node.js**: `>=24.9.0 <25` (zero npm runtime dependencies)
 - **Python**: Required for `validate.py`, `sim/dry_run.py`, and the `pytest` suite
 

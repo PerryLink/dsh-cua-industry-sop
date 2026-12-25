@@ -7,7 +7,7 @@
 **面向 DeepSeek Harness 的只读行业 CUA SOP 套件与技能包：覆盖银行对账单、发票对账与传统 ERP 报表导出，内置审批闸门、断点续跑与双哈希脱敏证据校验（当前为 `draft` / 合成演练验证状态）。**
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero npm runtime dependencies
+DSH `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero npm runtime dependencies
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -77,7 +77,7 @@ npm run verify
 
 ## 兼容性
 
-- **DeepSeek Harness**：`>=0.3.0-rc.4 <0.4.0-0`
+- **DeepSeek Harness**：`>=0.3.0-rc.4 <0.5.0-0`
 - **Node.js**：`>=24.9.0 <25`（零 npm 运行时依赖）
 - **Python**：用于运行 `validate.py`、`sim/dry_run.py` 与 `pytest` 测试套件
 
