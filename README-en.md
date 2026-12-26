@@ -31,11 +31,14 @@ dsh plugin --profile <profile> add dsh-cua-industry-sop
 2. Verify registration and run the offline verification suite:
 
 ```sh
+# macOS / Linux
 dsh --profile <profile> --dump-config | grep dsh-cua-industry-sop
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-cua-industry-sop
 npm run verify
 ```
 
-3. Optionally install the standalone skill file into your local DSH skill directory via `python3 install_skill.py`. To uninstall, run `dsh plugin --profile <profile> remove dsh-cua-industry-sop`.
+> **Before you start**: This is a **skill-only SOP plugin (CLI-installed; showing `not-bundle` in Desktop GUI is expected)**. Optionally install the standalone skill file into your local DSH skill directory via `python3 install_skill.py`. To uninstall, run `dsh plugin --profile <profile> remove dsh-cua-industry-sop`.
 
 ## Core Capabilities
 

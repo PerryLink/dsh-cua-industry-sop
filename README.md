@@ -31,11 +31,14 @@ dsh plugin --profile <profile> add dsh-cua-industry-sop
 2. 验证插件配置与本地干跑：
 
 ```sh
+# macOS / Linux
 dsh --profile <profile> --dump-config | grep dsh-cua-industry-sop
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-cua-industry-sop
 npm run verify
 ```
 
-3. 如需单独将技能写入本地 DSH 技能目录，可运行 `python3 install_skill.py`。卸载请执行 `dsh plugin --profile <profile> remove dsh-cua-industry-sop`。
+> **使用前注意**：本插件为**纯技能 SOP 包（CLI 安装，Desktop GUI 列表显示 `not-bundle` 属正常现象）**。如需单独将技能写入本地 DSH 技能目录，可运行 `python3 install_skill.py`。卸载请执行 `dsh plugin --profile <profile> remove dsh-cua-industry-sop`。
 
 ## 核心能力
 
