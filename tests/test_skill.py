@@ -178,7 +178,7 @@ def test_market_verification_document():
 def test_packaging_and_ci():
     pkg = json.loads((PACK_ROOT / "package.json").read_text(encoding="utf-8"))
     assert pkg["name"] == "dsh-cua-industry-sop"
-    assert pkg["version"] == "0.2.7"
+    assert pkg["version"] == "0.2.9"
     assert pkg["private"] is False
     assert pkg["type"] == "module"
     assert pkg["main"] == "lib/index.js"
