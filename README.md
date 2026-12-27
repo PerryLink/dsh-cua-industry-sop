@@ -7,12 +7,17 @@
 **面向 DeepSeek Harness 的只读行业 CUA SOP 套件与技能包：覆盖银行对账单、发票对账与传统 ERP 报表导出，内置审批闸门、断点续跑与双哈希脱敏证据校验（当前为 `draft` / 合成演练验证状态）。**
 
 <!-- automd:compat -->
-DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero npm runtime dependencies
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero npm runtime dependencies
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
 > npm 累计下载量：**763**（2026-12-19 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-12-19:2026-12-21/dsh-cua-industry-sop)；npm 官方口径，含 CI/镜像/爬虫）
 <!-- /automd:npm-downloads -->
+
+
+### 装完后第一句试试
+
+> 使用 dsh-cua-industry-sop 对当前工作区执行一次快速检查并输出结构化摘要。
 
 ## 简介
 
@@ -39,6 +44,11 @@ npm run verify
 ```
 
 > **使用前注意**：本插件为**纯技能 SOP 包（CLI 安装，Desktop GUI 列表显示 `not-bundle` 属正常现象）**。如需单独将技能写入本地 DSH 技能目录，可运行 `python3 install_skill.py`。卸载请执行 `dsh plugin --profile <profile> remove dsh-cua-industry-sop`。
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -80,7 +90,7 @@ npm run verify
 
 ## 兼容性
 
-- **DeepSeek Harness**：`>=0.4.0-alpha.1 <0.5.0-0`
+- **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
 - **Node.js**：`>=24.9.0 <25`（零 npm 运行时依赖）
 - **Python**：用于运行 `validate.py`、`sim/dry_run.py` 与 `pytest` 测试套件
 

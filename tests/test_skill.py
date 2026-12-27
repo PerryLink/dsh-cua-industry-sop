@@ -121,7 +121,7 @@ def test_rc3_cua_baseline_and_standard_mode_documented():
     docs = readme + "\n" + skill + "\n" + market
     for phrase in ("ui-cua.enabled", "默认开启", "install_skill.py", "WSL"):
         assert phrase in docs, f"docs missing {phrase!r}"
-    assert "0.4.0-alpha.1" in readme
+    assert "0.4.0-rc.1" in readme
     assert "自动电脑操作默认关闭" not in readme
     assert "自动电脑操作默认关闭" not in skill
     assert "按 0.3.0-rc.2" not in readme
