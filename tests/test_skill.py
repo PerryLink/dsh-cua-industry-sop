@@ -190,11 +190,11 @@ def test_packaging_and_ci():
     assert not pkg.get("dependencies"), "the DSH plugin must have no runtime npm dependencies"
     scripts = pkg["scripts"]
     for key in ("dry-run", "validate", "test", "verify"):
-        assert key in scripts and "python3" in scripts[key]
+        assert key in scripts and "node scripts/run-python.mjs" in scripts[key]
     assert "node --test tests/plugin.test.mjs tests/dsh-catalog.test.mjs" in scripts["test"]
-    assert scripts["test:python"] == "python3 -m pytest tests -q"
+    assert scripts["test:python"] == "node scripts/run-python.mjs -m pytest tests -q"
     assert scripts["test:node"] == "node --test tests/plugin.test.mjs tests/dsh-catalog.test.mjs"
-    assert scripts["install-skill"] == "python3 install_skill.py"
+    assert scripts["install-skill"] == "node scripts/run-python.mjs install_skill.py"
     assert "install_skill.py" in pkg["files"]
     for entry in ("lib", "cordis.patch.yml", "locale", "icon.svg", "skill", "CHANGELOG.md", "PUBLISHING.md", "PILOT.md"):
         assert entry in pkg["files"], f"package.json files must include {entry}"

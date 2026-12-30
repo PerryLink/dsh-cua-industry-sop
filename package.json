@@ -31,24 +31,26 @@
       "patch": "./cordis.patch.yml"
     },
     "capabilities": [
-      "tools:register"
+      "tools:register",
+      "fs:read"
     ]
   },
   "engines": {
-    "node": ">=24.9.0 <25 || >=26.13.1",
+    "node": "^24.22.3 || >=26.13.1",
     "dsh": ">=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0"
   },
   "scripts": {
-    "dry-run": "python3 sim/dry_run.py --all",
-    "validate": "python3 validate.py --all",
-    "test": "python3 -m pytest tests -q && node --test tests/plugin.test.mjs tests/dsh-catalog.test.mjs",
-    "test:python": "python3 -m pytest tests -q",
+    "dry-run": "node scripts/run-python.mjs sim/dry_run.py --all",
+    "validate": "node scripts/run-python.mjs validate.py --all",
+    "test": "node scripts/run-python.mjs -m pytest tests -q && node --test tests/plugin.test.mjs tests/dsh-catalog.test.mjs",
+    "test:python": "node scripts/run-python.mjs -m pytest tests -q",
     "test:node": "node --test tests/plugin.test.mjs tests/dsh-catalog.test.mjs",
-    "verify": "python3 sim/dry_run.py --all && python3 validate.py --all && python3 -m pytest tests -q && node --test tests/plugin.test.mjs tests/dsh-catalog.test.mjs",
-    "install-skill": "python3 install_skill.py"
+    "verify": "node scripts/run-python.mjs sim/dry_run.py --all && node scripts/run-python.mjs validate.py --all && node scripts/run-python.mjs -m pytest tests -q && node --test tests/plugin.test.mjs tests/dsh-catalog.test.mjs",
+    "install-skill": "node scripts/run-python.mjs install_skill.py"
   },
   "files": [
     "lib",
+    "scripts",
     "cordis.patch.yml",
     "locale",
     "icon.svg",

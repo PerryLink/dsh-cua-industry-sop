@@ -7,7 +7,7 @@
 **面向 DeepSeek Harness 的只读行业 CUA SOP 套件与技能包：覆盖银行对账单、发票对账与传统 ERP 报表导出，内置审批闸门、断点续跑与双哈希脱敏证据校验（当前为 `draft` / 合成演练验证状态）。**
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · Zero npm runtime dependencies
+DSH `>=0.4.0-rc.1 <0.5.0-0`（已适配 `0.4.1-alpha.1` PTC 默认模式） · Node `^24.22.3 || >=26.13.1` · Apache-2.0 · Zero npm runtime dependencies
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -17,7 +17,7 @@ DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 ·
 
 ### 装完后第一句试试
 
-> 使用 dsh-cua-industry-sop 对当前工作区执行一次快速检查并输出结构化摘要。
+> 在 Standard 预设下查看 `cua-industry-sop` 技能的三条只读行业 SOP 与审批闸门，或在本地运行 `npm run verify` 执行离线合成演练。
 
 ## 简介
 
@@ -90,8 +90,8 @@ npm run verify
 
 ## 兼容性
 
-- **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**：`>=24.9.0 <25 || >=26.13.1`（零 npm 运行时依赖）
+- **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`（已适配 `0.4.1-alpha.1` PTC 默认模式）
+- **Node.js**：`^24.22.3 || >=26.13.1`（零 npm 运行时依赖）
 - **Python**：用于运行 `validate.py`、`sim/dry_run.py` 与 `pytest` 测试套件
 
 ## 扩展与进阶
