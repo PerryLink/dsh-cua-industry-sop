@@ -1,111 +1,48 @@
 # dsh-cua-industry-sop
 
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
+[简体中文](README.md) | **English** | [繁體中文](README-zh-TW.md) | [日本語](README-ja.md) | [한국어](README-ko.md) | [हिन्दी](README-hi.md) | [Español](README-es.md) | [Português](README-pt.md) | [Français](README-fr.md) | [Deutsch](README-de.md) | [Русский](README-ru.md)
 
-[简体中文](README.md) | English
+Read-only industry Computer-Use Agent (CUA) SOP bundle and skill package for **DeepSeek Harness (DSH 0.3/0.4.x)**: covers `bank-statement-export`, `invoice-reconciliation-export`, and `legacy-erp-report-export` with G0–G3 human approval gates, checkpoints, and dual SHA-256 redacted evidence validation (currently `draft` / `not-field-validated`, synthetic dry-run verified only).
 
-**Read-only industry CUA SOP bundle and skills for DeepSeek Harness: bank statement, invoice reconciliation, and legacy ERP report export with fail-closed approval gates and SHA-256 redacted evidence validation (`draft` / synthetic-verified).**
+## Installation
 
-<!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · Zero npm runtime dependencies
-<!-- /automd:compat -->
-
-<!-- automd:npm-downloads -->
-> npm total downloads: **763** (2026-12-19 to 2026-12-21, [official API](https://api.npmjs.org/downloads/point/2026-12-19:2026-12-21/dsh-cua-industry-sop); raw npm count incl. CI/mirrors/bots)
-<!-- /automd:npm-downloads -->
-
-## Overview
-
-`dsh-cua-industry-sop` ships three read-only Computer-Use Agent (CUA) Standard Operating Procedures (SOPs) and a `cua-industry-sop` skill for DeepSeek Harness. Each SOP restricts execution to read-only exports, enforces human `approve_once` gates at critical boundaries, and produces dual-hash (raw and redacted SHA-256) evidence manifests validated against JSON Schema 2020-12.
-
-> **Status notice (`draft` / `not-field-validated`)**: This repository is verified only via offline synthetic dry-runs (`sim/dry_run.py --all`), schema validation (`validate.py --all`), and automated tests (Python `pytest` and Node contract tests). Live use requires a real macOS or Windows machine, a dedicated read-only account, the DSH `Standard` preset (the Chat preset lacks CUA tools), and completing the `needs_on_site_validation` checklist in `PILOT.md`.
-
-## Quick Start
-
-1. Install the plugin:
-
-```sh
+```bash
 dsh plugin --profile <profile> add dsh-cua-industry-sop
 ```
 
-2. Verify registration and run the offline verification suite:
+- **Compatibility**: DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0` (covers `0.4.0-rc.1` and `0.4.1-alpha.1` default PTC mode), Node.js `^24.22.3 || >=26.13.1`, zero npm runtime dependencies.
+- **Loading Note**: Registers the `cua-industry-sop` skill into DSH Chat sessions via a Cordis bundle (skill-only SOP package installed via CLI; `not-bundle` in Desktop GUI lists is expected). Run `python3 install_skill.py` to install the skill standalone.
 
-```sh
-# macOS / Linux
-dsh --profile <profile> --dump-config | grep dsh-cua-industry-sop
-# Windows PowerShell
-dsh --profile <profile> --dump-config | Select-String dsh-cua-industry-sop
-npm run verify
-```
+## Components & Commands
 
-> **Before you start**: This is a **skill-only SOP plugin (CLI-installed; showing `not-bundle` in Desktop GUI is expected)**. Optionally install the standalone skill file into your local DSH skill directory via `python3 install_skill.py`. To uninstall, run `dsh plugin --profile <profile> remove dsh-cua-industry-sop`.
-
-## Core Capabilities
-
-- **Three read-only industry SOPs**: Covers `sops/bank-statement-export.yaml`, `sops/invoice-reconciliation-export.yaml`, and `sops/legacy-erp-report-export.yaml`, each structured into 14 steps.
-- **Four fail-closed human approval gates (G0–G3)**: Every critical transition requires single-use `approve_once` confirmation with no persistent grant.
-- **Dual-hash evidence and schema validation**: Generates raw and redacted SHA-256 evidence manifests validated against `schema/sop.schema.json` and `schema/evidence.schema.json` (JSON Schema 2020-12).
-- **Offline simulator and Node skill provider**: Registers `cua-industry-sop` via `lib/index.js` and `cordis.patch.yml`, backed by Python validation and dry-run simulation scripts.
-
-## How It Works
-
-The Node entrypoint registers the `cua-industry-sop` skill through Cordis so the agent can load the read-only SOP definitions and safety constraints. Each workflow follows a 14-step state machine with four approval checkpoints (G0–G3) from pre-flight verification through read-only export and redacted evidence archival. Any unexpected write prompt or forbidden action triggers failure recovery and aborts immediately.
-
-## Commands, Tools & UI
+This is a skill-only SOP bundle (no standalone Web UI) providing the following components and offline verification commands:
 
 | Component | Entrypoint | Purpose |
-|---|---|---|
-| DSH skill provider | `lib/index.js` / `cordis.patch.yml` | Registers the `cua-industry-sop` skill in DeepSeek Harness |
-| Synthetic dry-run simulator | `npm run dry-run` (`python3 sim/dry_run.py --all`) | Runs offline synthetic simulations for all three SOPs |
-| Schema & evidence validator | `npm run validate` (`python3 validate.py --all`) | Validates SOPs and evidence against JSON Schema 2020-12 |
-| Full verification script | `npm run verify` | Runs dry-run, validation, `pytest`, and Node contract tests |
-| Standalone skill installer | `npm run install-skill` (`python3 install_skill.py`) | Installs `skill/` into a local DSH skill directory |
+| --- | --- | --- |
+| DSH Skill Provider | `lib/index.js` / `cordis.patch.yml` | Registers the `cua-industry-sop` skill into Chat sessions via Cordis bundle. |
+| Offline Dry-Run Simulator | `npm run dry-run` (`python3 sim/dry_run.py --all`) | Simulates all three 14-step read-only industry SOPs in a synthetic environment. |
+| Schema & Evidence Validator | `npm run validate` (`python3 validate.py --all`) | Validates SOP definitions and dual SHA-256 redacted evidence manifests against JSON Schema 2020-12. |
+| Full Verification Suite | `npm run verify` | Runs `dry_run.py`, `validate.py`, `pytest`, and Node contract tests sequentially. |
+| Standalone Skill Installer | `npm run install-skill` (`python3 install_skill.py`) | Installs `skill/` into the local DSH skill directory. |
+
+## Typical Workflow
+
+1. **Inspect SOPs & Approval Gates**: Load `cua-industry-sop` in a `Standard` session to review the 14-step flows and G0–G3 `approve_once` human gates for `bank-statement-export`, `invoice-reconciliation-export`, and `legacy-erp-report-export`.
+2. **Offline Synthetic Verification**: Run `pnpm run verify` (or `pnpm run check`) to execute `sim/dry_run.py --all`, `validate.py --all`, `pytest`, and Node contract tests.
+3. **On-Site Pilot Validation**: Before production use, complete the on-site validation checklist in [PILOT.md](PILOT.md) on a supported macOS/Windows machine using read-only credentials.
 
 ## Configuration
 
-The bundle mounts through `cordis.patch.yml` without requiring extra configuration keys. See [docs/configuration.md](docs/configuration.md) for the full SOP table, gate rules, and validation commands.
+Mounted via `cordis.patch.yml` with no extra plugin configuration keys required. See [docs/configuration.md](docs/configuration.md) for SOP listings, G0–G3 gates, and validator commands.
 
-```yaml
-- insert:
-    - id: dsh-cua-industry-sop
-      name: dsh-cua-industry-sop
-```
+## Security & Privacy
 
-## Security Boundaries, Permissions & Known Limitations
+- **Status Notice (`draft` / `not-field-validated`)**: Verified only via offline synthetic dry-runs, JSON Schema checks, and automated tests—never connects to live banking or ERP systems and never replaces human approval.
+- **Fail-Closed Gates & Redacted Evidence**: All four approval gates (G0–G3) enforce `approve_once` confirmation; any write dialog triggers abort and rollback, and evidence manifests record dual raw/redacted SHA-256 hashes. See [MARKET-VERIFICATION.md](MARKET-VERIFICATION.md) for verification details.
 
-- **8 forbidden action categories**: Explicitly blocks `payment`, `tax_filing`, `credentials`, `write`, `security_bypass`, `data_exfiltration`, `evidence_tampering`, and `scope_creep`.
-- **9 failure-recovery classes**: Conditions such as `unexpected_write_dialog` require an immediate abort rather than dismissal or retry.
-- **Preset & host requirements**: The DSH Chat preset does not include CUA tools; real validation requires the `Standard` preset on a physical macOS/Windows desktop with a read-only account.
-- **Not field-validated**: `PILOT.md` has not been executed against live banking or ERP environments.
+## Documentation & License
 
-## Compatibility
-
-- **DeepSeek Harness**: `>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**: `>=24.9.0 <25 || >=26.13.1` (zero npm runtime dependencies)
-- **Python**: Required for `validate.py`, `sim/dry_run.py`, and the `pytest` suite
-
-## Extensions & Advanced Usage
-
-Author additional read-only SOPs in `sops/` following `schema/sop.schema.json`, then verify gate coverage, forbidden action rules, and dual-hash evidence manifests with `python3 validate.py --all` and `python3 sim/dry_run.py --all`.
-
-## FAQ
-
-- **Can I run these SOPs against a live bank or ERP today?**
-  No. The bundle is `draft` / `not-field-validated` and verified only in synthetic dry-runs; complete the on-site checklist in `PILOT.md` using a read-only account first.
-- **Why does the Chat preset not work for CUA execution?**
-  The Chat preset excludes CUA desktop tools. Switch to the `Standard` preset on a macOS or Windows machine.
-- **What happens if a write dialog appears unexpectedly?**
-  The failure-recovery rules classify `unexpected_write_dialog` as a mandatory abort so a human operator takes over.
-
-## Ecosystem & Interoperability
-
-Part of the PerryLink DeepSeek Harness plugin family, designed to pair with audit logging, secret-seam isolation, and local finance reconciliation plugins. See the full 99-plugin catalog in [docs/family.md](docs/family.md).
-
-## Development & License
-
-- Local verification: `npm run verify`
+- Chinese Market Listing: [docs/MARKET-zh.md](docs/MARKET-zh.md) · English Market Listing: [docs/MARKET-en.md](docs/MARKET-en.md)
+- Pilot Guide: [PILOT.md](PILOT.md) · Verification Record: [MARKET-VERIFICATION.md](MARKET-VERIFICATION.md)
+- Screenshot Storyboard: [docs/SCREENSHOT-STORYBOARD.md](docs/SCREENSHOT-STORYBOARD.md)
 - License: Apache-2.0 (see [LICENSE](LICENSE))
-
-<!-- automd:footer -->
-© PerryLink · Apache-2.0 · [GitHub](https://github.com/PerryLink/dsh-cua-industry-sop)
-<!-- /automd:footer -->

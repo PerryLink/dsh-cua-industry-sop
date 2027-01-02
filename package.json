@@ -46,6 +46,8 @@
     "test:python": "node scripts/run-python.mjs -m pytest tests -q",
     "test:node": "node --test tests/plugin.test.mjs tests/dsh-catalog.test.mjs",
     "verify": "node scripts/run-python.mjs sim/dry_run.py --all && node scripts/run-python.mjs validate.py --all && node scripts/run-python.mjs -m pytest tests -q && node --test tests/plugin.test.mjs tests/dsh-catalog.test.mjs",
+    "check:readmes": "node scripts/check-readme-sync.mjs",
+    "check": "pnpm run verify && pnpm run check:readmes",
     "install-skill": "node scripts/run-python.mjs install_skill.py"
   },
   "files": [
@@ -65,6 +67,7 @@
     "validate.py",
     "README.md",
     "README-en.md",
+    "README-*.md",
     "docs/*.md",
     "CHANGELOG.md",
     "PUBLISHING.md",

@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "CUA industry SOP",
-    "description": "Read-only banking, invoice, and legacy-ERP SOPs for DSH computer use, with human approval gates, evidence manifests, redaction, and a validator. Requires a Standard session, a supported macOS/Windows machine, and on-site validation; it never connects to real systems or replaces approvals."
+    "description": "Read-only banking, invoice, and legacy-ERP SOPs for DSH computer use, with human approval gates, evidence manifests, redaction, and a validator. Requires a Standard session, a supported macOS/Windows machine, and on-site validation; it never connects to real systems or replaces approvals.",
+    "detail": "dsh-cua-industry-sop registers the cua-industry-sop skill in DeepSeek Harness via a Cordis bundle, shipping three 14-step read-only industry SOPs (bank-statement-export, invoice-reconciliation-export, legacy-erp-report-export) with G0–G3 approve-once human gates, dual SHA-256 redacted evidence manifests, and offline Python/Node dry-run and schema validators (currently draft / not-field-validated). See docs/MARKET-en.md for full details."
   }
 }
